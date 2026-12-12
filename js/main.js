@@ -1,0 +1,212 @@
+/* Portfolio front end: plain JS, no build step.
+ * Data files (all generated or hand-edited, served statically):
+ *   data/projects.json        hand-edited list of projects
+ *   data/media.json           written by scripts/build_media.py
+ *   data/repos.json           written by scripts/build_timeline.py (repo stars / visibility)
+ *   data/timeline/<id>.json   written by scripts/build_timeline.py
+ */
+const Portfolio = (() => {
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const el = (tag, attrs = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? "" : v);
+    }
+    for (const kid of kids.flat()) if (kid != null) n.append(kid);
+    return n;
+  };
+
+  const getJSON = async (url, fallback) => {
+    try {
+      const r = await fetch(url, { cache: "no-cache" });
+      return r.ok ? await r.json() : fallback;
+    } catch { return fallback; }
+  };
+
+  const fmtDate = (iso) => iso
+    ? new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
+    : "";
+
+  const mediaFor = (media, project) =>
+    (project.media && media[project.media] && media[project.media].items) || [];
+
+  const repoUrl = (repo) => `https://github.com/${repo}`;
+
+  /* ---------- index.html ---------- */
+  async function renderIndex() {
+    const [site, media, repos] = await Promise.all([
+      getJSON("data/projects.json", { projects: [] }),
+      getJSON("data/media.json", {}),
+      getJSON("data/repos.json", {}),
+    ]);
+
+    document.title = site.name || "Portfolio";
+    $("#site-name").textContent = site.name || "Portfolio";
+    $("#site-tagline").textContent = site.tagline || "";
+    const links = $("#site-links");
+    if (site.links?.github) links.append(el("a", { href: site.links.github, text: "GitHub" }));
+    if (site.links?.email) links.append(el("a", { href: `mailto:${site.links.email}`, text: "Email" }));
+
+    const projects = [...site.projects].sort((a, b) => (b.featured === true) - (a.featured === true));
+    const grid = $("#project-grid");
+
+    const cards = projects.map((p) => {
+      const items = mediaFor(media, p);
+      const images = items.filter((m) => m.type === "image");
+      const thumbItem = images[images.length - 1] || items.find((m) => m.poster);
+      const thumbSrc = thumbItem && (thumbItem.type === "image" ? thumbItem.src : thumbItem.poster);
+      const info = p.repo ? repos[p.repo] : null;
+
+      const card = el("a", { class: "card", href: `project.html?id=${encodeURIComponent(p.id)}` },
+        thumbSrc
+          ? el("img", { class: "thumb", src: thumbSrc, alt: "", loading: "lazy" })
+          : el("div", { class: "thumb placeholder", text: "⌁" }),
+        el("div", { class: "body" },
+          p.featured ? el("span", { class: "badge", text: "Featured" }) : null,
+          el("h3", { text: p.title }),
+          el("p", { text: p.blurb }),
+          el("div", { class: "chips" }, (p.tags || []).map((t) => el("span", { class: "chip", text: t }))),
+          el("div", { class: "meta" },
+            el("span", { text: items.length ? `${items.length} photo${items.length === 1 ? "" : "s"}/video${items.length === 1 ? "" : "s"}` : "" }),
+            el("span", { text: info?.pushed_at ? `updated ${fmtDate(info.pushed_at)}` : "" }),
+          ),
+        ),
+      );
+      card.dataset.tags = (p.tags || []).join("|");
+      return card;
+    });
+    grid.append(...cards);
+
+    // Tag filter
+    const tags = [...new Set(projects.flatMap((p) => p.tags || []))].sort();
+    const filter = $("#tag-filter");
+    let active = null;
+    const apply = () => {
+      for (const c of cards) c.hidden = active && !c.dataset.tags.split("|").includes(active);
+      for (const b of filter.children) b.classList.toggle("active", b.dataset.tag === (active || ""));
+    };
+    const chip = (label, tag) => el("button", {
+      class: "chip", text: label, "data-tag": tag,
+      onclick: () => { active = tag || null; apply(); },
+    });
+    filter.append(chip("All", ""), ...tags.map((t) => chip(t, t)));
+    apply();
+  }
+
+  /* ---------- project.html ---------- */
+  function tile(item, onOpen) {
+    const isVideo = item.type === "video";
+    return el("button", { class: "tile", title: item.name, onclick: () => onOpen(item) },
+      el("img", { src: isVideo ? item.poster : item.src, alt: item.name, loading: "lazy" }),
+      isVideo ? el("span", { class: "play", text: "▶" }) : null,
+      item.pinned ? el("span", { class: "pin", text: "pinned" }) : null,
+    );
+  }
+
+  function openLightbox(item) {
+    const dlg = $("#lightbox");
+    const body = $(".lb-body", dlg);
+    body.replaceChildren(item.type === "video"
+      ? el("video", { src: item.src, poster: item.poster, controls: true, autoplay: true, playsinline: true })
+      : el("img", { src: item.src, alt: item.name }));
+    $(".lb-caption", dlg).textContent = `${item.name}${item.taken ? " · " + fmtDate(item.taken) : ""}`;
+    dlg.showModal();
+  }
+
+  // Used when no data/timeline/<id>.json exists: group media by day.
+  function timelineFromMedia(items) {
+    const byDay = new Map();
+    for (const m of items) {
+      const day = (m.taken || "").slice(0, 10) || "undated";
+      if (!byDay.has(day)) byDay.set(day, []);
+      byDay.get(day).push(m);
+    }
+    return [...byDay.entries()].sort(([a], [b]) => a.localeCompare(b))
+      .map(([day, media]) => ({ commit: null, label: day === "undated" ? "Undated" : fmtDate(day), media }));
+  }
+
+  async function renderProject() {
+    const id = new URLSearchParams(location.search).get("id");
+    const [site, media, repos] = await Promise.all([
+      getJSON("data/projects.json", { projects: [] }),
+      getJSON("data/media.json", {}),
+      getJSON("data/repos.json", {}),
+    ]);
+    const p = site.projects.find((x) => x.id === id);
+    if (!p) { $("#p-title").textContent = "Project not found"; return; }
+
+    document.title = `${p.title} · ${site.name || "Portfolio"}`;
+    $("#p-title").textContent = p.title;
+    $("#p-blurb").textContent = p.blurb || "";
+    $("#p-tags").append(...(p.tags || []).map((t) => el("span", { class: "chip", text: t })));
+
+    const links = $("#p-links");
+    const info = p.repo ? repos[p.repo] : null;
+    if (p.repo && !(info && info.missing)) links.append(el("a", { href: repoUrl(p.repo), text: "Source on GitHub" }));
+    if (p.demo) links.append(el("a", { href: p.demo, text: "Live demo" }));
+    for (const yt of p.youtube || []) {
+      const vid = (yt.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/) || [])[1];
+      if (vid) $("#p-youtube").append(el("iframe", {
+        class: "yt", src: `https://www.youtube-nocookie.com/embed/${vid}`, loading: "lazy",
+        allow: "encrypted-media; picture-in-picture", allowfullscreen: true, title: p.title,
+      }));
+    }
+
+    const items = mediaFor(media, p);
+    const tl = await getJSON(`data/timeline/${encodeURIComponent(p.id)}.json`, null);
+    const entries = tl?.entries || timelineFromMedia(items);
+
+    // Timeline: commits with media get full entries; runs of media-less commits collapse to one line.
+    const list = $("#timeline");
+    let quietRun = [];
+    const flushQuiet = () => {
+      if (!quietRun.length) return;
+      const first = quietRun[0].commit, last = quietRun[quietRun.length - 1].commit;
+      const li = el("li", { class: "quiet" },
+        el("div", { class: "tl-msg collapsed" },
+          quietRun.length === 1
+            ? [el("a", { class: "tl-sha", href: first.url, text: first.short }), " ", first.message.split("\n")[0]]
+            : `${quietRun.length} commits without media · ${fmtDate(first.date)} – ${fmtDate(last.date)}`));
+      list.append(li);
+      quietRun = [];
+    };
+    for (const e of entries) {
+      if (e.commit && !e.media.length) { quietRun.push(e); continue; }
+      flushQuiet();
+      const c = e.commit;
+      list.append(el("li", { class: c ? "" : "no-commit" },
+        el("div", { class: "tl-head" },
+          c ? el("a", { class: "tl-sha", href: c.url, text: c.short }) : null,
+          el("span", { class: "tl-date", text: c ? fmtDate(c.date) : (e.label || "") }),
+        ),
+        c ? el("p", { class: "tl-msg", text: c.message.split("\n")[0] }) : null,
+        el("div", { class: "tl-media" }, e.media.map((m) => tile(m, openLightbox))),
+      ));
+    }
+    flushQuiet();
+    if (!entries.length) list.append(el("li", { class: "no-commit" }, el("p", { class: "empty", text: "No build log yet." })));
+
+    const gallery = $("#gallery");
+    gallery.append(...items.map((m) => tile(m, openLightbox)));
+    if (!items.length) gallery.append(el("p", { class: "empty", text: "No published media yet." }));
+
+    for (const b of document.querySelectorAll("[data-view]")) {
+      b.addEventListener("click", () => {
+        for (const o of document.querySelectorAll("[data-view]")) o.classList.toggle("active", o === b);
+        list.hidden = b.dataset.view !== "timeline";
+        gallery.hidden = b.dataset.view !== "gallery";
+      });
+    }
+
+    const dlg = $("#lightbox");
+    $(".lb-close", dlg).addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (ev) => { if (ev.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => $(".lb-body", dlg).replaceChildren());
+  }
+
+  return { renderIndex, renderProject };
+})();

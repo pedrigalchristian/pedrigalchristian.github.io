@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header slim">
+    <div class="wrap">
+      <a href="./" class="back">&larr; All projects</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <h1 id="p-title"></h1>
+      <p id="p-blurb" class="lead"></p>
+      <div id="p-tags" class="chips static"></div>
+      <div id="p-links" class="links"></div>
+      <div id="p-youtube"></div>
+
+      <div class="section-head">
+        <h2>Build log</h2>
+        <div class="chips" role="tablist">
+          <button class="chip active" data-view="timeline">Timeline</button>
+          <button class="chip" data-view="gallery">Gallery</button>
+        </div>
+      </div>
+      <ol id="timeline" class="timeline"></ol>
+      <div id="gallery" class="gallery" hidden></div>
+    </article>
+  </main>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Media viewer">
+    <button class="lb-close" aria-label="Close">&times;</button>
+    <div class="lb-body"></div>
+    <p class="lb-caption small"></p>
+  </dialog>
+
+  <script src="js/main.js"></script>
+  <script>Portfolio.renderProject();</script>
+</body>
+</html>

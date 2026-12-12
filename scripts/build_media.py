@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""Convert published project media into web-ready files and write data/media.json.
+
+Source layout (your OneDrive folder, or an rclone copy of it):
+
+    <source>/<Project>/publish/*.{heic,jpg,png,mov,mp4,...}   only these are published
+    <source>/<Project>/publish/pins.txt                        optional "<filename> <commit-sha>" lines
+
+Output (inside the portfolio repo):
+
+    media/<Project>/<slug>.jpg | <slug>.mp4 + <slug>.poster.jpg
+    data/media.json
+
+Photos: resized to 1600 px on the long side, re-encoded as JPEG, all EXIF (incl. GPS) dropped.
+Videos: H.264 MP4, long side 1280 px, no audio unless --audio. Needs ffmpeg/ffprobe on PATH.
+Unchanged sources (same size + mtime) are skipped, so re-runs are fast.
+
+Usage: scripts/build_media.py --source ~/Library/CloudStorage/OneDrive-Personal/OneDrivePictures/Projects
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+from PIL import Image, ImageOps
+
+try:  # Linux / CI: HEIC support via pillow-heif. macOS falls back to `sips`.
+    import pillow_heif
+    pillow_heif.register_heif_opener()
+    HAVE_HEIF = True
+except ImportError:
+    HAVE_HEIF = False
+
+IMAGE_EXT = {".heic", ".heif", ".jpg", ".jpeg", ".png", ".webp", ".gif", ".tif", ".tiff"}
+VIDEO_EXT = {".mov", ".mp4", ".m4v", ".webm", ".avi", ".mkv"}
+PUBLISH_DIR = "publish"
+PINS_FILE = "pins.txt"
+IMG_MAX = 1600
+VID_MAX = 1280
+
+ROOT = Path(__file__).resolve().parent.parent
+warnings: list[str] = []
+
+
+def warn(msg: str) -> None:
+    warnings.append(msg)
+    print(f"warning: {msg}", file=sys.stderr)
+
+
+def slugify(name: str) -> str:
+    """'Version4-FuncTest 2.HEIC' -> 'version4-functest-2-heic' (extension kept so a.jpg/a.heic don't collide)."""
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def local_tz():
+    tzname = os.environ.get("PORTFOLIO_TZ")
+    if tzname:
+        from zoneinfo import ZoneInfo
+        return ZoneInfo(tzname)
+    return datetime.now().astimezone().tzinfo
+
+
+def file_date(path: Path) -> str:
+    st = path.stat()
+    ts = getattr(st, "st_birthtime", None) or st.st_mtime
+    return datetime.fromtimestamp(min(ts, st.st_mtime), timezone.utc).isoformat()
+
+
+def exif_date(img: Image.Image) -> str | None:
+    exif = img.getexif()
+    sub = exif.get_ifd(0x8769)
+    raw = sub.get(36867) or sub.get(36868) or exif.get(306)  # DateTimeOriginal, DateTimeDigitized, DateTime
+    if not raw:
+        return None
+    try:
+        dt = datetime.strptime(str(raw).strip(), "%Y:%m:%d %H:%M:%S")
+    except ValueError:
+        return None
+    offset = sub.get(36881) or sub.get(36880)  # OffsetTimeOriginal, OffsetTime, e.g. "-08:00"
+    if offset and re.fullmatch(r"[+-]\d\d:\d\d", str(offset)):
+        return dt.isoformat() + str(offset)
+    return dt.replace(tzinfo=local_tz()).isoformat()
+
+
+def open_image(path: Path, tmpdir: Path) -> Image.Image:
+    if path.suffix.lower() in {".heic", ".heif"} and not HAVE_HEIF:
+        if not shutil.which("sips"):
+            raise RuntimeError("HEIC needs `pip install pillow-heif` (or macOS sips)")
+        out = tmpdir / (path.stem + ".jpg")
+        subprocess.run(["sips", "-s", "format", "jpeg", str(path), "--out", str(out)],
+                       check=True, capture_output=True)
+        path = out
+    img = Image.open(path)
+    img.load()
+    return img
+
+
+def process_image(src: Path, dest_dir: Path, slug: str, tmpdir: Path) -> dict:
+    img = open_image(src, tmpdir)
+    taken = exif_date(img) or file_date(src)
+    img = ImageOps.exif_transpose(img).convert("RGB")
+    img.thumbnail((IMG_MAX, IMG_MAX), Image.LANCZOS)
+    out = dest_dir / f"{slug}.jpg"
+    img.save(out, "JPEG", quality=82, optimize=True, progressive=True)  # no exif= → metadata stripped
+    return {"type": "image", "src": rel(out), "w": img.width, "h": img.height, "taken": taken}
+
+
+def ffprobe(src: Path) -> dict:
+    r = subprocess.run(["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", str(src)],
+                       check=True, capture_output=True, text=True)
+    return json.loads(r.stdout)
+
+
+def video_date(src: Path, probe: dict) -> str:
+    tags = probe.get("format", {}).get("tags", {})
+    # Apple devices write the local capture time with offset here; creation_time is UTC.
+    for key in ("com.apple.quicktime.creationdate", "creation_time"):
+        if tags.get(key):
+            try:
+                return datetime.fromisoformat(tags[key].replace("Z", "+00:00")).isoformat()
+            except ValueError:
+                pass
+    return file_date(src)
+
+
+def process_video(src: Path, dest_dir: Path, slug: str, args) -> dict | None:
+    if not (shutil.which("ffmpeg") and shutil.which("ffprobe")):
+        warn(f"skipped video {src.name}: ffmpeg not installed (brew install ffmpeg)")
+        return None
+    probe = ffprobe(src)
+    duration = float(probe.get("format", {}).get("duration", 0) or 0)
+    if duration > args.max_seconds:
+        warn(f"skipped video {src.parent.parent.name}/{src.name}: {duration:.0f}s > {args.max_seconds}s "
+             "(trim it, or upload to YouTube and add the link to projects.json)")
+        return None
+    out = dest_dir / f"{slug}.mp4"
+    poster = dest_dir / f"{slug}.poster.jpg"
+    scale = f"scale='if(gte(iw,ih),min({VID_MAX},iw),-2)':'if(gte(iw,ih),-2,min({VID_MAX},ih))'"
+    audio = ["-c:a", "aac", "-b:a", "96k"] if args.audio else ["-an"]
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-vf", scale,
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "28", "-pix_fmt", "yuv420p",
+                    *audio, "-map_metadata", "-1", "-movflags", "+faststart", str(out)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(min(1.0, duration / 2)), "-i", str(out),
+                    "-frames:v", "1", "-q:v", "4", str(poster)], check=True)
+    mb = out.stat().st_size / 1e6
+    if mb > args.max_mb:
+        out.unlink(); poster.unlink()
+        warn(f"skipped video {src.name}: {mb:.0f} MB after compression > {args.max_mb} MB")
+        return None
+    with Image.open(poster) as p:
+        w, h = p.size
+    return {"type": "video", "src": rel(out), "poster": rel(poster), "w": w, "h": h,
+            "duration": round(duration, 1), "taken": video_date(src, probe)}
+
+
+def rel(p: Path) -> str:
+    return p.relative_to(ROOT).as_posix()
+
+
+def read_pins(path: Path) -> dict[str, str]:
+    pins = {}
+    if path.is_file():
+        for line in path.read_text(errors="replace").splitlines():
+            line = line.split("#", 1)[0].strip()
+            if not line:
+                continue
+            parts = line.rsplit(None, 1)
+            if len(parts) == 2 and re.fullmatch(r"[0-9a-fA-F]{4,40}", parts[1]):
+                pins[parts[0]] = parts[1].lower()
+            else:
+                warn(f"{path}: can't parse line {line!r} (expected '<filename> <commit-sha>')")
+    return pins
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--source", required=True, type=Path, help="folder containing <Project>/publish/")
+    ap.add_argument("--audio", action="store_true", help="keep audio in videos")
+    ap.add_argument("--max-seconds", type=float, default=90, help="skip longer videos (default 90)")
+    ap.add_argument("--max-mb", type=float, default=50, help="skip videos larger than this after compression")
+    ap.add_argument("--force", action="store_true", help="re-process everything")
+    args = ap.parse_args()
+
+    source = args.source.expanduser()
+    projects = sorted(d for d in source.iterdir() if (d / PUBLISH_DIR).is_dir()) if source.is_dir() else []
+    if not projects:
+        print(f"error: no <Project>/{PUBLISH_DIR}/ folders under {source}; nothing changed", file=sys.stderr)
+        return 1
+
+    manifest_path = ROOT / "data" / "media.json"
+    old = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    media_root = ROOT / "media"
+    manifest: dict = {}
+
+    with tempfile.TemporaryDirectory() as td:
+        tmpdir = Path(td)
+        for proj in projects:
+            name = proj.name
+            pub = proj / PUBLISH_DIR
+            dest_dir = media_root / slugify(name)
+            dest_dir.mkdir(parents=True, exist_ok=True)
+            cached = {i["name"]: i for i in old.get(name, {}).get("items", [])}
+            items = []
+            for src in sorted(p for p in pub.rglob("*") if p.is_file() and not p.name.startswith(".")):
+                ext = src.suffix.lower()
+                if src.name == PINS_FILE:
+                    continue
+                if ext not in IMAGE_EXT | VIDEO_EXT:
+                    warn(f"ignored {name}/{PUBLISH_DIR}/{src.name}: unsupported type")
+                    continue
+                st = src.stat()
+                key = src.relative_to(pub).as_posix()
+                prev = cached.get(key)
+                if (not args.force and prev and prev.get("size") == st.st_size
+                        and prev.get("mtime") == int(st.st_mtime) and (ROOT / prev["src"]).exists()):
+                    items.append(prev)
+                    continue
+                print(f"processing {name}/{key}")
+                try:
+                    info = (process_image(src, dest_dir, slugify(key), tmpdir) if ext in IMAGE_EXT
+                            else process_video(src, dest_dir, slugify(key), args))
+                except Exception as e:  # keep going; one bad file shouldn't stop the site
+                    warn(f"failed {name}/{key}: {e}")
+                    info = None
+                if info:
+                    items.append({"name": key, **info, "size": st.st_size, "mtime": int(st.st_mtime)})
+
+            items.sort(key=lambda i: datetime.fromisoformat(i["taken"]).astimezone(timezone.utc))
+            manifest[name] = {"items": items, "pins": read_pins(pub / PINS_FILE)}
+
+            keep = {i["src"] for i in items} | {i["poster"] for i in items if i.get("poster")}
+            for f in dest_dir.iterdir():
+                if rel(f) not in keep:
+                    f.unlink()
+
+    # Remove output folders of projects that no longer have a publish/ folder.
+    live = {slugify(n) for n in manifest}
+    for d in media_root.iterdir() if media_root.exists() else []:
+        if d.is_dir() and d.name not in live:
+            shutil.rmtree(d)
+
+    manifest_path.parent.mkdir(exist_ok=True)
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+    total = sum(len(v["items"]) for v in manifest.values())
+    print(f"media.json: {total} items in {len(manifest)} projects")
+
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary and warnings:
+        with open(summary, "a") as fh:
+            fh.write("### Media warnings\n" + "".join(f"- {w}\n" for w in warnings))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,88 @@
+{
+  "owner": "pedrigalchristian",
+  "name": "Christian Pedrigal",
+  "tagline": "Mechatronics, embedded systems & robotics.",
+  "links": {
+    "github": "https://github.com/pedrigalchristian",
+    "email": ""
+  },
+  "projects": [
+    {
+      "id": "ballonbeam",
+      "title": "Ball on Beam",
+      "blurb": "Closed-loop ball-on-beam balancer: acrylic beam, ESC-driven actuation and an Arduino controller, iterated through four versions.",
+      "tags": ["controls", "arduino", "hardware"],
+      "repo": "",
+      "demo": "",
+      "media": "BallOnBeam",
+      "featured": true,
+      "youtube": []
+    },
+    {
+      "id": "thermistor",
+      "title": "Thermistor Temperature Controller",
+      "blurb": "MECH 208 project: thermistor-based temperature control with analog and hardware state-machine controllers, safety and power subcircuits.",
+      "tags": ["analog", "circuits", "platformio"],
+      "repo": "pedrigalchristian/thermistor",
+      "demo": "",
+      "media": "Thermistor",
+      "featured": true,
+      "youtube": []
+    },
+    {
+      "id": "3d-pacman",
+      "title": "Three-Dimensional Pacman",
+      "blurb": "A gamified mechatronics project: drive a car around a map to \"collect\" LEDs.",
+      "tags": ["mechatronics", "embedded"],
+      "repo": "pedrigalchristian/3d-pacman",
+      "demo": "",
+      "media": "",
+      "featured": false,
+      "youtube": []
+    },
+    {
+      "id": "adaptive-navigation",
+      "title": "Adaptive Navigation",
+      "blurb": "ROS 2 RF scalar-field navigation: robots localize an RF source using GPS + RSSI measurements.",
+      "tags": ["ros2", "robotics", "python"],
+      "repo": "pedrigalchristian/adaptive_navigation",
+      "demo": "",
+      "media": "",
+      "featured": false,
+      "youtube": []
+    },
+    {
+      "id": "fulladder",
+      "title": "Full Adder Circuit",
+      "blurb": "A full adder built from discrete logic on a breadboard.",
+      "tags": ["digital logic", "circuits"],
+      "repo": "",
+      "demo": "",
+      "media": "FullAdderCircuit",
+      "featured": false,
+      "youtube": []
+    },
+    {
+      "id": "breadboard-circuits",
+      "title": "Breadboard Circuits",
+      "blurb": "A collection of breadboard prototypes and experiments.",
+      "tags": ["circuits"],
+      "repo": "",
+      "demo": "",
+      "media": "BreadboardCircuits",
+      "featured": false,
+      "youtube": []
+    },
+    {
+      "id": "cp-data-structures",
+      "title": "Data Structures",
+      "blurb": "Implementations of classic data structures.",
+      "tags": ["algorithms"],
+      "repo": "pedrigalchristian/cp_data_structures",
+      "demo": "",
+      "media": "",
+      "featured": false,
+      "youtube": []
+    }
+  ]
+}

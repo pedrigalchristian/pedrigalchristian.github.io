@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Portfolio commit-msg hook. Install with scripts/install_hooks.sh.
+
+Per-repo settings (git config):
+  portfolio.mediaDir      the project's OneDrive publish/ folder
+  portfolio.requireMedia  true  -> block commits without media (opt out with "Media: none")
+                          false -> only print a reminder (default)
+
+Always: every name in a "Media:" trailer must exist in mediaDir (typos are rejected).
+Bypass everything once with: git commit --no-verify
+"""
+import difflib
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+TRAILER = re.compile(r"^\s*media\s*:\s*(.+?)\s*$", re.I | re.M)
+
+
+def git(*args):
+    r = subprocess.run(["git", *args], capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
+def main(msg_file):
+    raw = Path(msg_file).read_text(errors="replace")
+    raw = raw.split("# ------------------------ >8 ------------------------")[0]  # verbose commit diff
+    msg = "\n".join(l for l in raw.splitlines() if not l.startswith("#")).strip()
+    if not msg or re.match(r"^(Merge |Revert |fixup! |squash! |amend! )", msg):
+        return 0
+
+    media_dir = git("config", "--get", "portfolio.mediaDir")
+    require = git("config", "--bool", "--get", "portfolio.requireMedia") == "true"
+    pub = Path(media_dir).expanduser() if media_dir else None
+    if not pub or not pub.is_dir():
+        print(f"portfolio hook: media folder not found ({media_dir or 'portfolio.mediaDir unset'}); skipping checks",
+              file=sys.stderr)
+        return 0
+
+    files = sorted(p.name for p in pub.iterdir() if p.is_file() and not p.name.startswith(".") and p.name != "pins.txt")
+    lower = {f.lower(): f for f in files}
+    stems = {Path(f).stem.lower(): f for f in files}
+
+    names = [n.strip().strip("`'\"") for line in TRAILER.findall(msg) for n in line.split(",") if n.strip()]
+    bad = []
+    for n in names:
+        if n.lower() == "none" or n.lower() in lower or Path(n).stem.lower() in stems:
+            continue
+        guess = difflib.get_close_matches(Path(n).stem.lower(), list(stems), n=1, cutoff=0.6)
+        bad.append(f"  '{n}'" + (f"  → did you mean '{stems[guess[0]]}'?" if guess else ""))
+    if bad:
+        print("portfolio hook: these Media: files aren't in " + str(pub) + ":\n" + "\n".join(bad), file=sys.stderr)
+        print("Fix the trailer (the message is saved in .git/COMMIT_EDITMSG) or use --no-verify.", file=sys.stderr)
+        return 1
+
+    if names:
+        return 0
+
+    last = git("log", "-1", "--format=%ct")
+    since = int(last) if last else 0
+    fresh = [f for f in files if (pub / f).stat().st_mtime > since]
+    if fresh:
+        print(f"portfolio: {len(fresh)} new file(s) in publish/ since the last commit "
+              f"({', '.join(fresh[:3])}{'…' if len(fresh) > 3 else ''}); they'll be placed on the timeline by date.",
+              file=sys.stderr)
+        return 0
+    if require:
+        print("portfolio hook: this repo requires build-log media for each commit.\n"
+              f"  Add a photo/video to {pub}\n"
+              "  and/or a 'Media: <filename>' line, or write 'Media: none' to skip.", file=sys.stderr)
+        return 1
+    print("portfolio: tip, no new media for this commit. A photo or screen recording in publish/ adds it to the build log.",
+          file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1]))

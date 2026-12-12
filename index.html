@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <meta name="description" content="Personal portfolio of projects, photos and build logs.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1 id="site-name">Portfolio</h1>
+      <p id="site-tagline" class="muted"></p>
+      <nav id="site-links" class="links"></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="projects-h">
+      <div class="section-head">
+        <h2 id="projects-h">Projects</h2>
+        <div id="tag-filter" class="chips" role="toolbar" aria-label="Filter by tag"></div>
+      </div>
+      <div id="project-grid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="wrap muted small">
+    <p>Built with plain HTML, CSS &amp; JS. Hosted on GitHub Pages.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>Portfolio.renderIndex();</script>
+</body>
+</html>
