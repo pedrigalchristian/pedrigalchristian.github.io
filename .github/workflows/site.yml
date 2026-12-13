@@ -58,8 +58,13 @@ jobs:
         run: |
           mkdir -p ~/.config/rclone
           printf '%s\n' "$RCLONE_CONFIG_SECRET" > ~/.config/rclone/rclone.conf
+          rclone lsd "onedrive:$ONEDRIVE_PATH" >/dev/null   # fail loudly if the path or token is wrong
           rclone copy "onedrive:$ONEDRIVE_PATH" _src --include "*/publish/**" --exclude ".*" -v
-          python scripts/build_media.py --source _src ${{ inputs.force && '--force' || '' }}
+          if [ -n "$(find _src -type f 2>/dev/null | head -1)" ]; then
+            python scripts/build_media.py --source _src ${{ inputs.force && '--force' || '' }}
+          else
+            echo "No files in any <Project>/publish/ folder yet; keeping existing media." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
           rm -rf _src ~/.config/rclone/rclone.conf
 
       - name: Build timelines
