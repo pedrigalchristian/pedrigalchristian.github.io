@@ -1,1 +1,39 @@
-{}
+{
+  "BallOnBeam": {
+    "items": [
+      {
+        "name": "TestBench.heic",
+        "type": "image",
+        "src": "media/ballonbeam/testbench-heic.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-02-28T12:27:53-08:00",
+        "size": 832965,
+        "mtime": 1709152073
+      },
+      {
+        "name": "TestBenchCloseUp.heic",
+        "type": "image",
+        "src": "media/ballonbeam/testbenchcloseup-heic.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-02-28T12:28:29-08:00",
+        "size": 1361296,
+        "mtime": 1709152109
+      },
+      {
+        "name": "Version4-FuncTest-Top-2.MOV",
+        "type": "video",
+        "src": "media/ballonbeam/version4-functest-top-2-mov.mp4",
+        "poster": "media/ballonbeam/version4-functest-top-2-mov.poster.jpg",
+        "w": 1280,
+        "h": 720,
+        "duration": 81.7,
+        "taken": "2024-03-19T12:35:42-07:00",
+        "size": 89968332,
+        "mtime": 1710957480
+      }
+    ],
+    "pins": {}
+  }
+}
