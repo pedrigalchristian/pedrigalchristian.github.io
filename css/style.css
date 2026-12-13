@@ -24,6 +24,8 @@
 }
 
 * { box-sizing: border-box; }
+/* Elements hidden by JS (tag filter, timeline/gallery toggle) must stay hidden even when a class sets display. */
+[hidden] { display: none !important; }
 body {
   margin: 0;
   background: var(--bg);
