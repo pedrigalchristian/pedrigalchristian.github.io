@@ -1,0 +1,245 @@
+{
+  "repo": "pedrigalchristian/thermistor",
+  "entries": [
+    {
+      "commit": {
+        "sha": "15b8d557b6c55a3b93cb1f2b98ec14dfad185b00",
+        "short": "15b8d55",
+        "message": "Initial commit",
+        "date": "2024-01-20T19:31:06+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/15b8d557b6c55a3b93cb1f2b98ec14dfad185b00"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "27d820210c1d25aca926c63a0891dc7f3744c2ee",
+        "short": "27d8202",
+        "message": "adds folders to root",
+        "date": "2024-01-20T19:41:15+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/27d820210c1d25aca926c63a0891dc7f3744c2ee"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "a50b1655678b58428a53adae7fb0b93fc8a84494",
+        "short": "a50b165",
+        "message": "feat: adds dev/ into gitignore",
+        "date": "2024-01-20T19:41:50+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/a50b1655678b58428a53adae7fb0b93fc8a84494"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "bcfd2957c8b0418090a7dcd32fc37f5204f1eafe",
+        "short": "bcfd295",
+        "message": "removes dev folder",
+        "date": "2024-01-20T20:01:02+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/bcfd2957c8b0418090a7dcd32fc37f5204f1eafe"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "f6f33b316a1966ae47084d24c869114442bdc43e",
+        "short": "f6f33b3",
+        "message": "adds display.ino",
+        "date": "2024-01-20T20:01:38+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/f6f33b316a1966ae47084d24c869114442bdc43e"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "3f3ade0e7d64c8142588fb6170c4f92acf2971c3",
+        "short": "3f3ade0",
+        "message": "feat: adds doc folder with schematic",
+        "date": "2024-01-22T20:26:30+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/3f3ade0e7d64c8142588fb6170c4f92acf2971c3"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "57ceaecbc37f560436a47a442e0a6c9261620a91",
+        "short": "57ceaec",
+        "message": "Added Arduino Data Plotter",
+        "date": "2024-01-22T20:45:21+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/57ceaecbc37f560436a47a442e0a6c9261620a91"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "cf7f45e8cd354cdb18002dce9fc7f2fc0eb86a12",
+        "short": "cf7f45e",
+        "message": "docs: adds DAQ schematic",
+        "date": "2024-01-22T20:46:03+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/cf7f45e8cd354cdb18002dce9fc7f2fc0eb86a12"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "04ed7b58ac1fe4c551e92e5dc6d26ece46ce06b9",
+        "short": "04ed7b5",
+        "message": "docs: adds component diagram with no feedback control",
+        "date": "2024-01-22T20:48:03+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/04ed7b58ac1fe4c551e92e5dc6d26ece46ce06b9"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "46a4dce58fedcf674181789f15ff1ff49f3c1b43",
+        "short": "46a4dce",
+        "message": "feat: updates schematic with relay and minor adjustments to block diagram",
+        "date": "2024-01-24T19:35:52+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/46a4dce58fedcf674181789f15ff1ff49f3c1b43"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "0b3e6279ee5342ada330dde8814f8e73080c759b",
+        "short": "0b3e627",
+        "message": "Add files via upload",
+        "date": "2024-01-24T20:44:53+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/0b3e6279ee5342ada330dde8814f8e73080c759b"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "0fbbfc5ac3cc6edab826e83d25af7a1407ed221d",
+        "short": "0fbbfc5",
+        "message": "Add files via upload",
+        "date": "2024-01-24T21:56:46+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/0fbbfc5ac3cc6edab826e83d25af7a1407ed221d"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "40953e1bb141a6c9e04abf814b3bde7393a0b693",
+        "short": "40953e1",
+        "message": "Merge pull request #1 from pedrigalchristian/AddArduinoCode\n\nAdd files via upload",
+        "date": "2024-01-24T22:04:35+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/40953e1bb141a6c9e04abf814b3bde7393a0b693"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "b849be4eed03fa8b30dd6db05269446934201b54",
+        "short": "b849be4",
+        "message": "Merge remote-tracking branch 'origin/AddPlotCombiner'",
+        "date": "2024-01-24T22:07:12+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/b849be4eed03fa8b30dd6db05269446934201b54"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "450b2083a50d22fed371a0d235a5cbe547211278",
+        "short": "450b208",
+        "message": "docs: moves matlab files to root/arduino",
+        "date": "2024-01-24T22:10:23+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/450b2083a50d22fed371a0d235a5cbe547211278"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "008107b35f0cba416b64b12ce45a1284f7eae31f",
+        "short": "008107b",
+        "message": "adds matlab folder + adds plant.m",
+        "date": "2024-01-25T19:14:23+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/008107b35f0cba416b64b12ce45a1284f7eae31f"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "546331e89bf4e57dac08ce8a17230a517ffada6d",
+        "short": "546331e",
+        "message": "fix: updates HW #2 assignment",
+        "date": "2024-01-27T16:27:58+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/546331e89bf4e57dac08ce8a17230a517ffada6d"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "f0a550380dbbddbd85879d8ac79b96c70c8af7eb",
+        "short": "f0a5503",
+        "message": "feat: adds *.DS_Store to .gitignore",
+        "date": "2024-01-27T16:29:16+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/f0a550380dbbddbd85879d8ac79b96c70c8af7eb"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "ade314e2677084289c03a0b807c05f77cbd63a01",
+        "short": "ade314e",
+        "message": "feat: adds PWM_Control.ino",
+        "date": "2024-01-27T22:22:38+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/ade314e2677084289c03a0b807c05f77cbd63a01"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "1ae3f196a5a8a2b21ba0e1973aadb67034792a96",
+        "short": "1ae3f19",
+        "message": "feat: adds closed_control.slx using functions",
+        "date": "2024-01-31T18:41:55+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/1ae3f196a5a8a2b21ba0e1973aadb67034792a96"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "825742fe856396e74b3dcb0ba02bdf6c7838629a",
+        "short": "825742f",
+        "message": "feat: updates SW Controller with potentiometer input",
+        "date": "2024-02-01T23:28:25+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/825742fe856396e74b3dcb0ba02bdf6c7838629a"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "5c6531576d80dd36b2673b9ae44083fc25c68411",
+        "short": "5c65315",
+        "message": "adds SW control with feedforward control (no pot)",
+        "date": "2024-02-01T23:29:24+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/5c6531576d80dd36b2673b9ae44083fc25c68411"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "e6ef20e9950d424bba291a2c2aa175cc2498e943",
+        "short": "e6ef20e",
+        "message": "feat: adds control script and png",
+        "date": "2024-02-01T23:29:57+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/e6ef20e9950d424bba291a2c2aa175cc2498e943"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "a4e1133db851242ece6147f3a28845c1ba721bbc",
+        "short": "a4e1133",
+        "message": "chore: ignore docs/deliverables\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+        "date": "2026-12-13T10:32:50+00:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/a4e1133db851242ece6147f3a28845c1ba721bbc"
+      },
+      "media": []
+    }
+  ]
+}

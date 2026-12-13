@@ -1,0 +1,565 @@
+{
+  "repo": "pedrigalchristian/3d-pacman",
+  "entries": [
+    {
+      "commit": {
+        "sha": "057f4e0d906cef01626bf30c503e4c5de18f1bb8",
+        "short": "057f4e0",
+        "message": "Initial commit",
+        "date": "2023-11-23T05:36:38+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/057f4e0d906cef01626bf30c503e4c5de18f1bb8"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "81891b7fc63c26f537f999dec1097fabbe870c5a",
+        "short": "81891b7",
+        "message": "pio init",
+        "date": "2023-11-23T05:42:30+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/81891b7fc63c26f537f999dec1097fabbe870c5a"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "0bc917e13d2e1cf01472600257b653baddff478f",
+        "short": "0bc917e",
+        "message": "adds default env var to platformio.ini",
+        "date": "2023-11-23T05:45:14+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/0bc917e13d2e1cf01472600257b653baddff478f"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "1219cabae86b091ea95166b7e5f2282f542b6089",
+        "short": "1219cab",
+        "message": "adds libraries to platformio.ini",
+        "date": "2023-11-23T06:06:09+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/1219cabae86b091ea95166b7e5f2282f542b6089"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "ec7cdfa62b26f87e364e1139e9f240efdd476741",
+        "short": "ec7cdfa",
+        "message": "adds ./docs/ folder",
+        "date": "2023-11-23T09:28:12+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/ec7cdfa62b26f87e364e1139e9f240efdd476741"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "79ad70ab1e8dc0c86a9a31f1cc08bd394e2dc578",
+        "short": "79ad70a",
+        "message": "Edit installation platform io docs",
+        "date": "2023-11-23T09:36:54+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/79ad70ab1e8dc0c86a9a31f1cc08bd394e2dc578"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "e8cdee40416522d49bdb082703de97bcbaf77eea",
+        "short": "e8cdee4",
+        "message": "adds ./vscode/ to gitignore",
+        "date": "2023-11-23T09:41:38+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/e8cdee40416522d49bdb082703de97bcbaf77eea"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "ae0b87c62bd7bcc76f1f8079cff16da708e549df",
+        "short": "ae0b87c",
+        "message": "adds uml diagram",
+        "date": "2023-11-23T09:46:29+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/ae0b87c62bd7bcc76f1f8079cff16da708e549df"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "7125e278c03b772c57532201e51f84816daa7c56",
+        "short": "7125e27",
+        "message": "adds img folder + SOP for plantuml",
+        "date": "2023-11-23T23:06:18+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/7125e278c03b772c57532201e51f84816daa7c56"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "cfc366f0cafe494cda30cd817c0e5bf6dae64bc3",
+        "short": "cfc366f",
+        "message": "moves classes.plantuml to ./docs folder",
+        "date": "2023-11-23T23:12:51+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/cfc366f0cafe494cda30cd817c0e5bf6dae64bc3"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "9f2b043c9d2254372900ca1c3b5bd6fb1e4cd68f",
+        "short": "9f2b043",
+        "message": "fix: actually move classes.plantuml to ./docs folder",
+        "date": "2023-11-23T23:13:40+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/9f2b043c9d2254372900ca1c3b5bd6fb1e4cd68f"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "afb556a3a88fef093c6bcc9e60257ae2ec3601e6",
+        "short": "afb556a",
+        "message": "adds uml diagram for pacmans",
+        "date": "2023-11-23T23:36:40+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/afb556a3a88fef093c6bcc9e60257ae2ec3601e6"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "1057c10aadc0ec45ac2d0ee6eaa0a5081adab759",
+        "short": "1057c10",
+        "message": "modifies classes.plantuml + sop for plantuml + main-main.cpp\n\nTODO:\n- Paolo to finish PlayerUI uml\n- Christian to finish Lights uml\n- Christian to finish creating hardware schematic\n- Christian to finish MapManager uml",
+        "date": "2023-11-24T00:30:07+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/1057c10aadc0ec45ac2d0ee6eaa0a5081adab759"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "5a155715b7ba961b7818362e54936876c5b0875f",
+        "short": "5a15571",
+        "message": "Update .gitignore",
+        "date": "2023-11-24T05:42:48+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/5a155715b7ba961b7818362e54936876c5b0875f"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "988dbc45c8ef0660752302ea23774df04999ce8f",
+        "short": "988dbc4",
+        "message": "Create dev folder",
+        "date": "2023-11-24T05:55:53+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/988dbc45c8ef0660752302ea23774df04999ce8f"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "8a9f9c2711c1dbe2b73d45cc53025fa54e84f0ab",
+        "short": "8a9f9c2",
+        "message": "adds dev/christian/docs/ folder w/ map.plantuml file",
+        "date": "2023-11-24T06:03:50+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/8a9f9c2711c1dbe2b73d45cc53025fa54e84f0ab"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "e231593dcbd64d77f7a15e92aab4ca7aab07cb6a",
+        "short": "e231593",
+        "message": "Testing pp branch!",
+        "date": "2023-11-24T06:05:31+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/e231593dcbd64d77f7a15e92aab4ca7aab07cb6a"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "849c2fe9b99b1975b0a286a09dda5209ffa5189f",
+        "short": "849c2fe",
+        "message": "Merge pull request #1 from pedrigalchristian/cp-branch\n\ntest: add dev/christian/doc folder",
+        "date": "2023-11-24T06:07:01+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/849c2fe9b99b1975b0a286a09dda5209ffa5189f"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "bf730f4231288497914294b5aee9bed9eacfbc48",
+        "short": "bf730f4",
+        "message": "Merge pull request #2 from pedrigalchristian/pp\n\nTesting pp branch!",
+        "date": "2023-11-24T06:17:21+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/bf730f4231288497914294b5aee9bed9eacfbc48"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "078a9663ff4417498ee2c90bfd5985c978068cf9",
+        "short": "078a966",
+        "message": "adds more libraries to platformio.ini file + removes <vector> header from main-main.cpp",
+        "date": "2023-11-24T16:39:12+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/078a9663ff4417498ee2c90bfd5985c978068cf9"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "1f32df6eafe6c210969ab2070452451011944950",
+        "short": "1f32df6",
+        "message": "adds user libraries for all peripherals",
+        "date": "2023-11-24T22:27:57+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/1f32df6eafe6c210969ab2070452451011944950"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "0d2938a00b4b02f3f8a84f5de87642fd023a5972",
+        "short": "0d2938a",
+        "message": "fix: remove  under  on platformio.ini",
+        "date": "2023-11-24T22:34:59+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/0d2938a00b4b02f3f8a84f5de87642fd023a5972"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "fcb8a1ff83be7895a8fee4b4f338fa55a0efd662",
+        "short": "fcb8a1f",
+        "message": "Fixed gitignore file",
+        "date": "2023-11-26T03:23:00+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/fcb8a1ff83be7895a8fee4b4f338fa55a0efd662"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "6382d57ad8833c5cbf81dffccf951df98a520c6f",
+        "short": "6382d57",
+        "message": "Created UML diagram for Menu",
+        "date": "2023-11-26T03:23:34+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/6382d57ad8833c5cbf81dffccf951df98a520c6f"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "0ba68232781c5d3dfee01e42b3236bca6ac0db32",
+        "short": "0ba6823",
+        "message": "Added connections for Menu UML",
+        "date": "2023-11-26T03:25:32+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/0ba68232781c5d3dfee01e42b3236bca6ac0db32"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "488083a0359555302904c0036abc1950293ae00b",
+        "short": "488083a",
+        "message": "Update Menu UML",
+        "date": "2023-11-26T05:01:24+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/488083a0359555302904c0036abc1950293ae00b"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "c37f64a43e34017e2ad90fed5d21aeaafd595d8f",
+        "short": "c37f64a",
+        "message": "Fix State functions",
+        "date": "2023-11-26T05:19:46+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/c37f64a43e34017e2ad90fed5d21aeaafd595d8f"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "67c042e714b498d5d174e94da0752dab7d62f762",
+        "short": "67c042e",
+        "message": "First draft of Player UI/Menu code",
+        "date": "2023-11-26T11:58:07+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/67c042e714b498d5d174e94da0752dab7d62f762"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "0f46cefb435750d4598ca373c0a98f290d3199c2",
+        "short": "0f46cef",
+        "message": "Re-implemented Menu as graph data structure",
+        "date": "2023-11-27T11:39:50+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/0f46cefb435750d4598ca373c0a98f290d3199c2"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "82eba6efafc0620552c7b2fa1e26444ac468d133",
+        "short": "82eba6e",
+        "message": "Fix Player UI UML",
+        "date": "2023-11-27T11:42:10+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/82eba6efafc0620552c7b2fa1e26444ac468d133"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "68d4a4182d652b318089bd7d053acd2a6382b32f",
+        "short": "68d4a41",
+        "message": "Integrating dev code for menu graph to main src code",
+        "date": "2023-11-28T01:56:29+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/68d4a4182d652b318089bd7d053acd2a6382b32f"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "e0c3bf3f25deb10098ffe20faa117d9f435e2c11",
+        "short": "e0c3bf3",
+        "message": "adds config.h, pacman.h; adds cout usage in src/ folder",
+        "date": "2023-11-28T01:58:55+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/e0c3bf3f25deb10098ffe20faa117d9f435e2c11"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "b05fbc9cc818c01646eda47aba34b272ac19413d",
+        "short": "b05fbc9",
+        "message": "Merge branch 'main' into pp",
+        "date": "2023-11-28T02:28:05+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/b05fbc9cc818c01646eda47aba34b272ac19413d"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "37730201d779cdb80ebfb77393efecbc3e099158",
+        "short": "3773020",
+        "message": "Merge pull request #3 from pedrigalchristian/pp\n\nfeat: Create menu graph (menu_graph, state_node, event) code",
+        "date": "2023-11-28T02:32:47+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/37730201d779cdb80ebfb77393efecbc3e099158"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "4e8eb1713170247260ede286332cce562441b622",
+        "short": "4e8eb17",
+        "message": "feat: Creating menu_display branch",
+        "date": "2023-11-28T05:50:27+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/4e8eb1713170247260ede286332cce562441b622"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "fe5128cdd58b9bee6dbe526b83fd4f28c773b17d",
+        "short": "fe5128c",
+        "message": "feat: creates src code for menu_display",
+        "date": "2023-11-28T06:13:55+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/fe5128cdd58b9bee6dbe526b83fd4f28c773b17d"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "65ddcee08c721a44b594993e09598f4df2983c1b",
+        "short": "65ddcee",
+        "message": "fix: updates src code to include timing",
+        "date": "2023-11-28T06:22:13+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/65ddcee08c721a44b594993e09598f4df2983c1b"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "d3fc8fdcb651de4a2a20867b23a2669c7dc9453e",
+        "short": "d3fc8fd",
+        "message": "doc: adds sop to create new src code",
+        "date": "2023-11-28T06:33:32+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/d3fc8fdcb651de4a2a20867b23a2669c7dc9453e"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "e3fdfc338846a5e401adcb818f45b0f3f6e55474",
+        "short": "e3fdfc3",
+        "message": "feat: adds hw implementation of coin acceptor, button, display (not in classes tho)",
+        "date": "2023-11-28T12:05:47+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/e3fdfc338846a5e401adcb818f45b0f3f6e55474"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "0f30187cfe4a2193293064575ba590aab4f23f1b",
+        "short": "0f30187",
+        "message": "Merge pull request #4 from pedrigalchristian/menu_display\n\nCreate LED display for Menu",
+        "date": "2023-11-28T13:18:48+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/0f30187cfe4a2193293064575ba590aab4f23f1b"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "f7b4843d3c88d9faf7f3a881ebfd67e2c1f87e53",
+        "short": "f7b4843",
+        "message": "feat: creation of pacman (car) and sample src code",
+        "date": "2023-11-29T02:03:49+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/f7b4843d3c88d9faf7f3a881ebfd67e2c1f87e53"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "0259fec2f373bc77fbefe80bec57258d3caa14d5",
+        "short": "0259fec",
+        "message": "[BREAKING]: moves all esp32 to a sub-project to avoid linking errors + ble feature",
+        "date": "2023-11-29T06:32:54+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/0259fec2f373bc77fbefe80bec57258d3caa14d5"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "a00f2131b396e0b78f7daf439fefc5b3ae786cd2",
+        "short": "a00f213",
+        "message": "adds HardwareSerial port to sender.cpp",
+        "date": "2023-11-29T06:57:36+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/a00f2131b396e0b78f7daf439fefc5b3ae786cd2"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "bb736c6ae8f302014748dc451bea461ea6e121d3",
+        "short": "bb736c6",
+        "message": "feat: working on FastLED display",
+        "date": "2023-11-29T07:08:05+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/bb736c6ae8f302014748dc451bea461ea6e121d3"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "141e9cec4b6beb46052876b93bdb3aa12e77cae3",
+        "short": "141e9ce",
+        "message": "feat: programmed LED strip based on timer",
+        "date": "2023-11-29T10:06:11+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/141e9cec4b6beb46052876b93bdb3aa12e77cae3"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "41140a70cce2ee5c1bb3fb35c89881fb570bd9a4",
+        "short": "41140a7",
+        "message": "feat: start to integrate LED lights with UI",
+        "date": "2023-11-29T10:41:03+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/41140a70cce2ee5c1bb3fb35c89881fb570bd9a4"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "3bb9dba4eb025a19800d95fce278272425e4a5ba",
+        "short": "3bb9dba",
+        "message": "feat: editing pacman_config for DATA pin for FastLED",
+        "date": "2023-11-29T10:58:55+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/3bb9dba4eb025a19800d95fce278272425e4a5ba"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "be29a0790b9588f83897a7fc01a7aea6a2cbfcfc",
+        "short": "be29a07",
+        "message": "Merge pull request #5 from pedrigalchristian/light_section_display\n\nLight section display",
+        "date": "2023-11-29T11:00:48+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/be29a0790b9588f83897a7fc01a7aea6a2cbfcfc"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "621beda1cdb365f8ee382a26e100e935920f3f69",
+        "short": "621beda",
+        "message": "feat: joystick class + light_section_display.cpp + gampeplay.cpp",
+        "date": "2023-11-30T05:06:10+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/621beda1cdb365f8ee382a26e100e935920f3f69"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "e397a58a4b7fd6219d3acf3d3129880606e733a2",
+        "short": "e397a58",
+        "message": "Merge branch 'main' into feat-car-ble",
+        "date": "2023-11-30T06:10:41+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/e397a58a4b7fd6219d3acf3d3129880606e733a2"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "7731710995a13868bb6e5f59be63437207517747",
+        "short": "7731710",
+        "message": "Merge pull request #7 from pedrigalchristian/feat-car-ble\n\nFeat car ble",
+        "date": "2023-11-30T06:12:17+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/7731710995a13868bb6e5f59be63437207517747"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "371b1fc77204ef28ca78def9411af9ee2cd74de2",
+        "short": "371b1fc",
+        "message": "Merge pull request #8 from pedrigalchristian/docs-create-new-src-codes\n\ndoc: adds sop to create new src code",
+        "date": "2023-11-30T06:12:58+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/371b1fc77204ef28ca78def9411af9ee2cd74de2"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "858ac1e8949b696776e5cc972ffedaa7ba68ddf0",
+        "short": "858ac1e",
+        "message": "updates gameplay with sensors",
+        "date": "2023-11-30T13:21:43+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/858ac1e8949b696776e5cc972ffedaa7ba68ddf0"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "22f7e53bdd5d05cf3692631f26acb2c82b135c36",
+        "short": "22f7e53",
+        "message": "feat: drive pacman car with joystick over ESP-NOW\n\n- Sender reads joystick X/Y (pins 32/33) and sends them to the car's MAC.\n- Receiver creates a Pacman for player one and drives it with move2().\n- Add turnLeft(), turnRight() and joystick-to-motor mapping (move2) to\n  esp32 pacman.h.\n- Gameplay: LED countdown and distance sensor setup; testing sketch updates.\n- Also commits .DS_Store and VS Code configuration.",
+        "date": "2023-12-04T07:42:20+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/22f7e53bdd5d05cf3692631f26acb2c82b135c36"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "4d40707cc70adf6a695a72f84731194861980bf9",
+        "short": "4d40707",
+        "message": "feat: score gameplay with VL53L0X distance sensor\n\n- Switch from the Adafruit to the Pololu VL53L0X library in continuous\n  ranging mode (gameplay and single_tof_reader).\n- Add ResetGame event, a 35 s GAME_TIME and a time-left display.\n- Tune MAX_LEFT_SENSOR_RANGE and drop the serstream/map/vector includes.",
+        "date": "2023-12-04T09:47:05+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/4d40707cc70adf6a695a72f84731194861980bf9"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "c205b06fbfca8ecf398654f46c03b02698b2b48c",
+        "short": "c205b06",
+        "message": "refactor(gameplay): shrink globals and drop unused dependencies\n\n- Use uint8_t for score and timer globals; comment out the unused\n  VL53L0X sensor and printOut macro.\n- Remove the Adafruit_VL53L0X and SPI dependencies and the gameplay env's\n  extra lib_deps.\n- Remove PLAYER_PINS from include/pacman_config.h (the car's pins live in\n  the esp32 project).\n- Move the time-left readout on the LCD.",
+        "date": "2023-12-04T11:00:07+00:00",
+        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/c205b06fbfca8ecf398654f46c03b02698b2b48c"
+      },
+      "media": []
+    }
+  ]
+}
