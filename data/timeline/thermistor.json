@@ -233,11 +233,11 @@
     },
     {
       "commit": {
-        "sha": "a4e1133db851242ece6147f3a28845c1ba721bbc",
-        "short": "a4e1133",
-        "message": "chore: ignore docs/deliverables\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+        "sha": "37a194505d5e13bf8cd10222810692e54a076fbc",
+        "short": "37a1945",
+        "message": "chore: ignore docs/deliverables",
         "date": "2026-12-13T10:32:50+00:00",
-        "url": "https://github.com/pedrigalchristian/thermistor/commit/a4e1133db851242ece6147f3a28845c1ba721bbc"
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/37a194505d5e13bf8cd10222810692e54a076fbc"
       },
       "media": []
     }
