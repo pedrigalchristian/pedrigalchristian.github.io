@@ -20,6 +20,9 @@ const Portfolio = (() => {
     return n;
   };
 
+  // Hide/show without relying on CSS (a stale cached stylesheet can't break it).
+  const setShown = (node, shown) => { node.hidden = !shown; node.style.display = shown ? "" : "none"; };
+
   const getJSON = async (url, fallback) => {
     try {
       const r = await fetch(url, { cache: "no-cache" });
@@ -86,7 +89,7 @@ const Portfolio = (() => {
     const filter = $("#tag-filter");
     let active = null;
     const apply = () => {
-      for (const c of cards) c.hidden = active && !c.dataset.tags.split("|").includes(active);
+      for (const c of cards) setShown(c, !active || c.dataset.tags.split("|").includes(active));
       for (const b of filter.children) b.classList.toggle("active", b.dataset.tag === (active || ""));
     };
     const chip = (label, tag) => el("button", {
@@ -197,8 +200,8 @@ const Portfolio = (() => {
     for (const b of document.querySelectorAll("[data-view]")) {
       b.addEventListener("click", () => {
         for (const o of document.querySelectorAll("[data-view]")) o.classList.toggle("active", o === b);
-        list.hidden = b.dataset.view !== "timeline";
-        gallery.hidden = b.dataset.view !== "gallery";
+        setShown(list, b.dataset.view === "timeline");
+        setShown(gallery, b.dataset.view === "gallery");
       });
     }
 
