@@ -1335,11 +1335,7 @@
         "hash": "f9b620de8b7fe64c9ff493fd88082c3af746514c"
       }
     ],
-    "pins": {},
-    "about": {
-      "title": "about",
-      "blurb": "A short description of what this document is about. --- Briefly explain the purpose of this document. What problem does it address? Who is it for? Point one Point two Point three Last updated: YYYY-MM-DD"
-    }
+    "pins": {}
   },
   "woodworking": {
     "items": [

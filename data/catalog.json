@@ -117,8 +117,8 @@
     },
     {
       "id": "time-capsule",
-      "title": "about",
-      "blurb": "A short description of what this document is about. --- Briefly explain the purpose of this document. What problem does it address? Who is it for? Point one Point two Point three Last updated: YYYY-MM-DD",
+      "title": "Audio Time Capsule",
+      "blurb": "A handheld music box that plays personal recorded messages, showing the date each one was recorded, plus a short playlist of songs. Arduino Nano firmware and a custom KiCad circuit board.",
       "tags": [
         "embedded",
         "arduino",
