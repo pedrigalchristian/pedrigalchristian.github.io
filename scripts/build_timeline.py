@@ -33,6 +33,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -77,17 +78,39 @@ def commits_from_api(repo: str) -> list[dict]:
         page += 1
 
 
-def commits_from_git(path: Path) -> list[dict]:
-    fmt = "%H%x1f%aI%x1f%B%x1e"
-    r = subprocess.run(["git", "-C", str(path), "log", "HEAD", f"--format={fmt}"],
-                       check=True, capture_output=True, text=True)
+# Files whose line counts say nothing about the amount of work (data, lockfiles, generated output).
+NOISE = re.compile(r"(\.(csv|tsv|json|lock|svg|map|min\.js|min\.css)$|(^|/)(package-lock\.json|yarn\.lock|"
+                   r"poetry\.lock|Pipfile\.lock|Doxyfile)$|(^|/)(html|latex)/)", re.I)   # html/, latex/: Doxygen output
+
+
+def commits_from_git(path: Path, rev: str = "HEAD") -> list[dict]:
+    """Commits with their tags and lines changed (added + removed, text files only, data/lockfiles excluded)."""
+    fmt = "%x1e%H%x1f%aI%x1f%D%x1f%B%x1d"
+    r = subprocess.run(["git", "-C", str(path), "log", rev, "--decorate-refs=refs/tags", "--numstat", f"--format={fmt}"],
+                       check=True, capture_output=True, text=True, errors="replace")
     out = []
     for rec in r.stdout.split("\x1e"):
-        rec = rec.strip("\n")
-        if rec:
-            sha, date, msg = rec.split("\x1f", 2)
-            out.append({"sha": sha, "date": date, "message": msg.strip()})
+        if not rec.strip():
+            continue
+        head, _, stats = rec.partition("\x1d")
+        sha, date, refs, msg = head.split("\x1f", 3)
+        lines = 0
+        for row in stats.strip().splitlines():
+            parts = row.split("\t")
+            if len(parts) == 3 and parts[0] != "-" and not NOISE.search(parts[2]):
+                lines += int(parts[0]) + int(parts[1])
+        tags = [t.strip()[5:] for t in refs.split(",") if t.strip().startswith("tag: ")]
+        out.append({"sha": sha, "date": date, "message": msg.strip(), "tags": tags, "lines": lines})
     return out
+
+
+def clone(repo: str, into: Path) -> Path:
+    """Bare clone of a public repo (its default branch is HEAD)."""
+    dest = into / repo.replace("/", "__")
+    if not dest.exists():
+        subprocess.run(["git", "clone", "--bare", "--quiet", f"https://github.com/{repo}.git", str(dest)],
+                       check=True, capture_output=True, text=True)
+    return dest
 
 
 def repo_info(repo: str) -> dict:
@@ -213,6 +236,47 @@ def photo_groups(items: list[dict], commit_times: list[datetime]) -> list[dict]:
     return groups
 
 
+HIGHLIGHT = re.compile(r"^\s*highlight\s*:\s*(.*?)\s*$", re.I | re.M)
+# "feat!:" / "fix(scope)!:" (conventional commits), a "BREAKING CHANGE:" footer, or a "[BREAKING]" / "BREAKING:" subject.
+BREAKING = re.compile(r"^\w+(\([^)]*\))?!:|^BREAKING[ -]CHANGE\s*:|^\[?BREAKING\]?\s*:", re.M)
+LARGE_MIN_LINES = 100   # never call a commit "large" below this
+LARGE_MAX = 10          # at most this many size highlights per project
+
+
+def large_threshold(commits: list[dict]) -> int | None:
+    """Lines changed that make a commit 'large' for this project: its top 10% (90th percentile), at least
+    LARGE_MIN_LINES. Relative to each project, so a big repo and a tiny one are both judged fairly."""
+    sizes = sorted(c["lines"] for c in commits if c.get("lines"))
+    if not sizes:
+        return None
+    p90 = sizes[min(len(sizes) - 1, int(len(sizes) * 0.9))]
+    return max(p90, LARGE_MIN_LINES)
+
+
+def highlights(commits: list[dict]) -> dict[str, dict]:
+    """sha -> {"reasons": [...], "title": optional headline}. Reasons: tag, highlight (trailer), breaking, large."""
+    out: dict[str, dict] = {}
+    thr = large_threshold(commits)
+    if thr:
+        big = sorted((c for c in commits if c.get("lines", 0) >= thr), key=lambda c: -c["lines"])[:LARGE_MAX]
+        for c in big:
+            out.setdefault(c["sha"], {"reasons": []})["reasons"].append("large")
+    for c in commits:
+        h = out.get(c["sha"], {"reasons": []})
+        m = HIGHLIGHT.search(c["message"])
+        if m and m.group(1).lower() not in ("no", "none", "false"):
+            h["reasons"].insert(0, "highlight")
+            if m.group(1).lower() not in ("yes", "true", ""):
+                h["title"] = m.group(1)
+        if BREAKING.search(c["message"]):
+            h["reasons"].insert(0, "breaking")
+        if c.get("tags"):
+            h["reasons"].insert(0, "tag")
+        if h["reasons"]:
+            out[c["sha"]] = h
+    return out
+
+
 def build(project: dict, commits: list[dict] | None, media_entry: dict, repo: str) -> list[dict]:
     items = media_entry.get("items", [])
     by_name = {i["name"]: i for i in items}
@@ -220,10 +284,18 @@ def build(project: dict, commits: list[dict] | None, media_entry: dict, repo: st
     pid = project["id"]
     commits = sorted(commits or [], key=lambda c: utc(c["date"]))
 
-    entries = [{"commit": {"sha": c["sha"], "short": c["sha"][:7], "message": c["message"],
-                           "date": utc(c["date"]).isoformat(),
-                           "url": f"https://github.com/{repo}/commit/{c['sha']}"}, "media": []}
-               for c in commits]
+    marks = highlights(commits)
+    entries = []
+    for c in commits:
+        entry = {"sha": c["sha"], "short": c["sha"][:7], "message": c["message"],
+                 "date": utc(c["date"]).isoformat(), "url": f"https://github.com/{repo}/commit/{c['sha']}"}
+        if c.get("lines"):
+            entry["lines"] = c["lines"]
+        if c.get("tags"):
+            entry["tags"] = c["tags"]
+        if c["sha"] in marks:
+            entry["highlight"] = marks[c["sha"]]
+        entries.append({"commit": entry, "media": []})
 
     pinned: dict[str, int] = {}
     for idx, c in enumerate(commits):  # Media: trailers
@@ -271,6 +343,8 @@ def find_local_clone(root: Path, name: str) -> Path | None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--local-repos", type=Path, help="folder of local clones (e.g. ~/Dev); used instead of the API when a matching clone exists")
+    ap.add_argument("--clone-dir", type=Path,
+                    help="clone public repos here to read commits (line counts, tags); default: a temp folder")
     ap.add_argument("--offline", action="store_true", help="never call the GitHub API")
     args = ap.parse_args()
 
@@ -293,6 +367,7 @@ def main() -> int:
     fresh = {r["full_name"].lower() for r in gh.values()}
     projects = catalog(site, media, gh)
 
+    clone_dir = args.clone_dir or Path(tempfile.mkdtemp(prefix="portfolio-clones-"))
     last_commit: dict[str, str] = {}
     written = set()
     for p in projects:
@@ -309,8 +384,12 @@ def main() -> int:
                     commits = None   # private or gone: never publish its commit messages, even from a local clone
                 elif local and (local / ".git").exists():
                     commits = commits_from_git(local)
-                elif not args.offline and not repos[repo].get("missing"):
-                    commits = commits_from_api(repo)
+                elif not args.offline:
+                    try:
+                        commits = commits_from_git(clone(repo, clone_dir))
+                    except subprocess.CalledProcessError as e:
+                        warn(f"{p['id']}: clone failed ({e.stderr.strip()[-200:]}); using the API (no line counts)")
+                        commits = commits_from_api(repo)
             except (urllib.error.URLError, subprocess.CalledProcessError) as e:
                 warn(f"{p['id']}: couldn't read commits for {repo}: {e}")
         if commits:

@@ -6,8 +6,14 @@
         "sha": "bc8085b30dcb97af030c3da8e7ef78dd8a793e9e",
         "short": "bc8085b",
         "message": "chore: import MATLAB utilities from iCloud Documents/MATLAB/utilities\n\nReorganized into linear_algebra/, optimal_control/, misc/ and third_party/.\nAutosave (.asv) files, CVS metadata and redundant .zip archives omitted.",
-        "date": "2026-12-12T21:59:06+00:00",
-        "url": "https://github.com/pedrigalchristian/matlab_utilities/commit/bc8085b30dcb97af030c3da8e7ef78dd8a793e9e"
+        "date": "2026-12-12T13:59:06-08:00",
+        "url": "https://github.com/pedrigalchristian/matlab_utilities/commit/bc8085b30dcb97af030c3da8e7ef78dd8a793e9e",
+        "lines": 14885,
+        "highlight": {
+          "reasons": [
+            "large"
+          ]
+        }
       },
       "media": []
     },
@@ -16,8 +22,9 @@
         "sha": "32eeb29cdfa6c51a807079962d1ae459d179d2ee",
         "short": "32eeb29",
         "message": "docs: add help text to utilities and write README",
-        "date": "2026-12-12T22:22:52+00:00",
-        "url": "https://github.com/pedrigalchristian/matlab_utilities/commit/32eeb29cdfa6c51a807079962d1ae459d179d2ee"
+        "date": "2026-12-12T14:22:52-08:00",
+        "url": "https://github.com/pedrigalchristian/matlab_utilities/commit/32eeb29cdfa6c51a807079962d1ae459d179d2ee",
+        "lines": 224
       },
       "media": []
     },
@@ -26,8 +33,9 @@
         "sha": "3353205c988f9346469c8b70ff1470fb0a03e961",
         "short": "3353205",
         "message": "chore: add basic-multiple-interval-pseudospectral as submodule",
-        "date": "2026-12-12T22:22:52+00:00",
-        "url": "https://github.com/pedrigalchristian/matlab_utilities/commit/3353205c988f9346469c8b70ff1470fb0a03e961"
+        "date": "2026-12-12T14:22:52-08:00",
+        "url": "https://github.com/pedrigalchristian/matlab_utilities/commit/3353205c988f9346469c8b70ff1470fb0a03e961",
+        "lines": 4
       },
       "media": []
     }

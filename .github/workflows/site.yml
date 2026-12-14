@@ -10,7 +10,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 * * * *"   # hourly at :17, so OneDrive changes (new folders, photos, about.txt) show up within the hour
+    - cron: "17 9 * * *"   # daily, 09:17 UTC; run it from the Actions tab to update sooner
   workflow_dispatch:
     inputs:
       force:

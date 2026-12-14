@@ -28,7 +28,7 @@ Tile order: featured, then projects with photos, then most recent commit or phot
 ### From your phone
 
 - **New project:** in the OneDrive app, create `OneDrivePictures/Projects/<name>/publish/`. Its tile appears on the
-  next build (hourly), or right away if you start one from the GitHub app: *Actions → Build & deploy site → Run
+  next daily build, or right away if you start one from the GitHub app: *Actions → Build & deploy site → Run
   workflow*. A folder named like one of your public repos is joined to that repo automatically.
 - **Tile text:** add or edit `publish/about.txt` in that folder (dev-sync puts a template in the folders it makes).
   It wins over everything else:
@@ -55,7 +55,15 @@ Tile order: featured, then projects with photos, then most recent commit or phot
    survive the sync). The next build picks it up without re-downloading the photo. Without a caption, a
    descriptive filename is shown instead (`BallOnBeam-Version4.heic` → "Ball On Beam Version 4"); camera
    names like `IMG_5585` show nothing.
-6. The site rebuilds daily, on every push, or on demand (Actions → *Build & deploy site* → Run workflow).
+6. **Highlighted commits** get their own timeline entry (other commits without photos fold into one line):
+   - **You choose:** add a `Highlight:` line to the commit message. `Highlight: yes` marks it; any other text
+     becomes its headline, e.g. `Highlight: First time it balanced on its own`.
+   - **Releases:** commits with a git tag (`git tag v1.0 && git push --tags`).
+   - **Breaking changes:** `feat!:` / `fix(scope)!:`, a `BREAKING CHANGE:` footer, or a `[BREAKING]` subject.
+   - **Large commits:** the project's top 10% by lines added + removed (at least 100 lines, at most 10 per
+     project). Data files, lockfiles and generated Doxygen output don't count.
+   `feat:` alone doesn't highlight: it's on a third to two thirds of commits in these repos.
+7. The site rebuilds daily, on every push, or on demand (Actions → *Build & deploy site* → Run workflow).
 
 Videos over 4 minutes are skipped. Trim them, or upload them to YouTube and add the URL to the project's `"youtube"` list.
 

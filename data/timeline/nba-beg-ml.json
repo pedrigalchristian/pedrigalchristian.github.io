@@ -6,8 +6,9 @@
         "sha": "f56e27824312f98ec26ab411f074929716ad3e83",
         "short": "f56e278",
         "message": "initial commit",
-        "date": "2025-03-10T05:54:13+00:00",
-        "url": "https://github.com/pedrigalchristian/nba-beg-ml/commit/f56e27824312f98ec26ab411f074929716ad3e83"
+        "date": "2025-03-09T22:54:13-07:00",
+        "url": "https://github.com/pedrigalchristian/nba-beg-ml/commit/f56e27824312f98ec26ab411f074929716ad3e83",
+        "lines": 2
       },
       "media": []
     },
@@ -16,8 +17,14 @@
         "sha": "c93017dbe34a369396069b4a7e9dd66b223228e4",
         "short": "c93017d",
         "message": "add working state of final project",
-        "date": "2025-03-10T05:54:47+00:00",
-        "url": "https://github.com/pedrigalchristian/nba-beg-ml/commit/c93017dbe34a369396069b4a7e9dd66b223228e4"
+        "date": "2025-03-09T22:54:47-07:00",
+        "url": "https://github.com/pedrigalchristian/nba-beg-ml/commit/c93017dbe34a369396069b4a7e9dd66b223228e4",
+        "lines": 997,
+        "highlight": {
+          "reasons": [
+            "large"
+          ]
+        }
       },
       "media": []
     },
@@ -26,28 +33,9 @@
         "sha": "c0d671ba4d2d1ecb02097cd1f6f85a71e02fa245",
         "short": "c0d671b",
         "message": "add docs + cleaned code before submission",
-        "date": "2025-03-17T03:29:28+00:00",
-        "url": "https://github.com/pedrigalchristian/nba-beg-ml/commit/c0d671ba4d2d1ecb02097cd1f6f85a71e02fa245"
-      },
-      "media": []
-    },
-    {
-      "commit": {
-        "sha": "9b14c010f2ee6c96663de63350edaf0a5b6cf093",
-        "short": "9b14c01",
-        "message": "docs: add file headers, docstrings and README",
-        "date": "2026-12-12T22:22:52+00:00",
-        "url": "https://github.com/pedrigalchristian/nba-beg-ml/commit/9b14c010f2ee6c96663de63350edaf0a5b6cf093"
-      },
-      "media": []
-    },
-    {
-      "commit": {
-        "sha": "2ee2309f42cc1594ab7769cf5591afc6f3f68915",
-        "short": "2ee2309",
-        "message": "Merge pull request #1 from pedrigalchristian/docs/cleanup\n\ndocs: add file headers, docstrings and README",
-        "date": "2026-12-13T10:36:13+00:00",
-        "url": "https://github.com/pedrigalchristian/nba-beg-ml/commit/2ee2309f42cc1594ab7769cf5591afc6f3f68915"
+        "date": "2025-03-16T20:29:28-07:00",
+        "url": "https://github.com/pedrigalchristian/nba-beg-ml/commit/c0d671ba4d2d1ecb02097cd1f6f85a71e02fa245",
+        "lines": 497
       },
       "media": []
     }

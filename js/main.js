@@ -129,6 +129,19 @@ const Portfolio = (() => {
     return stem.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/([A-Za-z])(\d)/g, "$1 $2")
       .split(/[-_\s]+/).filter(Boolean).join(" ");
   }
+  // Why a commit is highlighted on the timeline (see build_timeline.py): a git tag, a "Highlight:" trailer,
+  // a breaking change, or one of the project's largest commits by lines changed.
+  function badges(c) {
+    const out = [];
+    for (const t of c.tags || []) out.push(el("span", { class: "hl hl-tag", text: t, title: "Tagged release" }));
+    for (const r of c.highlight.reasons) {
+      if (r === "highlight") out.push(el("span", { class: "hl hl-star", text: "★ highlight" }));
+      if (r === "breaking") out.push(el("span", { class: "hl hl-breaking", text: "breaking change" }));
+      if (r === "large") out.push(el("span", { class: "hl", text: `${c.lines.toLocaleString()} lines`,
+        title: "One of this project's largest commits (lines added + removed)" }));
+    }
+    return out;
+  }
   function tile(item, onOpen) {
     const isVideo = item.type === "video";
     const caption = captionOf(item);
@@ -215,16 +228,20 @@ const Portfolio = (() => {
         quietRun = [];
       };
       for (const e of ordered) {
-        if (e.commit && !e.media.length) { quietRun.push(e); continue; }
+        if (e.commit && !e.media.length && !e.commit.highlight) { quietRun.push(e); continue; }
         flushQuiet();
         const c = e.commit;
         // A commit entry shows only media attached to it (Media: trailer or pins.txt); photo entries stand alone.
-        list.append(el("li", { class: c ? "" : "photos" },
+        const h = c && c.highlight;
+        const subject = c ? c.message.split("\n")[0] : "";
+        list.append(el("li", { class: c ? (h ? "highlight" : "") : "photos" },
           el("div", { class: "tl-head" },
             c ? el("a", { class: "tl-sha", href: c.url, text: c.short }) : el("span", { class: "tl-kind", text: "Photos" }),
             el("span", { class: "tl-date", text: c ? fmtDate(c.date) : (e.label || fmtDate(e.date)) }),
+            ...(h ? badges(c) : []),
           ),
-          c ? el("p", { class: "tl-msg", text: c.message.split("\n")[0] }) : null,
+          h && h.title ? el("p", { class: "tl-title", text: h.title }) : null,
+          c ? el("p", { class: "tl-msg" + (h && h.title ? " sub" : ""), text: subject }) : null,
           el("div", { class: "tl-media" }, inOrder(e.media).map((m) => tile(m, openLightbox))),
         ));
       }

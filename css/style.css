@@ -93,6 +93,14 @@ h1, h2, h3 { line-height: 1.2; }
 .tl-date { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tl-sha { font: .8rem ui-monospace, SFMono-Regular, Menlo, monospace; }
 .tl-msg { margin: 4px 0 10px; font-weight: 500; white-space: pre-line; }
+.tl-title { margin: 4px 0 0; font-weight: 600; font-size: 1.05rem; }
+.tl-msg.sub { color: var(--muted); font-weight: 400; font-size: .9rem; }
+.timeline > li.highlight { padding-bottom: 20px; }
+.timeline > li.highlight::before { background: var(--accent); }
+.hl { font-size: .72rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+.hl-tag { color: var(--accent); border-color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.hl-star { color: #d4a017; border-color: #d4a017; }
+.hl-breaking { color: #e5534b; border-color: #e5534b; }
 .tl-msg.collapsed { color: var(--muted); font-weight: 400; font-size: .9rem; }
 .tl-media { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
 .timeline .quiet { padding-bottom: 6px; }

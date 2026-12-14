@@ -20,7 +20,7 @@
       "media": "Thermistor",
       "featured": true,
       "youtube": [],
-      "updated": "2026-12-13T10:32:50+00:00"
+      "updated": "2026-12-13T23:03:50-08:00"
     },
     {
       "id": "ball-on-beam",
@@ -35,7 +35,7 @@
       "media": "ball-on-beam",
       "featured": true,
       "youtube": [],
-      "updated": "2024-03-21T03:04:31+00:00"
+      "updated": "2024-03-20T20:04:31-07:00"
     },
     {
       "id": "3d-pacman",
@@ -49,7 +49,7 @@
       "media": "3d-pacman",
       "featured": false,
       "youtube": [],
-      "updated": "2023-12-04T11:00:07+00:00"
+      "updated": "2026-12-13T02:38:03-08:00"
     },
     {
       "id": "breadboard-circuits",
@@ -84,7 +84,7 @@
       "repo": "pedrigalchristian/thread-synchronization",
       "blurb": "",
       "tags": [],
-      "updated": "2026-12-14T04:58:15+00:00"
+      "updated": "2026-12-13T20:58:15-08:00"
     },
     {
       "id": "time-capsule",
@@ -98,15 +98,7 @@
       ],
       "repo": "pedrigalchristian/time-capsule",
       "media": "time-capsule",
-      "updated": "2026-12-14T04:54:03+00:00"
-    },
-    {
-      "id": "nba-beg-ml",
-      "media": "nba-beg-ml",
-      "repo": "pedrigalchristian/nba-beg-ml",
-      "blurb": "Beginner Machine Learning Project",
-      "tags": [],
-      "updated": "2026-12-13T10:36:13+00:00"
+      "updated": "2026-12-13T20:54:03-08:00"
     },
     {
       "id": "paging-tlb",
@@ -114,7 +106,7 @@
       "repo": "pedrigalchristian/paging_tlb",
       "blurb": "Paging and TLB simulator in C (operating systems project)",
       "tags": [],
-      "updated": "2026-12-12T22:22:53+00:00"
+      "updated": "2026-12-12T14:22:53-08:00"
     },
     {
       "id": "process-creation",
@@ -122,7 +114,7 @@
       "repo": "pedrigalchristian/process-creation",
       "blurb": "Process creation with fork/exec in C++, Python and shell",
       "tags": [],
-      "updated": "2026-12-12T22:22:53+00:00"
+      "updated": "2026-12-12T14:22:53-08:00"
     },
     {
       "id": "bash-utilities",
@@ -130,7 +122,7 @@
       "repo": "pedrigalchristian/bash_utilities",
       "blurb": "macOS shell utilities: Finder tagging, Desktop cleanup, headless MATLAB runner",
       "tags": [],
-      "updated": "2026-12-12T22:22:52+00:00"
+      "updated": "2026-12-12T14:22:52-08:00"
     },
     {
       "id": "diy-logging",
@@ -138,7 +130,7 @@
       "repo": "pedrigalchristian/diy-logging",
       "blurb": "Arduino sensor logging to CSV over serial (ultrasonic + Python logger)",
       "tags": [],
-      "updated": "2026-12-12T22:22:52+00:00"
+      "updated": "2026-12-12T14:22:52-08:00"
     },
     {
       "id": "home-security",
@@ -146,7 +138,7 @@
       "repo": "pedrigalchristian/home-security",
       "blurb": "Self-hosted home security NVR with Frigate on a Raspberry Pi",
       "tags": [],
-      "updated": "2026-12-12T22:22:52+00:00"
+      "updated": "2026-12-12T14:22:52-08:00"
     },
     {
       "id": "matlab-utilities",
@@ -154,7 +146,7 @@
       "repo": "pedrigalchristian/matlab_utilities",
       "blurb": "MATLAB helpers for linear algebra, LQR and optimal control, plus credited third-party tools",
       "tags": [],
-      "updated": "2026-12-12T22:22:52+00:00"
+      "updated": "2026-12-12T14:22:52-08:00"
     },
     {
       "id": "adaptive-navigation",
@@ -169,7 +161,15 @@
       "media": "adaptive_navigation",
       "featured": false,
       "youtube": [],
-      "updated": "2025-10-02T22:12:56+00:00"
+      "updated": "2025-08-19T00:28:23+00:00"
+    },
+    {
+      "id": "nba-beg-ml",
+      "media": "nba-beg-ml",
+      "repo": "pedrigalchristian/nba-beg-ml",
+      "blurb": "Beginner Machine Learning Project",
+      "tags": [],
+      "updated": "2025-03-16T20:29:28-07:00"
     },
     {
       "id": "cp-data-structures",
