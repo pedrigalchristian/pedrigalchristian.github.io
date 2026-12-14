@@ -100,3 +100,10 @@ scripts/install_dev_sync.sh                   # run automatically on folder chan
 scripts/install_dev_sync.sh --remove          # stop the automation
 ```
 Re-run `install_dev_sync.sh` if this portfolio folder moves.
+
+## Future to-dos
+
+- **Project READMEs on the site:** consider showing all or part of each repo's README on its project page,
+  where it describes the project better than the short blurb in `data/projects.json`. Open questions: the whole
+  README or a chosen section, fetching it at build time (like the timelines) vs. in the browser, and handling
+  relative image links and repos without a README.

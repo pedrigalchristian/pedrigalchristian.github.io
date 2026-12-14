@@ -17,8 +17,9 @@ For each of your repos (origin = github.com/pedrigalchristian/<name>, or no orig
                                         to confirm; if not, it's blocked and reported
   - has no GitHub repo yet             → created (private automatically; public after scan + confirmation) and
                                         all branches and tags pushed
-  - whenever a repo becomes public (created or switched) → an empty <name>/publish/ media folder is made in the
-                                        OneDrive Projects folder, unless one with that name already exists
+  - every public repo (new or existing) → has an empty <name>/publish/ media folder in the OneDrive Projects
+                                        folder; made if missing (any capitalization counts as existing).
+                                        Not for the Pages site repo. `git config devsync.ignore true` opts out.
 Skipped with a note: repos owned by someone else, forks (GitHub won't make them private), repos archived on GitHub,
 repos with no commits, folders that aren't git repos, name clashes, and any repo with `git config devsync.ignore true`.
 Nothing is ever deleted, and folders moved to archived/ or removed are left alone on GitHub.
@@ -278,6 +279,8 @@ def main() -> int:
                 skipped.append(f"{repo.rel}: archived on GitHub, visibility not changed")
             continue
         if g["visibility"] == repo.want:
+            if repo.want == "PUBLIC" and name not in NEVER_PRIVATE and (note := media_folder(name, dry)):
+                changed.append(note)
             continue
         if repo.want == "PRIVATE":
             if g["isFork"]:
