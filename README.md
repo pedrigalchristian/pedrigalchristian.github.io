@@ -14,7 +14,16 @@ scripts/build_timeline.py → data/timeline/<id>.json  + data/repos.json    (com
 index.html / project.html + js/main.js read the JSON → cards, timeline, gallery
 ```
 
-`data/projects.json` is the only file you edit by hand. Add a project with `"media": "<OneDrive folder name>"` and `"repo": "owner/name"`.
+**Tiles are automatic:** every folder in `OneDrivePictures/Projects/` (dev-sync makes one for each public repo) becomes a
+project, joined to your public GitHub repo of the same name. Its title comes from the name, its description from
+the repo's GitHub description and its tags from the repo's GitHub topics. The build writes the result to
+`data/catalog.json`, which is what the site reads.
+
+`data/projects.json` is the only file you edit by hand, and only for overrides. An entry matches a folder by
+`"media"` (folder name) or by `"repo"` and can set `title`, `blurb`, `tags`, `featured`, `youtube`, `demo`, or
+`"hidden": true` to leave a folder off the site. Entries with no matching folder are shown too (e.g. a private
+repo). A private repo is never linked and its commit messages are never published.
+Tile order: featured, then projects with photos, then most recent commit or photo.
 
 ## Day-to-day workflow
 
