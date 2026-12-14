@@ -30,7 +30,32 @@
           "pct": 46.0
         }
       ],
-      "updated": "2026-12-13T23:03:50-08:00"
+      "updated": "2026-12-13T02:32:50-08:00"
+    },
+    {
+      "id": "ball-on-beam",
+      "blurb": "Closed-loop ball-on-beam balancer: acrylic beam, ESC-driven actuation and an Arduino controller, iterated through four versions.",
+      "tags": [
+        "controls",
+        "arduino",
+        "hardware"
+      ],
+      "repo": "pedrigalchristian/ball-on-beam",
+      "demo": "",
+      "media": "ball-on-beam",
+      "featured": true,
+      "youtube": [],
+      "languages": [
+        {
+          "name": "C++",
+          "pct": 75.1
+        },
+        {
+          "name": "MATLAB",
+          "pct": 24.9
+        }
+      ],
+      "updated": "2024-03-20T20:04:31-07:00"
     },
     {
       "id": "3d-pacman",
@@ -61,32 +86,7 @@
           "pct": 0.8
         }
       ],
-      "updated": "2026-12-13T02:38:03-08:00"
-    },
-    {
-      "id": "ball-on-beam",
-      "blurb": "Closed-loop ball-on-beam balancer: acrylic beam, ESC-driven actuation and an Arduino controller, iterated through four versions.",
-      "tags": [
-        "controls",
-        "arduino",
-        "hardware"
-      ],
-      "repo": "pedrigalchristian/ball-on-beam",
-      "demo": "",
-      "media": "ball-on-beam",
-      "featured": true,
-      "youtube": [],
-      "languages": [
-        {
-          "name": "C++",
-          "pct": 75.1
-        },
-        {
-          "name": "MATLAB",
-          "pct": 24.9
-        }
-      ],
-      "updated": "2024-03-20T20:04:31-07:00"
+      "updated": "2023-12-04T04:16:39-08:00"
     },
     {
       "id": "breadboard-circuits",
@@ -160,6 +160,20 @@
         }
       ],
       "updated": "2026-12-13T20:54:03-08:00"
+    },
+    {
+      "id": "nba-beg-ml",
+      "media": "nba-beg-ml",
+      "repo": "pedrigalchristian/nba-beg-ml",
+      "blurb": "Beginner Machine Learning Project",
+      "tags": [],
+      "languages": [
+        {
+          "name": "Jupyter Notebook",
+          "pct": 100.0
+        }
+      ],
+      "updated": "2026-12-13T02:36:13-08:00"
     },
     {
       "id": "paging-tlb",
@@ -278,21 +292,7 @@
           "pct": 5.4
         }
       ],
-      "updated": "2025-08-19T00:28:23+00:00"
-    },
-    {
-      "id": "nba-beg-ml",
-      "media": "nba-beg-ml",
-      "repo": "pedrigalchristian/nba-beg-ml",
-      "blurb": "Beginner Machine Learning Project",
-      "tags": [],
-      "languages": [
-        {
-          "name": "Jupyter Notebook",
-          "pct": 100.0
-        }
-      ],
-      "updated": "2025-03-16T20:29:28-07:00"
+      "updated": "2025-10-02T22:12:56+00:00"
     },
     {
       "id": "cp-data-structures",
