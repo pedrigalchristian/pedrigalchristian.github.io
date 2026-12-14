@@ -241,6 +241,9 @@ def main() -> int:
     ap.add_argument("--listing", type=Path,
                     help="rclone lsjson of the remote: files listed here but not present in --source are "
                          "treated as unchanged and keep their already-converted output")
+    ap.add_argument("--folders", type=Path,
+                    help="rclone `lsf --dirs-only -R --max-depth 2` of the remote: every <Project>/publish/ folder "
+                         "listed is a project even when empty, so it still gets a tile")
     ap.add_argument("--print-needed", action="store_true",
                     help="with --listing: print the remote paths that must be downloaded, then exit")
     ap.add_argument("--audio", action="store_true", help="keep audio in videos")
@@ -268,7 +271,14 @@ def main() -> int:
     local = {d.name for d in source.iterdir() if (d / PUBLISH_DIR).is_dir()} if source.is_dir() else set()
     by_lower = {n.lower(): n for n in local}
     listing = {by_lower.get(k.lower(), k): v for k, v in listing.items()}   # use the local folder's spelling
-    projects = sorted(local | set(listing))
+    remote_dirs = set()
+    if args.folders and args.folders.exists():
+        for line in args.folders.read_text().splitlines():
+            parts = line.strip().strip("/").split("/")
+            if len(parts) == 2 and parts[1] == PUBLISH_DIR and not parts[0].startswith("."):
+                remote_dirs.add(by_lower.get(parts[0].lower(), parts[0]))
+    listed = {k.lower() for k in listing}
+    projects = sorted(local | set(listing) | {d for d in remote_dirs if d.lower() not in listed})
     if not projects:
         print(f"error: no <Project>/{PUBLISH_DIR}/ folders under {source}; nothing changed", file=sys.stderr)
         return 1

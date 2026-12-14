@@ -13,6 +13,12 @@ Entries, oldest first:  {"commit": {...}, "media": [attached]}  or  {"commit": n
 File names in 1 and 2 are matched case-insensitively, the extension is optional, and close
 misspellings are accepted with a warning. Unmatched names are reported and ignored.
 
+Also writes data/catalog.json, the full project list the site shows: one project per OneDrive project folder
+(every <Project>/publish/ in data/media.json), joined to your public GitHub repo of the same name for its
+description and topics, plus any extra projects listed in data/projects.json. Entries in data/projects.json
+override what's discovered (title, blurb, tags, featured, youtube, ...) and match a folder by "media" or by
+repo name; "hidden": true leaves a folder off the site.
+
 Commits come from the GitHub API (set GITHUB_TOKEN to raise the rate limit / see private repos),
 or from a local clone when --local-repos DIR contains a folder named like the repo.
 Also writes data/repos.json (stars, last push, whether the repo is publicly visible).
@@ -92,6 +98,65 @@ def repo_info(repo: str) -> dict:
         if e.code == 404:
             return {"missing": True}  # private or nonexistent: don't link it on the site
         raise
+
+
+def owner_repos(owner: str) -> dict[str, dict]:
+    """Your public repos by lowercase name (description, topics, pushed_at...)."""
+    out, page = {}, 1
+    while True:
+        batch = api(f"/users/{owner}/repos?type=owner&per_page=100&page={page}")
+        for r in batch:
+            out[r["name"].lower()] = r
+        if len(batch) < 100:
+            return out
+        page += 1
+
+
+# ---------- catalog ----------
+
+def slug(name: str) -> str:
+    """'FullAdderCircuit' -> 'full-adder-circuit', 'adaptive_navigation' -> 'adaptive-navigation'."""
+    name = re.sub(r"([a-z0-9])([A-Z])", r"\1-\2", name)
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def catalog(site: dict, media: dict, gh: dict[str, dict]) -> list[dict]:
+    owner = site["owner"]
+    folders = {k.lower(): k for k in media}
+    used: set[str] = set()
+    out: list[dict] = []
+
+    for p in site.get("projects", []):
+        p = dict(p)
+        repo_name = (p.get("repo") or "").split("/")[-1]
+        folder = folders.get((p.get("media") or "").lower()) or folders.get(repo_name.lower())
+        if folder:
+            used.add(folder.lower())
+            p["media"] = folder
+        if not p.get("hidden"):
+            out.append(p)
+
+    for key, folder in sorted(folders.items()):
+        if key in used:
+            continue
+        r = gh.get(key)
+        out.append({"id": slug(folder), "media": folder,
+                    "repo": f"{owner}/{r['name']}" if r and not r.get("private") else ""})
+
+    seen: set[str] = set()
+    for p in out:
+        r = gh.get((p.get("repo") or "").split("/")[-1].lower()) if p.get("repo") else None
+        if r:
+            p.setdefault("blurb", r.get("description") or "")
+            p.setdefault("tags", r.get("topics") or [])
+        p.setdefault("blurb", "")
+        p.setdefault("tags", [])
+        p.setdefault("id", slug(p.get("media") or p.get("repo", "").split("/")[-1] or "project"))
+        base, n = p["id"], 2
+        while p["id"] in seen:
+            p["id"], n = f"{base}-{n}", n + 1
+        seen.add(p["id"])
+    return out
 
 
 # ---------- matching ----------
@@ -211,8 +276,21 @@ def main() -> int:
     out_dir = ROOT / "data/timeline"
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    gh: dict[str, dict] = {}
+    if not args.offline:
+        try:
+            gh = owner_repos(site["owner"])
+        except urllib.error.URLError as e:
+            warn(f"couldn't list {site['owner']}'s repos: {e}")
+    for r in gh.values():
+        repos[r["full_name"]] = {"stars": r["stargazers_count"], "pushed_at": r["pushed_at"],
+                                 "private": r["private"], "missing": r["private"]}
+    fresh = {r["full_name"].lower() for r in gh.values()}
+    projects = catalog(site, media, gh)
+
+    last_commit: dict[str, str] = {}
     written = set()
-    for p in site["projects"]:
+    for p in projects:
         repo = p.get("repo") or ""
         want = (p.get("media") or "").lower()   # case-insensitive, like OneDrive itself
         media_entry = next((v for k, v in media.items() if want and k.lower() == want), {})
@@ -220,14 +298,18 @@ def main() -> int:
         if repo:
             local = find_local_clone(args.local_repos, repo.split("/")[1]) if args.local_repos else None
             try:
-                if not args.offline:
+                if not args.offline and repo.lower() not in fresh:   # not one of your public repos
                     repos[repo] = repo_info(repo)
-                if local and (local / ".git").exists():
+                if repos.get(repo, {}).get("missing"):
+                    commits = None   # private or gone: never publish its commit messages, even from a local clone
+                elif local and (local / ".git").exists():
                     commits = commits_from_git(local)
                 elif not args.offline and not repos[repo].get("missing"):
                     commits = commits_from_api(repo)
             except (urllib.error.URLError, subprocess.CalledProcessError) as e:
                 warn(f"{p['id']}: couldn't read commits for {repo}: {e}")
+        if commits:
+            last_commit[p["id"]] = max(utc(c["date"]) for c in commits).isoformat()
         if not media_entry.get("items") and not commits:
             continue
         entries = build(p, commits, media_entry, repo)
@@ -236,6 +318,18 @@ def main() -> int:
         written.add(path.name)
         n_media = sum(len(e["media"]) for e in entries)
         print(f"{p['id']}: {len(commits or [])} commits, {n_media} media")
+
+    # Order: featured, then projects with photos, then most recent commit or photo (undated last).
+    def has_media(p):
+        return bool(media.get(p.get("media") or "", {}).get("items"))
+    for p in projects:
+        taken = [utc(i["taken"]).isoformat() for i in media.get(p.get("media") or "", {}).get("items", [])]
+        p["updated"] = max(taken + [last_commit.get(p["id"], "")])
+    projects.sort(key=lambda p: p["updated"], reverse=True)
+    projects.sort(key=lambda p: (not p.get("featured"), not has_media(p)))
+    site_out = {k: v for k, v in site.items() if k != "projects"} | {"projects": projects}
+    (ROOT / "data/catalog.json").write_text(json.dumps(site_out, indent=2, ensure_ascii=False) + "\n")
+    print(f"catalog.json: {len(projects)} projects")
 
     for f in out_dir.glob("*.json"):
         if f.name not in written:

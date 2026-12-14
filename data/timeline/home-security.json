@@ -1,0 +1,35 @@
+{
+  "repo": "pedrigalchristian/home-security",
+  "entries": [
+    {
+      "commit": {
+        "sha": "c64c411ef2eca1d03b70bf0d0d6c394a2a3e1525",
+        "short": "c64c411",
+        "message": "chore: initial snapshot of existing files",
+        "date": "2026-12-12T13:53:59-08:00",
+        "url": "https://github.com/pedrigalchristian/home-security/commit/c64c411ef2eca1d03b70bf0d0d6c394a2a3e1525"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "ed248525bf1ea4f946d55381a993124bd9a6290d",
+        "short": "ed24852",
+        "message": "docs: add README with setup and usage",
+        "date": "2026-12-12T14:22:52-08:00",
+        "url": "https://github.com/pedrigalchristian/home-security/commit/ed248525bf1ea4f946d55381a993124bd9a6290d"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "1a3dfce047051936a9a762c731a80f4afa5df5d4",
+        "short": "1a3dfce",
+        "message": "feat: add Frigate docker-compose setup and camera config",
+        "date": "2026-12-12T14:22:52-08:00",
+        "url": "https://github.com/pedrigalchristian/home-security/commit/1a3dfce047051936a9a762c731a80f4afa5df5d4"
+      },
+      "media": []
+    }
+  ]
+}

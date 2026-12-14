@@ -91,6 +91,8 @@ jobs:
           # new or changed files.
           rclone lsjson -R --files-only -M --hash "onedrive:$ONEDRIVE_PATH" \
             --filter "- .*" --filter "+ */publish/**" --filter "- **" > /tmp/listing.json
+          # Project folders too, so an empty <Project>/publish/ still gets a tile on the site.
+          rclone lsf --dirs-only -R --max-depth 2 "onedrive:$ONEDRIVE_PATH" > /tmp/folders.txt
           python scripts/build_media.py --source _src --listing /tmp/listing.json --print-needed \
             ${{ inputs.force && '--force' || '' }} > /tmp/needed.txt
           echo "$(wc -l < /tmp/needed.txt | tr -d ' ') of $(grep -c '"Path"' /tmp/listing.json || true) files need downloading"
@@ -98,10 +100,11 @@ jobs:
           if [ -s /tmp/needed.txt ]; then
             rclone copy "onedrive:$ONEDRIVE_PATH" _src --files-from-raw /tmp/needed.txt -v
           fi
-          if grep -q '"Path"' /tmp/listing.json; then
-            python scripts/build_media.py --source _src --listing /tmp/listing.json ${{ inputs.force && '--force' || '' }}
+          if grep -q '/publish/$' /tmp/folders.txt; then
+            python scripts/build_media.py --source _src --listing /tmp/listing.json --folders /tmp/folders.txt \
+              ${{ inputs.force && '--force' || '' }}
           else
-            echo "No files in any <Project>/publish/ folder yet; keeping existing media." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "No <Project>/publish/ folders found; keeping existing media." | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Warn if OneDrive sync failed

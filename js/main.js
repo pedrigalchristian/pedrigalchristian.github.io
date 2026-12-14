@@ -1,6 +1,7 @@
 /* Portfolio front end: plain JS, no build step.
  * Data files (all generated or hand-edited, served statically):
- *   data/projects.json        hand-edited list of projects
+ *   data/catalog.json         every project shown (written by build_timeline.py from OneDrive folders,
+ *                             GitHub and data/projects.json); data/projects.json is the fallback
  *   data/media.json           written by scripts/build_media.py
  *   data/repos.json           written by scripts/build_timeline.py (repo stars / visibility)
  *   data/timeline/<id>.json   written by scripts/build_timeline.py
@@ -59,7 +60,7 @@ const Portfolio = (() => {
   /* ---------- index.html ---------- */
   async function renderIndex() {
     const [site, media, repos] = await Promise.all([
-      getJSON("data/projects.json", { projects: [] }),
+      getJSON("data/catalog.json", null).then((c) => c || getJSON("data/projects.json", { projects: [] })),
       getJSON("data/media.json", {}),
       getJSON("data/repos.json", {}),
     ]);
@@ -163,7 +164,7 @@ const Portfolio = (() => {
   async function renderProject() {
     const id = new URLSearchParams(location.search).get("id");
     const [site, media, repos] = await Promise.all([
-      getJSON("data/projects.json", { projects: [] }),
+      getJSON("data/catalog.json", null).then((c) => c || getJSON("data/projects.json", { projects: [] })),
       getJSON("data/media.json", {}),
       getJSON("data/repos.json", {}),
     ]);

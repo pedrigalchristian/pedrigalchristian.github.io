@@ -1,0 +1,35 @@
+{
+  "repo": "pedrigalchristian/bash_utilities",
+  "entries": [
+    {
+      "commit": {
+        "sha": "510dd5d2077305695ba8a947d85b93bf7ce3998b",
+        "short": "510dd5d",
+        "message": "chore: initial snapshot of existing files",
+        "date": "2026-12-12T21:53:59+00:00",
+        "url": "https://github.com/pedrigalchristian/bash_utilities/commit/510dd5d2077305695ba8a947d85b93bf7ce3998b"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "a9401b026ef2edfb11f717bb6c24c486e3d8853e",
+        "short": "a9401b0",
+        "message": "docs: add script headers and README",
+        "date": "2026-12-12T22:22:52+00:00",
+        "url": "https://github.com/pedrigalchristian/bash_utilities/commit/a9401b026ef2edfb11f717bb6c24c486e3d8853e"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "d9dc99a7d7dd9b23c9c88c73d63d2e1ac65c4cda",
+        "short": "d9dc99a",
+        "message": "chore: drop ignore rules for relocated folders",
+        "date": "2026-12-12T22:22:52+00:00",
+        "url": "https://github.com/pedrigalchristian/bash_utilities/commit/d9dc99a7d7dd9b23c9c88c73d63d2e1ac65c4cda"
+      },
+      "media": []
+    }
+  ]
+}
