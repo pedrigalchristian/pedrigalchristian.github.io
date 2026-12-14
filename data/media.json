@@ -199,6 +199,257 @@
     ],
     "pins": {}
   },
+  "Thermistor": {
+    "items": [
+      {
+        "name": "BuildingCircuit.heic",
+        "type": "image",
+        "src": "media/thermistor/buildingcircuit-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-01-20T08:29:19-08:00",
+        "size": 1415567,
+        "mtime": 1712548057,
+        "hash": "37cd251ec79fec999f4cf62248641ba9c87845f2"
+      },
+      {
+        "name": "Power&SafetySubCircuit.heic",
+        "type": "image",
+        "src": "media/thermistor/power-safetysubcircuit-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-01-20T12:16:17-08:00",
+        "size": 1670555,
+        "mtime": 1705781777,
+        "hash": "827c7837eb46d6bd68867b507cb98bbd60aa7b78"
+      },
+      {
+        "name": "Inspiration.heic",
+        "type": "image",
+        "src": "media/thermistor/inspiration-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-01-20T16:00:42-08:00",
+        "size": 2471045,
+        "mtime": 1705795242,
+        "hash": "68cbf2715160027e34b0d2985ddbacb1aad38ce1"
+      },
+      {
+        "name": "TestBenchPlant.heic",
+        "type": "image",
+        "src": "media/thermistor/testbenchplant-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-01-20T16:46:59-08:00",
+        "size": 2558799,
+        "mtime": 1705798019,
+        "hash": "d1b3286395b57bd8542385d568e329462952d242"
+      },
+      {
+        "name": "Relay.heic",
+        "type": "image",
+        "src": "media/thermistor/relay-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-01-24T09:50:43-08:00",
+        "size": 1432979,
+        "mtime": 1712548057,
+        "hash": "b9f262bbd705bf23101389e02cd6117dd3dad2e3"
+      },
+      {
+        "name": "UserInterface.heic",
+        "type": "image",
+        "src": "media/thermistor/userinterface-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-01-24T11:12:30-08:00",
+        "size": 1305072,
+        "mtime": 1712548057,
+        "hash": "b2cc16de0658f990fe0b70f37045ee6e445b15b6"
+      },
+      {
+        "name": "ComparatorCircuit.heic",
+        "type": "image",
+        "src": "media/thermistor/comparatorcircuit-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-01-24T14:30:53-08:00",
+        "size": 1410110,
+        "mtime": 1712548057,
+        "hash": "233388d9125c37e09b44b4e20d35a1326dfe9961"
+      },
+      {
+        "name": "Safety&PowerTestCircuit.jpg",
+        "type": "image",
+        "src": "media/thermistor/safety-powertestcircuit-jpg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-02-06T19:21:11+00:00",
+        "size": 2068654,
+        "mtime": 1707247271,
+        "hash": "57df44e2c043aee8a777b095c77527a76b0bb9a8"
+      },
+      {
+        "name": "HardwareAnalogController.jpg",
+        "type": "image",
+        "src": "media/thermistor/hardwareanalogcontroller-jpg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-02-07T20:11:11+00:00",
+        "size": 3593373,
+        "mtime": 1707336671,
+        "hash": "552a69d40a8ed2f6b01231eb5fc2bbe6f7822e23"
+      },
+      {
+        "name": "OverallCircuit.heic",
+        "type": "image",
+        "src": "media/thermistor/overallcircuit-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-02-09T14:30:19-08:00",
+        "size": 2350992,
+        "mtime": 1707517819,
+        "hash": "8c9fba8848edf2ee93f6628c75867b7e26a9cdae"
+      },
+      {
+        "name": "SensorSubcircuit.heic",
+        "type": "image",
+        "src": "media/thermistor/sensorsubcircuit-heic.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-02-09T14:30:25-08:00",
+        "size": 1834804,
+        "mtime": 1707517825,
+        "hash": "3036cfc7801e2301bc6083a1d4668486852d9bf8"
+      },
+      {
+        "name": "HardwareStateMachineController.MOV",
+        "type": "video",
+        "src": "media/thermistor/hardwarestatemachinecontroller-mov.mp4",
+        "poster": "media/thermistor/hardwarestatemachinecontroller-mov.poster.jpg",
+        "w": 1280,
+        "h": 720,
+        "duration": 56.9,
+        "taken": "2024-02-17T17:06:38-08:00",
+        "size": 62604503,
+        "mtime": 1708218398,
+        "hash": "d5e13e9cb4ceef3c7b3e6030713b942aa21960da"
+      },
+      {
+        "name": "HardwareStateMachineDemo.MOV",
+        "type": "video",
+        "src": "media/thermistor/hardwarestatemachinedemo-mov.mp4",
+        "poster": "media/thermistor/hardwarestatemachinedemo-mov.poster.jpg",
+        "w": 720,
+        "h": 1280,
+        "duration": 40.0,
+        "taken": "2024-02-17T18:15:32-08:00",
+        "size": 44176650,
+        "mtime": 1708222532,
+        "hash": "d5c20327ab0407c5ac1ac598f3bfd7bd53bf62c1"
+      },
+      {
+        "name": "HardwareAnalogController.heic",
+        "type": "image",
+        "src": "media/thermistor/hardwareanalogcontroller-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-03-05T14:20:38-08:00",
+        "size": 2112892,
+        "mtime": 1709677238,
+        "hash": "b5afeeb8b1b4ec64ce58f25467f0cfad75a3696a"
+      },
+      {
+        "name": "OverallSystem.heic",
+        "type": "image",
+        "src": "media/thermistor/overallsystem-heic.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-03-09T12:07:04-08:00",
+        "size": 2512202,
+        "mtime": 1712548659,
+        "hash": "ed33267ab6e539ae5dce76c4dd51f2e932ff3180"
+      },
+      {
+        "name": "HardwareStatemachineCircuit.heic",
+        "type": "image",
+        "src": "media/thermistor/hardwarestatemachinecircuit-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-03-09T12:07:11-08:00",
+        "size": 2363959,
+        "mtime": 1710014831,
+        "hash": "c342ad3fab4aa8e4f2d710c8efc7ac85bb247d55"
+      },
+      {
+        "name": "SafetySubcircuit.heic",
+        "type": "image",
+        "src": "media/thermistor/safetysubcircuit-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-03-09T12:07:19-08:00",
+        "size": 1503443,
+        "mtime": 1710014839,
+        "hash": "b6d74b4e96188959a0c38b456b5c98c4c4cf2fa7"
+      },
+      {
+        "name": "SensorSubcircuit2.heic",
+        "type": "image",
+        "src": "media/thermistor/sensorsubcircuit2-heic.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-03-09T12:07:26-08:00",
+        "size": 2081734,
+        "mtime": 1710014846,
+        "hash": "25735004669bfda1251bae862c6f20a7f219aac9"
+      },
+      {
+        "name": "ActuatorSubcircuit.heic",
+        "type": "image",
+        "src": "media/thermistor/actuatorsubcircuit-heic.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-03-09T12:07:37-08:00",
+        "size": 1515951,
+        "mtime": 1710014857,
+        "hash": "d517ed83553add0c533c10797b41c208226d2742"
+      },
+      {
+        "name": "SafetySubcircuit2.heic",
+        "type": "image",
+        "src": "media/thermistor/safetysubcircuit2-heic.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-03-09T12:07:45-08:00",
+        "size": 1438188,
+        "mtime": 1710014865,
+        "hash": "bef6a6a9664f2432a739ae45a6d7bcfc35e66033"
+      },
+      {
+        "name": "HardwareStateMachineController2.heic",
+        "type": "image",
+        "src": "media/thermistor/hardwarestatemachinecontroller2-heic.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-03-09T12:07:48-08:00",
+        "size": 1740671,
+        "mtime": 1710014868,
+        "hash": "9c8906159edf151693880bc0446a17cc611d52df"
+      },
+      {
+        "name": "HardwareStateMachineController.heic",
+        "type": "image",
+        "src": "media/thermistor/hardwarestatemachinecontroller-heic.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-03-09T12:07:55-08:00",
+        "size": 1834490,
+        "mtime": 1710014875,
+        "hash": "4845910bd7177ddd80864aed70614a4ad8a3456d"
+      }
+    ],
+    "pins": {}
+  },
   "adaptive_navigation": {
     "items": [],
     "pins": {}
@@ -793,257 +1044,6 @@
   },
   "process-creation": {
     "items": [],
-    "pins": {}
-  },
-  "thermistor": {
-    "items": [
-      {
-        "name": "BuildingCircuit.heic",
-        "type": "image",
-        "src": "media/thermistor/buildingcircuit-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-01-20T08:29:19-08:00",
-        "size": 1415567,
-        "mtime": 1712548057,
-        "hash": "37cd251ec79fec999f4cf62248641ba9c87845f2"
-      },
-      {
-        "name": "Power&SafetySubCircuit.heic",
-        "type": "image",
-        "src": "media/thermistor/power-safetysubcircuit-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-01-20T12:16:17-08:00",
-        "size": 1670555,
-        "mtime": 1705781777,
-        "hash": "827c7837eb46d6bd68867b507cb98bbd60aa7b78"
-      },
-      {
-        "name": "Inspiration.heic",
-        "type": "image",
-        "src": "media/thermistor/inspiration-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-01-20T16:00:42-08:00",
-        "size": 2471045,
-        "mtime": 1705795242,
-        "hash": "68cbf2715160027e34b0d2985ddbacb1aad38ce1"
-      },
-      {
-        "name": "TestBenchPlant.heic",
-        "type": "image",
-        "src": "media/thermistor/testbenchplant-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-01-20T16:46:59-08:00",
-        "size": 2558799,
-        "mtime": 1705798019,
-        "hash": "d1b3286395b57bd8542385d568e329462952d242"
-      },
-      {
-        "name": "Relay.heic",
-        "type": "image",
-        "src": "media/thermistor/relay-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-01-24T09:50:43-08:00",
-        "size": 1432979,
-        "mtime": 1712548057,
-        "hash": "b9f262bbd705bf23101389e02cd6117dd3dad2e3"
-      },
-      {
-        "name": "UserInterface.heic",
-        "type": "image",
-        "src": "media/thermistor/userinterface-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-01-24T11:12:30-08:00",
-        "size": 1305072,
-        "mtime": 1712548057,
-        "hash": "b2cc16de0658f990fe0b70f37045ee6e445b15b6"
-      },
-      {
-        "name": "ComparatorCircuit.heic",
-        "type": "image",
-        "src": "media/thermistor/comparatorcircuit-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-01-24T14:30:53-08:00",
-        "size": 1410110,
-        "mtime": 1712548057,
-        "hash": "233388d9125c37e09b44b4e20d35a1326dfe9961"
-      },
-      {
-        "name": "Safety&PowerTestCircuit.jpg",
-        "type": "image",
-        "src": "media/thermistor/safety-powertestcircuit-jpg.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-02-06T19:21:11+00:00",
-        "size": 2068654,
-        "mtime": 1707247271,
-        "hash": "57df44e2c043aee8a777b095c77527a76b0bb9a8"
-      },
-      {
-        "name": "HardwareAnalogController.jpg",
-        "type": "image",
-        "src": "media/thermistor/hardwareanalogcontroller-jpg.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-02-07T20:11:11+00:00",
-        "size": 3593373,
-        "mtime": 1707336671,
-        "hash": "552a69d40a8ed2f6b01231eb5fc2bbe6f7822e23"
-      },
-      {
-        "name": "OverallCircuit.heic",
-        "type": "image",
-        "src": "media/thermistor/overallcircuit-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-02-09T14:30:19-08:00",
-        "size": 2350992,
-        "mtime": 1707517819,
-        "hash": "8c9fba8848edf2ee93f6628c75867b7e26a9cdae"
-      },
-      {
-        "name": "SensorSubcircuit.heic",
-        "type": "image",
-        "src": "media/thermistor/sensorsubcircuit-heic.jpg",
-        "w": 1600,
-        "h": 1200,
-        "taken": "2024-02-09T14:30:25-08:00",
-        "size": 1834804,
-        "mtime": 1707517825,
-        "hash": "3036cfc7801e2301bc6083a1d4668486852d9bf8"
-      },
-      {
-        "name": "HardwareStateMachineController.MOV",
-        "type": "video",
-        "src": "media/thermistor/hardwarestatemachinecontroller-mov.mp4",
-        "poster": "media/thermistor/hardwarestatemachinecontroller-mov.poster.jpg",
-        "w": 1280,
-        "h": 720,
-        "duration": 56.9,
-        "taken": "2024-02-17T17:06:38-08:00",
-        "size": 62604503,
-        "mtime": 1708218398,
-        "hash": "d5e13e9cb4ceef3c7b3e6030713b942aa21960da"
-      },
-      {
-        "name": "HardwareStateMachineDemo.MOV",
-        "type": "video",
-        "src": "media/thermistor/hardwarestatemachinedemo-mov.mp4",
-        "poster": "media/thermistor/hardwarestatemachinedemo-mov.poster.jpg",
-        "w": 720,
-        "h": 1280,
-        "duration": 40.0,
-        "taken": "2024-02-17T18:15:32-08:00",
-        "size": 44176650,
-        "mtime": 1708222532,
-        "hash": "d5c20327ab0407c5ac1ac598f3bfd7bd53bf62c1"
-      },
-      {
-        "name": "HardwareAnalogController.heic",
-        "type": "image",
-        "src": "media/thermistor/hardwareanalogcontroller-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-03-05T14:20:38-08:00",
-        "size": 2112892,
-        "mtime": 1709677238,
-        "hash": "b5afeeb8b1b4ec64ce58f25467f0cfad75a3696a"
-      },
-      {
-        "name": "OverallSystem.heic",
-        "type": "image",
-        "src": "media/thermistor/overallsystem-heic.jpg",
-        "w": 1600,
-        "h": 1200,
-        "taken": "2024-03-09T12:07:04-08:00",
-        "size": 2512202,
-        "mtime": 1712548659,
-        "hash": "ed33267ab6e539ae5dce76c4dd51f2e932ff3180"
-      },
-      {
-        "name": "HardwareStatemachineCircuit.heic",
-        "type": "image",
-        "src": "media/thermistor/hardwarestatemachinecircuit-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-03-09T12:07:11-08:00",
-        "size": 2363959,
-        "mtime": 1710014831,
-        "hash": "c342ad3fab4aa8e4f2d710c8efc7ac85bb247d55"
-      },
-      {
-        "name": "SafetySubcircuit.heic",
-        "type": "image",
-        "src": "media/thermistor/safetysubcircuit-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-03-09T12:07:19-08:00",
-        "size": 1503443,
-        "mtime": 1710014839,
-        "hash": "b6d74b4e96188959a0c38b456b5c98c4c4cf2fa7"
-      },
-      {
-        "name": "SensorSubcircuit2.heic",
-        "type": "image",
-        "src": "media/thermistor/sensorsubcircuit2-heic.jpg",
-        "w": 1600,
-        "h": 1200,
-        "taken": "2024-03-09T12:07:26-08:00",
-        "size": 2081734,
-        "mtime": 1710014846,
-        "hash": "25735004669bfda1251bae862c6f20a7f219aac9"
-      },
-      {
-        "name": "ActuatorSubcircuit.heic",
-        "type": "image",
-        "src": "media/thermistor/actuatorsubcircuit-heic.jpg",
-        "w": 1600,
-        "h": 1200,
-        "taken": "2024-03-09T12:07:37-08:00",
-        "size": 1515951,
-        "mtime": 1710014857,
-        "hash": "d517ed83553add0c533c10797b41c208226d2742"
-      },
-      {
-        "name": "SafetySubcircuit2.heic",
-        "type": "image",
-        "src": "media/thermistor/safetysubcircuit2-heic.jpg",
-        "w": 1600,
-        "h": 1200,
-        "taken": "2024-03-09T12:07:45-08:00",
-        "size": 1438188,
-        "mtime": 1710014865,
-        "hash": "bef6a6a9664f2432a739ae45a6d7bcfc35e66033"
-      },
-      {
-        "name": "HardwareStateMachineController2.heic",
-        "type": "image",
-        "src": "media/thermistor/hardwarestatemachinecontroller2-heic.jpg",
-        "w": 1600,
-        "h": 1200,
-        "taken": "2024-03-09T12:07:48-08:00",
-        "size": 1740671,
-        "mtime": 1710014868,
-        "hash": "9c8906159edf151693880bc0446a17cc611d52df"
-      },
-      {
-        "name": "HardwareStateMachineController.heic",
-        "type": "image",
-        "src": "media/thermistor/hardwarestatemachinecontroller-heic.jpg",
-        "w": 1600,
-        "h": 1200,
-        "taken": "2024-03-09T12:07:55-08:00",
-        "size": 1834490,
-        "mtime": 1710014875,
-        "hash": "4845910bd7177ddd80864aed70614a4ad8a3456d"
-      }
-    ],
     "pins": {}
   },
   "thread-synchronization": {

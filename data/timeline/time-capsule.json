@@ -6,7 +6,7 @@
         "sha": "2c3c26b21bc949c02b4a07797c6f46f01855b2a6",
         "short": "2c3c26b",
         "message": "initial commit",
-        "date": "2024-05-25T11:06:15-07:00",
+        "date": "2024-05-25T18:06:15+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/2c3c26b21bc949c02b4a07797c6f46f01855b2a6"
       },
       "media": []
@@ -16,7 +16,7 @@
         "sha": "7b69a43b615d9d776927296e6a8996f30848867d",
         "short": "7b69a43",
         "message": "adds F() throughout main.cpp; adds PROGMEM to dates.hpp",
-        "date": "2024-05-25T13:23:55-07:00",
+        "date": "2024-05-25T20:23:55+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/7b69a43b615d9d776927296e6a8996f30848867d"
       },
       "media": []
@@ -26,7 +26,7 @@
         "sha": "d5d658a4dc7f16ada8bc6fcd1e978b54641b9914",
         "short": "d5d658a",
         "message": "new oled library",
-        "date": "2024-05-25T21:26:34-07:00",
+        "date": "2024-05-26T04:26:34+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/d5d658a4dc7f16ada8bc6fcd1e978b54641b9914"
       },
       "media": []
@@ -36,7 +36,7 @@
         "sha": "dcdd72af47d654ff3b4ac05b8af81e243ae1a55a",
         "short": "dcdd72a",
         "message": "updates .gitignore for voice memos",
-        "date": "2024-05-25T21:28:02-07:00",
+        "date": "2024-05-26T04:28:02+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/dcdd72af47d654ff3b4ac05b8af81e243ae1a55a"
       },
       "media": []
@@ -46,7 +46,7 @@
         "sha": "dba7bdd84de186dba87d79512c19ef7e8e673a5e",
         "short": "dba7bdd",
         "message": "removes PROGMEM keyword",
-        "date": "2024-05-25T21:28:28-07:00",
+        "date": "2024-05-26T04:28:28+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/dba7bdd84de186dba87d79512c19ef7e8e673a5e"
       },
       "media": []
@@ -56,7 +56,7 @@
         "sha": "a34e4fa101317df9055894c5bcfe8fe4f1c4ca65",
         "short": "a34e4fa",
         "message": "feat: add oled-display2 env",
-        "date": "2026-08-25T23:02:46-04:00",
+        "date": "2026-08-26T03:02:46+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/a34e4fa101317df9055894c5bcfe8fe4f1c4ca65"
       },
       "media": []
@@ -66,7 +66,7 @@
         "sha": "e62d91c867719fec5f185e2dc84b3fb0b7d52027",
         "short": "e62d91c",
         "message": "feat(kicad): add v1.0 for schematic",
-        "date": "2026-08-25T23:07:41-04:00",
+        "date": "2026-08-26T03:07:41+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/e62d91c867719fec5f185e2dc84b3fb0b7d52027"
       },
       "media": []
@@ -76,7 +76,7 @@
         "sha": "49814e1a5a0e9026c25e3e9cc268ae3804f9a00c",
         "short": "49814e1",
         "message": "feat(kicad): replace battery cell with jst connector",
-        "date": "2026-08-25T23:23:02-04:00",
+        "date": "2026-08-26T03:23:02+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/49814e1a5a0e9026c25e3e9cc268ae3804f9a00c"
       },
       "media": []
@@ -86,7 +86,7 @@
         "sha": "8af5410a2cd876639deff26be9ed28c1d4ad6106",
         "short": "8af5410",
         "message": "feat(kicad): add DPST to power circuit",
-        "date": "2026-08-26T22:24:58-04:00",
+        "date": "2026-08-27T02:24:58+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/8af5410a2cd876639deff26be9ed28c1d4ad6106"
       },
       "media": []
@@ -96,7 +96,7 @@
         "sha": "d3dfb03ac63e68c6eebb4e5194a69ca0717cbf01",
         "short": "d3dfb03",
         "message": "feat(kicad): replace DPST with SPST with pull-down resistors and bypass capacitors",
-        "date": "2026-08-29T11:02:04-04:00",
+        "date": "2026-08-29T15:02:04+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/d3dfb03ac63e68c6eebb4e5194a69ca0717cbf01"
       },
       "media": []
@@ -106,7 +106,7 @@
         "sha": "6247d3c7ce9d2cdc7370bd8947e76078387c1978",
         "short": "6247d3c",
         "message": "feat(kicad): add usb charger and boost converter symbols",
-        "date": "2026-08-31T09:51:12-04:00",
+        "date": "2026-08-31T13:51:12+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/6247d3c7ce9d2cdc7370bd8947e76078387c1978"
       },
       "media": []
@@ -116,7 +116,7 @@
         "sha": "7a0a2817ef5f38d27b3256ccc2aa01ea87261ddb",
         "short": "7a0a281",
         "message": "feat(kicad): update resistor and capacitor values",
-        "date": "2026-09-01T23:16:52-04:00",
+        "date": "2026-09-02T03:16:52+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/7a0a2817ef5f38d27b3256ccc2aa01ea87261ddb"
       },
       "media": []
@@ -126,7 +126,7 @@
         "sha": "aefdc8cb73ef0ac1d7c1e20285fc8d4223f621cc",
         "short": "aefdc8c",
         "message": "feat(kicad): add resistor footprints",
-        "date": "2026-09-02T00:22:05-04:00",
+        "date": "2026-09-02T04:22:05+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/aefdc8cb73ef0ac1d7c1e20285fc8d4223f621cc"
       },
       "media": []
@@ -136,7 +136,7 @@
         "sha": "7dc1d4537eb055b28e4d5edfa9139411230e9c8f",
         "short": "7dc1d45",
         "message": "feat(kicad): add bypass capacitors",
-        "date": "2026-09-02T00:27:39-04:00",
+        "date": "2026-09-02T04:27:39+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/7dc1d4537eb055b28e4d5edfa9139411230e9c8f"
       },
       "media": []
@@ -146,7 +146,7 @@
         "sha": "e79fd6b9fe30e29da10558d4d00f2106f3ea950a",
         "short": "e79fd6b",
         "message": "feat(kicad): add jst, capacitor, spst footprints",
-        "date": "2026-09-02T23:05:39-04:00",
+        "date": "2026-09-03T03:05:39+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/e79fd6b9fe30e29da10558d4d00f2106f3ea950a"
       },
       "media": []
@@ -156,7 +156,7 @@
         "sha": "930e3ee26238fd732d9704f6f5a8998ae0c2f523",
         "short": "930e3ee",
         "message": "feat(kicad): add 3.7 to 5V Booster",
-        "date": "2026-09-03T20:16:26-04:00",
+        "date": "2026-09-04T00:16:26+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/930e3ee26238fd732d9704f6f5a8998ae0c2f523"
       },
       "media": []
@@ -166,7 +166,7 @@
         "sha": "2c0e66bcb8309be577e287fbf9fe253db2844a15",
         "short": "2c0e66b",
         "message": "feat(kicad): initial pcb layout",
-        "date": "2026-09-04T23:56:30-04:00",
+        "date": "2026-09-05T03:56:30+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/2c0e66bcb8309be577e287fbf9fe253db2844a15"
       },
       "media": []
@@ -176,7 +176,7 @@
         "sha": "ef6b0bd573aae5421b613697b36ba5042bffdfba",
         "short": "ef6b0bd",
         "message": "feat(kicad): add traces",
-        "date": "2026-09-05T00:18:43-04:00",
+        "date": "2026-09-05T04:18:43+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/ef6b0bd573aae5421b613697b36ba5042bffdfba"
       },
       "media": []
@@ -186,7 +186,7 @@
         "sha": "ac4756d3814a4e14f8188df0da32b35a34327aaf",
         "short": "ac4756d",
         "message": "fix(kicad): fix DRC errors",
-        "date": "2026-09-06T21:54:48-07:00",
+        "date": "2026-09-07T04:54:48+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/ac4756d3814a4e14f8188df0da32b35a34327aaf"
       },
       "media": []
@@ -196,7 +196,7 @@
         "sha": "400cddb450fc5a2e68a06cf4ca641f63bea9006c",
         "short": "400cddb",
         "message": "feat(kicad): update SSD1306 and added text",
-        "date": "2026-09-08T15:43:47-07:00",
+        "date": "2026-09-08T22:43:47+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/400cddb450fc5a2e68a06cf4ca641f63bea9006c"
       },
       "media": []
@@ -206,7 +206,7 @@
         "sha": "4e245fcdedcf8a40bc1979327a422b50d55dd3e9",
         "short": "4e245fc",
         "message": "feat(kicad): add turtle png",
-        "date": "2026-09-08T15:50:06-07:00",
+        "date": "2026-09-08T22:50:06+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/4e245fcdedcf8a40bc1979327a422b50d55dd3e9"
       },
       "media": []
@@ -216,7 +216,7 @@
         "sha": "1eed24b8ebc9de395fa8137a8dac3dd6d3e1765d",
         "short": "1eed24b",
         "message": "feat(kicad): add mounting holes",
-        "date": "2026-09-08T15:57:14-07:00",
+        "date": "2026-09-08T22:57:14+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/1eed24b8ebc9de395fa8137a8dac3dd6d3e1765d"
       },
       "media": []
@@ -226,7 +226,7 @@
         "sha": "1c090c3f90a7b8047bf0223814b26a11a9b27b3a",
         "short": "1c090c3",
         "message": "add *.zip to .gitignore",
-        "date": "2026-09-08T16:30:12-07:00",
+        "date": "2026-09-08T23:30:12+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/1c090c3f90a7b8047bf0223814b26a11a9b27b3a"
       },
       "media": []
@@ -236,7 +236,7 @@
         "sha": "0058ab784ee29eea341b1655ca3190e1289a6287",
         "short": "0058ab7",
         "message": "feat: add modular firmware libraries and main3 environment\n\nAdd component, subsystem, LED, state node, state machine, cyclic buffer,\nand LCD display libraries, plus src/main-main3.cpp built on them.",
-        "date": "2026-12-12T13:52:52-08:00",
+        "date": "2026-12-12T21:52:52+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/0058ab784ee29eea341b1655ca3190e1289a6287"
       },
       "media": []
@@ -246,7 +246,7 @@
         "sha": "463613628fb4edbc22e949ffb19ce3ec9032a27c",
         "short": "4636136",
         "message": "feat(kicad): update PCB layout and remove tracked lock file",
-        "date": "2026-12-12T13:52:52-08:00",
+        "date": "2026-12-12T21:52:52+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/463613628fb4edbc22e949ffb19ce3ec9032a27c"
       },
       "media": []
@@ -256,7 +256,7 @@
         "sha": "ca224e5726c9c4f8177a9e9fc5c9a7ac3a9a6c24",
         "short": "ca224e5",
         "message": "docs: add file headers, docstrings and README",
-        "date": "2026-12-12T14:22:52-08:00",
+        "date": "2026-12-12T22:22:52+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/ca224e5726c9c4f8177a9e9fc5c9a7ac3a9a6c24"
       },
       "media": []
@@ -266,7 +266,7 @@
         "sha": "710eb63cdab17bd52790c055abb6330506e720bd",
         "short": "710eb63",
         "message": "Merge pull request #1 from pedrigalchristian/docs/cleanup\n\ndocs: add file headers, docstrings and README",
-        "date": "2026-12-13T02:35:51-08:00",
+        "date": "2026-12-13T10:35:51+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/710eb63cdab17bd52790c055abb6330506e720bd"
       },
       "media": []
@@ -276,7 +276,7 @@
         "sha": "c43c2b65c3c751c185964e72c0f9bbf5b719a263",
         "short": "c43c2b6",
         "message": "chore: stop tracking personal audio recordings",
-        "date": "2026-12-13T20:54:03-08:00",
+        "date": "2026-12-14T04:54:03+00:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/c43c2b65c3c751c185964e72c0f9bbf5b719a263"
       },
       "media": []
