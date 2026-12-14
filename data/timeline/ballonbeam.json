@@ -254,6 +254,16 @@
           "taken": "2024-03-19T12:34:43-07:00"
         },
         {
+          "name": "Version4-FuncTest-Top-2.MOV",
+          "type": "video",
+          "src": "media/ballonbeam/version4-functest-top-2-mov.mp4",
+          "poster": "media/ballonbeam/version4-functest-top-2-mov.poster.jpg",
+          "w": 1280,
+          "h": 720,
+          "duration": 81.7,
+          "taken": "2024-03-19T12:35:42-07:00"
+        },
+        {
           "name": "BallOnBeam-Version4-Front-2.heic",
           "type": "image",
           "src": "media/ballonbeam/ballonbeam-version4-front-2-heic.jpg",
