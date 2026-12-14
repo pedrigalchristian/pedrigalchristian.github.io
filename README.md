@@ -32,8 +32,8 @@ Videos over 4 minutes are skipped. Trim them, or upload them to YouTube and add 
 ## Commit hook (optional enforcement)
 
 ```sh
-scripts/install_hooks.sh ~/Dev/thermistor Thermistor             # warn mode: reminds, never blocks
-scripts/install_hooks.sh ~/Dev/ballonbeam BallOnBeam --require   # blocks commits without media
+scripts/install_hooks.sh ~/Dev/public/thermistor Thermistor             # warn mode: reminds, never blocks
+scripts/install_hooks.sh ~/Dev/public/ballonbeam BallOnBeam --require   # blocks commits without media
 ```
 - Rejects `Media:` names that aren't in `publish/` and suggests the closest match.
 - In require mode, a commit passes if it has a `Media:` trailer, a new file has appeared in `publish/` since the last commit, or the message says `Media: none`.
@@ -43,7 +43,7 @@ scripts/install_hooks.sh ~/Dev/ballonbeam BallOnBeam --require   # blocks commit
 
 ```sh
 brew install ffmpeg          # once, for videos (photos work without it)
-scripts/sync_local.sh        # builds from your local OneDrive folder + ~/Dev clones
+scripts/sync_local.sh        # builds from your local OneDrive folder + clones in ~/Dev (searched one level deep)
 python3 -m http.server       # → http://localhost:8000
 ```
 
@@ -71,3 +71,27 @@ If the sync step warns that the token expired, redo step 3. A failed sync never 
 Your Mac's own rclone login (`~/.config/rclone/rclone.conf`) is separate; refresh it with `rclone config reconnect onedrive:`.
 
 Private repos are detected and not linked on the site; their photos still show, grouped by date.
+
+## ~/Dev ↔ GitHub visibility (dev-sync)
+
+`scripts/dev_sync.py` keeps GitHub in step with where repos live:
+
+| Folder | GitHub |
+|---|---|
+| `~/Dev/public/**` | public |
+| `~/Dev/private/**` and any other top-level folder | private |
+| `~/Dev/archived/**`, hidden folders | left alone |
+
+- Group folders (e.g. `public/utilities/`) are just organization; repos inside, up to 3 levels deep, are handled one by one.
+- Going **private** and creating **private** repos happen automatically.
+- Going **public** first scans the whole history with `gitleaks` for secrets and files over 100 MB. If anything turns up it's blocked; if clean, you're asked to confirm (a macOS dialog when run in the background).
+- Skipped: other people's repos, forks (can't be private), repos archived on GitHub, repos with no commits, folders without a git repo, and any repo with `git config devsync.ignore true`. Nothing is ever deleted.
+
+```sh
+scripts/dev_sync.py --dry-run                 # preview
+scripts/dev_sync.py                           # apply, asking before anything goes public
+scripts/dev_sync.py --approve name1,name2     # apply; only these may go public, no prompts
+scripts/install_dev_sync.sh                   # run automatically on folder changes + daily (log: ~/Library/Logs/dev-sync.log)
+scripts/install_dev_sync.sh --remove          # stop the automation
+```
+Re-run `install_dev_sync.sh` if this portfolio folder moves.

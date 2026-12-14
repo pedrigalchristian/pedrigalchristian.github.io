@@ -4,8 +4,8 @@
 #   scripts/install_hooks.sh <repo-path> <OneDrive project folder name> [--require]
 #
 # Example:
-#   scripts/install_hooks.sh ~/Dev/thermistor Thermistor
-#   scripts/install_hooks.sh ~/Dev/ballonbeam BallOnBeam --require
+#   scripts/install_hooks.sh ~/Dev/public/thermistor Thermistor
+#   scripts/install_hooks.sh ~/Dev/public/ballonbeam BallOnBeam --require
 #
 # The hook is symlinked, so later improvements to hooks/commit-msg apply automatically.
 set -euo pipefail
