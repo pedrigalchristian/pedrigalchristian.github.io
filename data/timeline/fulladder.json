@@ -28,6 +28,16 @@
           "taken": "2023-11-05T10:53:02-08:00"
         },
         {
+          "name": "IMG_5765.MOV",
+          "type": "video",
+          "src": "media/fulladdercircuit/img-5765-mov.mp4",
+          "poster": "media/fulladdercircuit/img-5765-mov.poster.jpg",
+          "w": 1280,
+          "h": 720,
+          "duration": 10.1,
+          "taken": "2023-11-05T10:53:12-08:00"
+        },
+        {
           "name": "IMG_5766.HEIC",
           "type": "image",
           "src": "media/fulladdercircuit/img-5766-heic.jpg",

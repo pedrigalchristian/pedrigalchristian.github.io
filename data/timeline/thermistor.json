@@ -328,6 +328,26 @@
           "taken": "2024-02-09T14:30:25-08:00"
         },
         {
+          "name": "HardwareStateMachineController.MOV",
+          "type": "video",
+          "src": "media/thermistor/hardwarestatemachinecontroller-mov.mp4",
+          "poster": "media/thermistor/hardwarestatemachinecontroller-mov.poster.jpg",
+          "w": 1280,
+          "h": 720,
+          "duration": 56.9,
+          "taken": "2024-02-17T17:06:38-08:00"
+        },
+        {
+          "name": "HardwareStateMachineDemo.MOV",
+          "type": "video",
+          "src": "media/thermistor/hardwarestatemachinedemo-mov.mp4",
+          "poster": "media/thermistor/hardwarestatemachinedemo-mov.poster.jpg",
+          "w": 720,
+          "h": 1280,
+          "duration": 40.0,
+          "taken": "2024-02-17T18:15:32-08:00"
+        },
+        {
           "name": "HardwareAnalogController.heic",
           "type": "image",
           "src": "media/thermistor/hardwareanalogcontroller-heic.jpg",

@@ -192,6 +192,18 @@
         "mtime": 1710265573
       },
       {
+        "name": "FlightTest.mp4",
+        "type": "video",
+        "src": "media/ballonbeam/flighttest-mp4.mp4",
+        "poster": "media/ballonbeam/flighttest-mp4.poster.jpg",
+        "w": 720,
+        "h": 1280,
+        "duration": 15.6,
+        "taken": "2024-03-12T18:50:09+00:00",
+        "size": 12212058,
+        "mtime": 1710269409
+      },
+      {
         "name": "BallOnBeam-Version4.heic",
         "type": "image",
         "src": "media/ballonbeam/ballonbeam-version4-heic.jpg",
@@ -220,6 +232,66 @@
         "taken": "2024-03-18T15:25:25-07:00",
         "size": 1945101,
         "mtime": 1710800725
+      },
+      {
+        "name": "Version4-FuncTest-7.MOV",
+        "type": "video",
+        "src": "media/ballonbeam/version4-functest-7-mov.mp4",
+        "poster": "media/ballonbeam/version4-functest-7-mov.poster.jpg",
+        "w": 1280,
+        "h": 720,
+        "duration": 15.0,
+        "taken": "2024-03-19T12:29:02-07:00",
+        "size": 16404023,
+        "mtime": 1710957480
+      },
+      {
+        "name": "Version4-FuncTest-16.MOV",
+        "type": "video",
+        "src": "media/ballonbeam/version4-functest-16-mov.mp4",
+        "poster": "media/ballonbeam/version4-functest-16-mov.poster.jpg",
+        "w": 1280,
+        "h": 720,
+        "duration": 64.0,
+        "taken": "2024-03-19T12:29:18-07:00",
+        "size": 69658432,
+        "mtime": 1710957480
+      },
+      {
+        "name": "Version4-FuncTest-12.MOV",
+        "type": "video",
+        "src": "media/ballonbeam/version4-functest-12-mov.mp4",
+        "poster": "media/ballonbeam/version4-functest-12-mov.poster.jpg",
+        "w": 1280,
+        "h": 720,
+        "duration": 23.4,
+        "taken": "2024-03-19T12:31:16-07:00",
+        "size": 24464064,
+        "mtime": 1710957480
+      },
+      {
+        "name": "Version4-FuncTest-11.MOV",
+        "type": "video",
+        "src": "media/ballonbeam/version4-functest-11-mov.mp4",
+        "poster": "media/ballonbeam/version4-functest-11-mov.poster.jpg",
+        "w": 1280,
+        "h": 720,
+        "duration": 80.0,
+        "taken": "2024-03-19T12:31:41-07:00",
+        "size": 86631781,
+        "mtime": 1710957480
+      },
+      {
+        "name": "Version4-FuncTest-14.MOV",
+        "type": "video",
+        "src": "media/ballonbeam/version4-functest-14-mov.mp4",
+        "poster": "media/ballonbeam/version4-functest-14-mov.poster.jpg",
+        "w": 1280,
+        "h": 720,
+        "duration": 67.2,
+        "taken": "2024-03-19T12:33:09-07:00",
+        "size": 72799575,
+        "mtime": 1710957480
       },
       {
         "name": "Version4-FuncTest-2.heic",
@@ -264,6 +336,18 @@
         "mtime": 1710957480
       },
       {
+        "name": "Version4-FuncTest-Top-1.MOV",
+        "type": "video",
+        "src": "media/ballonbeam/version4-functest-top-1-mov.mp4",
+        "poster": "media/ballonbeam/version4-functest-top-1-mov.poster.jpg",
+        "w": 1280,
+        "h": 720,
+        "duration": 19.7,
+        "taken": "2024-03-19T12:38:59-07:00",
+        "size": 21760151,
+        "mtime": 1710957480
+      },
+      {
         "name": "BallOnBeam-Version4-Front-2.heic",
         "type": "image",
         "src": "media/ballonbeam/ballonbeam-version4-front-2-heic.jpg",
@@ -272,12 +356,175 @@
         "taken": "2024-03-19T12:48:31-07:00",
         "size": 1737061,
         "mtime": 1710957480
+      },
+      {
+        "name": "Version4-FuncTest-5.MOV",
+        "type": "video",
+        "src": "media/ballonbeam/version4-functest-5-mov.mp4",
+        "poster": "media/ballonbeam/version4-functest-5-mov.poster.jpg",
+        "w": 1280,
+        "h": 720,
+        "duration": 71.6,
+        "taken": "2024-03-19T12:48:33-07:00",
+        "size": 76495013,
+        "mtime": 1710957480
+      },
+      {
+        "name": "Version4-FuncTest-4MOV.MOV",
+        "type": "video",
+        "src": "media/ballonbeam/version4-functest-4mov-mov.mp4",
+        "poster": "media/ballonbeam/version4-functest-4mov-mov.poster.jpg",
+        "w": 1280,
+        "h": 720,
+        "duration": 9.2,
+        "taken": "2024-03-19T12:52:20-07:00",
+        "size": 10155715,
+        "mtime": 1710957479
+      },
+      {
+        "name": "Version4-FuncTest-9.MOV",
+        "type": "video",
+        "src": "media/ballonbeam/version4-functest-9-mov.mp4",
+        "poster": "media/ballonbeam/version4-functest-9-mov.poster.jpg",
+        "w": 1280,
+        "h": 720,
+        "duration": 73.2,
+        "taken": "2024-03-19T12:52:44-07:00",
+        "size": 80185278,
+        "mtime": 1710957479
+      },
+      {
+        "name": "Version4-FuncTest-6.MOV",
+        "type": "video",
+        "src": "media/ballonbeam/version4-functest-6-mov.mp4",
+        "poster": "media/ballonbeam/version4-functest-6-mov.poster.jpg",
+        "w": 1280,
+        "h": 720,
+        "duration": 79.5,
+        "taken": "2024-03-19T12:59:58-07:00",
+        "size": 87076159,
+        "mtime": 1710957479
+      },
+      {
+        "name": "Version4-FuncTest-8.MOV",
+        "type": "video",
+        "src": "media/ballonbeam/version4-functest-8-mov.mp4",
+        "poster": "media/ballonbeam/version4-functest-8-mov.poster.jpg",
+        "w": 1280,
+        "h": 720,
+        "duration": 59.1,
+        "taken": "2024-03-19T13:04:02-07:00",
+        "size": 63931770,
+        "mtime": 1710957479
       }
     ],
     "pins": {}
   },
   "BreadboardCircuits": {
-    "items": [],
+    "items": [
+      {
+        "name": "IMG_5585.HEIC",
+        "type": "image",
+        "src": "media/breadboardcircuits/img-5585-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2023-10-23T07:11:19-07:00",
+        "size": 2274182,
+        "mtime": 1712863967
+      },
+      {
+        "name": "IMG_5586.HEIC",
+        "type": "image",
+        "src": "media/breadboardcircuits/img-5586-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2023-10-23T07:11:31-07:00",
+        "size": 2292236,
+        "mtime": 1712863968
+      },
+      {
+        "name": "IMG_5587.HEIC",
+        "type": "image",
+        "src": "media/breadboardcircuits/img-5587-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2023-10-23T07:12:30-07:00",
+        "size": 1942733,
+        "mtime": 1712863968
+      },
+      {
+        "name": "IMG_5588.HEIC",
+        "type": "image",
+        "src": "media/breadboardcircuits/img-5588-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2023-10-23T07:12:40-07:00",
+        "size": 1377491,
+        "mtime": 1712863968
+      },
+      {
+        "name": "IMG_5589.HEIC",
+        "type": "image",
+        "src": "media/breadboardcircuits/img-5589-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2023-10-23T07:12:47-07:00",
+        "size": 1391793,
+        "mtime": 1712863968
+      },
+      {
+        "name": "IMG_5591.HEIC",
+        "type": "image",
+        "src": "media/breadboardcircuits/img-5591-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2023-10-23T07:13:12-07:00",
+        "size": 1910223,
+        "mtime": 1712863968
+      },
+      {
+        "name": "IMG_5764.HEIC",
+        "type": "image",
+        "src": "media/breadboardcircuits/img-5764-heic.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2023-11-05T10:53:02-08:00",
+        "size": 2763727,
+        "mtime": 1712863968
+      },
+      {
+        "name": "IMG_5765.MOV",
+        "type": "video",
+        "src": "media/breadboardcircuits/img-5765-mov.mp4",
+        "poster": "media/breadboardcircuits/img-5765-mov.poster.jpg",
+        "w": 1280,
+        "h": 720,
+        "duration": 10.1,
+        "taken": "2023-11-05T10:53:12-08:00",
+        "size": 11098609,
+        "mtime": 1712863968
+      },
+      {
+        "name": "IMG_5766.HEIC",
+        "type": "image",
+        "src": "media/breadboardcircuits/img-5766-heic.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2023-11-05T10:53:28-08:00",
+        "size": 3067705,
+        "mtime": 1712863968
+      },
+      {
+        "name": "IMG_6555.HEIC",
+        "type": "image",
+        "src": "media/breadboardcircuits/img-6555-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2023-11-27T23:43:54-08:00",
+        "size": 1522214,
+        "mtime": 1712863968
+      }
+    ],
     "pins": {}
   },
   "FullAdderCircuit": {
@@ -303,6 +550,18 @@
         "mtime": 1712863968
       },
       {
+        "name": "IMG_5765.MOV",
+        "type": "video",
+        "src": "media/fulladdercircuit/img-5765-mov.mp4",
+        "poster": "media/fulladdercircuit/img-5765-mov.poster.jpg",
+        "w": 1280,
+        "h": 720,
+        "duration": 10.1,
+        "taken": "2023-11-05T10:53:12-08:00",
+        "size": 11098609,
+        "mtime": 1712863968
+      },
+      {
         "name": "IMG_5766.HEIC",
         "type": "image",
         "src": "media/fulladdercircuit/img-5766-heic.jpg",
@@ -316,7 +575,20 @@
     "pins": {}
   },
   "Pacman-3D": {
-    "items": [],
+    "items": [
+      {
+        "name": "wireless.mov",
+        "type": "video",
+        "src": "media/pacman-3d/wireless-mov.mp4",
+        "poster": "media/pacman-3d/wireless-mov.poster.jpg",
+        "w": 720,
+        "h": 1280,
+        "duration": 33.4,
+        "taken": "2023-12-03T17:46:11-08:00",
+        "size": 44869841,
+        "mtime": 1701859519
+      }
+    ],
     "pins": {}
   },
   "Thermistor": {
@@ -430,6 +702,30 @@
         "taken": "2024-02-09T14:30:25-08:00",
         "size": 1834804,
         "mtime": 1707517825
+      },
+      {
+        "name": "HardwareStateMachineController.MOV",
+        "type": "video",
+        "src": "media/thermistor/hardwarestatemachinecontroller-mov.mp4",
+        "poster": "media/thermistor/hardwarestatemachinecontroller-mov.poster.jpg",
+        "w": 1280,
+        "h": 720,
+        "duration": 56.9,
+        "taken": "2024-02-17T17:06:38-08:00",
+        "size": 62604503,
+        "mtime": 1708218398
+      },
+      {
+        "name": "HardwareStateMachineDemo.MOV",
+        "type": "video",
+        "src": "media/thermistor/hardwarestatemachinedemo-mov.mp4",
+        "poster": "media/thermistor/hardwarestatemachinedemo-mov.poster.jpg",
+        "w": 720,
+        "h": 1280,
+        "duration": 40.0,
+        "taken": "2024-02-17T18:15:32-08:00",
+        "size": 44176650,
+        "mtime": 1708222532
       },
       {
         "name": "HardwareAnalogController.heic",

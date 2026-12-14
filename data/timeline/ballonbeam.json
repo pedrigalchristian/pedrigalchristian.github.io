@@ -186,6 +186,16 @@
           "w": 1600,
           "h": 1200,
           "taken": "2024-03-12T10:46:13-07:00"
+        },
+        {
+          "name": "FlightTest.mp4",
+          "type": "video",
+          "src": "media/ballonbeam/flighttest-mp4.mp4",
+          "poster": "media/ballonbeam/flighttest-mp4.poster.jpg",
+          "w": 720,
+          "h": 1280,
+          "duration": 15.6,
+          "taken": "2024-03-12T18:50:09+00:00"
         }
       ]
     },
@@ -230,6 +240,56 @@
       "label": "2024-03-19",
       "media": [
         {
+          "name": "Version4-FuncTest-7.MOV",
+          "type": "video",
+          "src": "media/ballonbeam/version4-functest-7-mov.mp4",
+          "poster": "media/ballonbeam/version4-functest-7-mov.poster.jpg",
+          "w": 1280,
+          "h": 720,
+          "duration": 15.0,
+          "taken": "2024-03-19T12:29:02-07:00"
+        },
+        {
+          "name": "Version4-FuncTest-16.MOV",
+          "type": "video",
+          "src": "media/ballonbeam/version4-functest-16-mov.mp4",
+          "poster": "media/ballonbeam/version4-functest-16-mov.poster.jpg",
+          "w": 1280,
+          "h": 720,
+          "duration": 64.0,
+          "taken": "2024-03-19T12:29:18-07:00"
+        },
+        {
+          "name": "Version4-FuncTest-12.MOV",
+          "type": "video",
+          "src": "media/ballonbeam/version4-functest-12-mov.mp4",
+          "poster": "media/ballonbeam/version4-functest-12-mov.poster.jpg",
+          "w": 1280,
+          "h": 720,
+          "duration": 23.4,
+          "taken": "2024-03-19T12:31:16-07:00"
+        },
+        {
+          "name": "Version4-FuncTest-11.MOV",
+          "type": "video",
+          "src": "media/ballonbeam/version4-functest-11-mov.mp4",
+          "poster": "media/ballonbeam/version4-functest-11-mov.poster.jpg",
+          "w": 1280,
+          "h": 720,
+          "duration": 80.0,
+          "taken": "2024-03-19T12:31:41-07:00"
+        },
+        {
+          "name": "Version4-FuncTest-14.MOV",
+          "type": "video",
+          "src": "media/ballonbeam/version4-functest-14-mov.mp4",
+          "poster": "media/ballonbeam/version4-functest-14-mov.poster.jpg",
+          "w": 1280,
+          "h": 720,
+          "duration": 67.2,
+          "taken": "2024-03-19T12:33:09-07:00"
+        },
+        {
           "name": "Version4-FuncTest-2.heic",
           "type": "image",
           "src": "media/ballonbeam/version4-functest-2-heic.jpg",
@@ -264,12 +324,72 @@
           "taken": "2024-03-19T12:35:42-07:00"
         },
         {
+          "name": "Version4-FuncTest-Top-1.MOV",
+          "type": "video",
+          "src": "media/ballonbeam/version4-functest-top-1-mov.mp4",
+          "poster": "media/ballonbeam/version4-functest-top-1-mov.poster.jpg",
+          "w": 1280,
+          "h": 720,
+          "duration": 19.7,
+          "taken": "2024-03-19T12:38:59-07:00"
+        },
+        {
           "name": "BallOnBeam-Version4-Front-2.heic",
           "type": "image",
           "src": "media/ballonbeam/ballonbeam-version4-front-2-heic.jpg",
           "w": 1600,
           "h": 1200,
           "taken": "2024-03-19T12:48:31-07:00"
+        },
+        {
+          "name": "Version4-FuncTest-5.MOV",
+          "type": "video",
+          "src": "media/ballonbeam/version4-functest-5-mov.mp4",
+          "poster": "media/ballonbeam/version4-functest-5-mov.poster.jpg",
+          "w": 1280,
+          "h": 720,
+          "duration": 71.6,
+          "taken": "2024-03-19T12:48:33-07:00"
+        },
+        {
+          "name": "Version4-FuncTest-4MOV.MOV",
+          "type": "video",
+          "src": "media/ballonbeam/version4-functest-4mov-mov.mp4",
+          "poster": "media/ballonbeam/version4-functest-4mov-mov.poster.jpg",
+          "w": 1280,
+          "h": 720,
+          "duration": 9.2,
+          "taken": "2024-03-19T12:52:20-07:00"
+        },
+        {
+          "name": "Version4-FuncTest-9.MOV",
+          "type": "video",
+          "src": "media/ballonbeam/version4-functest-9-mov.mp4",
+          "poster": "media/ballonbeam/version4-functest-9-mov.poster.jpg",
+          "w": 1280,
+          "h": 720,
+          "duration": 73.2,
+          "taken": "2024-03-19T12:52:44-07:00"
+        },
+        {
+          "name": "Version4-FuncTest-6.MOV",
+          "type": "video",
+          "src": "media/ballonbeam/version4-functest-6-mov.mp4",
+          "poster": "media/ballonbeam/version4-functest-6-mov.poster.jpg",
+          "w": 1280,
+          "h": 720,
+          "duration": 79.5,
+          "taken": "2024-03-19T12:59:58-07:00"
+        },
+        {
+          "name": "Version4-FuncTest-8.MOV",
+          "type": "video",
+          "src": "media/ballonbeam/version4-functest-8-mov.mp4",
+          "poster": "media/ballonbeam/version4-functest-8-mov.poster.jpg",
+          "w": 1280,
+          "h": 720,
+          "duration": 59.1,
+          "taken": "2024-03-19T13:04:02-07:00"
         }
       ]
     }

@@ -529,7 +529,18 @@
         "date": "2023-11-30T13:21:43+00:00",
         "url": "https://github.com/pedrigalchristian/3d-pacman/commit/858ac1e8949b696776e5cc972ffedaa7ba68ddf0"
       },
-      "media": []
+      "media": [
+        {
+          "name": "wireless.mov",
+          "type": "video",
+          "src": "media/pacman-3d/wireless-mov.mp4",
+          "poster": "media/pacman-3d/wireless-mov.poster.jpg",
+          "w": 720,
+          "h": 1280,
+          "duration": 33.4,
+          "taken": "2023-12-03T17:46:11-08:00"
+        }
+      ]
     },
     {
       "commit": {
