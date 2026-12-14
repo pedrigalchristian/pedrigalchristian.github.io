@@ -436,6 +436,22 @@
       "media": []
     },
     {
+      "commit": null,
+      "date": "2025-09-12T18:31:22-07:00",
+      "media": [
+        {
+          "name": "IMG_2428.MOV",
+          "type": "video",
+          "src": "media/adaptive-navigation/img-2428-mov.mp4",
+          "poster": "media/adaptive-navigation/img-2428-mov.poster.jpg",
+          "w": 1280,
+          "h": 720,
+          "duration": 16.0,
+          "taken": "2025-09-12T18:31:22-07:00"
+        }
+      ]
+    },
+    {
       "commit": {
         "sha": "96a055b096d5104cc035b26bfe303bede91c831c",
         "short": "96a055b",
@@ -539,6 +555,34 @@
         }
       },
       "media": []
+    },
+    {
+      "commit": null,
+      "date": "2025-10-23T13:32:55-07:00",
+      "media": [
+        {
+          "name": "IMG_2626.jpeg",
+          "type": "image",
+          "src": "media/adaptive-navigation/img-2626-jpeg.jpg",
+          "w": 1600,
+          "h": 1200,
+          "taken": "2025-10-23T13:32:55-07:00"
+        }
+      ]
+    },
+    {
+      "commit": null,
+      "date": "2025-11-04T20:47:36-08:00",
+      "media": [
+        {
+          "name": "IMG_2746.jpeg",
+          "type": "image",
+          "src": "media/adaptive-navigation/img-2746-jpeg.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2025-11-04T20:47:36-08:00"
+        }
+      ]
     }
   ]
 }

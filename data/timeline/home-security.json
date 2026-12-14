@@ -2,6 +2,48 @@
   "repo": "pedrigalchristian/home-security",
   "entries": [
     {
+      "commit": null,
+      "date": "2026-11-01T16:46:08-08:00",
+      "media": [
+        {
+          "name": "IMG_7923.jpeg",
+          "type": "image",
+          "src": "media/home-security/img-7923-jpeg.jpg",
+          "w": 900,
+          "h": 1600,
+          "taken": "2026-11-01T16:46:08-08:00"
+        }
+      ]
+    },
+    {
+      "commit": null,
+      "date": "2026-11-27T09:01:41-08:00",
+      "media": [
+        {
+          "name": "IMG_7330.PNG",
+          "type": "image",
+          "src": "media/home-security/img-7330-png.jpg",
+          "w": 740,
+          "h": 1600,
+          "taken": "2026-11-27T09:01:41-08:00"
+        }
+      ]
+    },
+    {
+      "commit": null,
+      "date": "2026-11-30T09:32:20-08:00",
+      "media": [
+        {
+          "name": "IMG_7370.jpeg",
+          "type": "image",
+          "src": "media/home-security/img-7370-jpeg.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2026-11-30T09:32:20-08:00"
+        }
+      ]
+    },
+    {
       "commit": {
         "sha": "c64c411ef2eca1d03b70bf0d0d6c394a2a3e1525",
         "short": "c64c411",

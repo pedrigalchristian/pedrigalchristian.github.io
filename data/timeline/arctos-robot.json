@@ -1,0 +1,115 @@
+{
+  "repo": "",
+  "entries": [
+    {
+      "commit": null,
+      "date": "2026-07-14T21:16:59-07:00",
+      "media": [
+        {
+          "name": "IMG_6001.jpeg",
+          "type": "image",
+          "src": "media/arctos-robot/img-6001-jpeg.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2026-07-14T21:16:59-07:00"
+        },
+        {
+          "name": "IMG_6004.MOV",
+          "type": "video",
+          "src": "media/arctos-robot/img-6004-mov.mp4",
+          "poster": "media/arctos-robot/img-6004-mov.poster.jpg",
+          "w": 720,
+          "h": 1280,
+          "duration": 4.3,
+          "taken": "2026-07-14T21:39:26-07:00"
+        }
+      ]
+    },
+    {
+      "commit": null,
+      "date": "2026-07-15T11:19:14-07:00",
+      "media": [
+        {
+          "name": "IMG_6013.MOV",
+          "type": "video",
+          "src": "media/arctos-robot/img-6013-mov.mp4",
+          "poster": "media/arctos-robot/img-6013-mov.poster.jpg",
+          "w": 720,
+          "h": 1280,
+          "duration": 18.3,
+          "taken": "2026-07-15T11:19:14-07:00"
+        },
+        {
+          "name": "IMG_6018.MOV",
+          "type": "video",
+          "src": "media/arctos-robot/img-6018-mov.mp4",
+          "poster": "media/arctos-robot/img-6018-mov.poster.jpg",
+          "w": 720,
+          "h": 1280,
+          "duration": 10.2,
+          "taken": "2026-07-15T11:29:23-07:00"
+        },
+        {
+          "name": "IMG_6019.jpeg",
+          "type": "image",
+          "src": "media/arctos-robot/img-6019-jpeg.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2026-07-15T12:01:35-07:00"
+        }
+      ]
+    },
+    {
+      "commit": null,
+      "date": "2026-09-08T11:29:37-07:00",
+      "media": [
+        {
+          "name": "IMG_6494.MOV",
+          "type": "video",
+          "src": "media/arctos-robot/img-6494-mov.mp4",
+          "poster": "media/arctos-robot/img-6494-mov.poster.jpg",
+          "w": 720,
+          "h": 1280,
+          "duration": 3.7,
+          "taken": "2026-09-08T11:29:37-07:00"
+        },
+        {
+          "name": "IMG_6501.jpeg",
+          "type": "image",
+          "src": "media/arctos-robot/img-6501-jpeg.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2026-09-08T12:49:54-07:00"
+        },
+        {
+          "name": "IMG_6503.MOV",
+          "type": "video",
+          "src": "media/arctos-robot/img-6503-mov.mp4",
+          "poster": "media/arctos-robot/img-6503-mov.poster.jpg",
+          "w": 720,
+          "h": 1280,
+          "duration": 7.0,
+          "taken": "2026-09-08T12:50:17-07:00"
+        },
+        {
+          "name": "IMG_6505.MOV",
+          "type": "video",
+          "src": "media/arctos-robot/img-6505-mov.mp4",
+          "poster": "media/arctos-robot/img-6505-mov.poster.jpg",
+          "w": 720,
+          "h": 1280,
+          "duration": 12.8,
+          "taken": "2026-09-08T13:56:43-07:00"
+        },
+        {
+          "name": "IMG_6506.jpeg",
+          "type": "image",
+          "src": "media/arctos-robot/img-6506-jpeg.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2026-09-08T18:30:34-07:00"
+        }
+      ]
+    }
+  ]
+}

@@ -210,8 +210,181 @@
     "pins": {}
   },
   "adaptive_navigation": {
-    "items": [],
+    "items": [
+      {
+        "name": "IMG_2428.MOV",
+        "type": "video",
+        "src": "media/adaptive-navigation/img-2428-mov.mp4",
+        "poster": "media/adaptive-navigation/img-2428-mov.poster.jpg",
+        "w": 1280,
+        "h": 720,
+        "duration": 16.0,
+        "taken": "2025-09-12T18:31:22-07:00",
+        "size": 30872818,
+        "mtime": 1797237701,
+        "hash": "abd819effae4f8d6ba1d40f5e923a3abbb20d11a"
+      },
+      {
+        "name": "IMG_2626.jpeg",
+        "type": "image",
+        "src": "media/adaptive-navigation/img-2626-jpeg.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2025-10-23T13:32:55-07:00",
+        "size": 4040975,
+        "mtime": 1797237915,
+        "hash": "62d95e611fa2a92d37a0fd41805b658591908aea"
+      },
+      {
+        "name": "IMG_2746.jpeg",
+        "type": "image",
+        "src": "media/adaptive-navigation/img-2746-jpeg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2025-11-04T20:47:36-08:00",
+        "size": 3335163,
+        "mtime": 1797237915,
+        "hash": "2cd9e3b8478546000b17fda02769d9c65ff30cf1"
+      }
+    ],
     "pins": {}
+  },
+  "arctos-robot": {
+    "items": [
+      {
+        "name": "IMG_6001.jpeg",
+        "type": "image",
+        "src": "media/arctos-robot/img-6001-jpeg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2026-07-14T21:16:59-07:00",
+        "size": 1757870,
+        "mtime": 1797240023,
+        "hash": "748325f1843ceab2fd41659cf17b2d5d20ed9d4b"
+      },
+      {
+        "name": "IMG_6004.MOV",
+        "type": "video",
+        "src": "media/arctos-robot/img-6004-mov.mp4",
+        "poster": "media/arctos-robot/img-6004-mov.poster.jpg",
+        "w": 720,
+        "h": 1280,
+        "duration": 4.3,
+        "taken": "2026-07-14T21:39:26-07:00",
+        "size": 5034990,
+        "mtime": 1797240025,
+        "hash": "7f75281dccefbd9775b36052601a946ca5a1561e"
+      },
+      {
+        "name": "IMG_6013.MOV",
+        "type": "video",
+        "src": "media/arctos-robot/img-6013-mov.mp4",
+        "poster": "media/arctos-robot/img-6013-mov.poster.jpg",
+        "w": 720,
+        "h": 1280,
+        "duration": 18.3,
+        "taken": "2026-07-15T11:19:14-07:00",
+        "size": 33504366,
+        "mtime": 1797240065,
+        "hash": "f0db56c54ebcf791e33e7ab375e686e8c1117cc8"
+      },
+      {
+        "name": "IMG_6018.MOV",
+        "type": "video",
+        "src": "media/arctos-robot/img-6018-mov.mp4",
+        "poster": "media/arctos-robot/img-6018-mov.poster.jpg",
+        "w": 720,
+        "h": 1280,
+        "duration": 10.2,
+        "taken": "2026-07-15T11:29:23-07:00",
+        "size": 19412321,
+        "mtime": 1797240057,
+        "hash": "13581f417df0c9f19996022eba6466b56afb105e"
+      },
+      {
+        "name": "IMG_6019.jpeg",
+        "type": "image",
+        "src": "media/arctos-robot/img-6019-jpeg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2026-07-15T12:01:35-07:00",
+        "size": 2355938,
+        "mtime": 1797240023,
+        "hash": "560872c40355d280350d808ef9db0158e6113e66"
+      },
+      {
+        "name": "IMG_6494.MOV",
+        "type": "video",
+        "src": "media/arctos-robot/img-6494-mov.mp4",
+        "poster": "media/arctos-robot/img-6494-mov.poster.jpg",
+        "w": 720,
+        "h": 1280,
+        "duration": 3.7,
+        "taken": "2026-09-08T11:29:37-07:00",
+        "size": 6875835,
+        "mtime": 1797240046,
+        "hash": "931979c31e7d7d1084b36f409672344b50c5fe1a"
+      },
+      {
+        "name": "IMG_6501.jpeg",
+        "type": "image",
+        "src": "media/arctos-robot/img-6501-jpeg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2026-09-08T12:49:54-07:00",
+        "size": 2542793,
+        "mtime": 1797240024,
+        "hash": "06a680972062c3c6032f258de677197a002d93e3"
+      },
+      {
+        "name": "IMG_6503.MOV",
+        "type": "video",
+        "src": "media/arctos-robot/img-6503-mov.mp4",
+        "poster": "media/arctos-robot/img-6503-mov.poster.jpg",
+        "w": 720,
+        "h": 1280,
+        "duration": 7.0,
+        "taken": "2026-09-08T12:50:17-07:00",
+        "size": 11425931,
+        "mtime": 1797240042,
+        "hash": "2ed3c9a764e2d3efb895586d948b47dbb6e59a3e"
+      },
+      {
+        "name": "IMG_6505.MOV",
+        "type": "video",
+        "src": "media/arctos-robot/img-6505-mov.mp4",
+        "poster": "media/arctos-robot/img-6505-mov.poster.jpg",
+        "w": 720,
+        "h": 1280,
+        "duration": 12.8,
+        "taken": "2026-09-08T13:56:43-07:00",
+        "size": 24458372,
+        "mtime": 1797240061,
+        "hash": "87e7868ac9434de1a4db4a7ef78337d02e6636cf"
+      },
+      {
+        "name": "IMG_6506.jpeg",
+        "type": "image",
+        "src": "media/arctos-robot/img-6506-jpeg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2026-09-08T18:30:34-07:00",
+        "size": 3483082,
+        "mtime": 1797240022,
+        "hash": "33300ae8db5a5100a314d9ef13ba591fd34ee6b3"
+      }
+    ],
+    "pins": {},
+    "about": {
+      "title": "Arctos Robot",
+      "featured": true,
+      "tags": [
+        "robotics",
+        "3d printing",
+        "motors"
+      ],
+      "blurb": "3D Print and build open source 6-DOF robot including mechanical assembly, programming motors over CAN. In progress."
+    }
   },
   "ball-on-beam": {
     "items": [
@@ -786,8 +959,50 @@
     "pins": {}
   },
   "home-security": {
-    "items": [],
-    "pins": {}
+    "items": [
+      {
+        "name": "IMG_7923.jpeg",
+        "type": "image",
+        "src": "media/home-security/img-7923-jpeg.jpg",
+        "w": 900,
+        "h": 1600,
+        "taken": "2026-11-01T16:46:08-08:00",
+        "size": 2239678,
+        "mtime": 1797240482,
+        "hash": "1217e068e58fd9f909d6346edbc0ab3587b5a9d3"
+      },
+      {
+        "name": "IMG_7330.PNG",
+        "type": "image",
+        "src": "media/home-security/img-7330-png.jpg",
+        "w": 740,
+        "h": 1600,
+        "taken": "2026-11-27T09:01:41-08:00",
+        "size": 878173,
+        "mtime": 1797240481,
+        "hash": "b5bd1c68ee18938c934dbf1bfafa06b704df24ed"
+      },
+      {
+        "name": "IMG_7370.jpeg",
+        "type": "image",
+        "src": "media/home-security/img-7370-jpeg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2026-11-30T09:32:20-08:00",
+        "size": 3753944,
+        "mtime": 1797240486,
+        "hash": "8e9c1efbc4c183abebb796672ae708bd47e9b11b"
+      }
+    ],
+    "pins": {},
+    "about": {
+      "featured": true,
+      "tags": [
+        "raspberry pi",
+        "docker",
+        "linux"
+      ]
+    }
   },
   "matlab_utilities": {
     "items": [],
@@ -1061,7 +1276,257 @@
     "pins": {}
   },
   "time-capsule": {
-    "items": [],
-    "pins": {}
+    "items": [
+      {
+        "name": "IMG_7893.jpeg",
+        "type": "image",
+        "src": "media/time-capsule/img-7893-jpeg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-05-09T23:02:50-07:00",
+        "size": 3754884,
+        "mtime": 1797239384,
+        "hash": "4805cd8d6ada8307407367c40763bf64cdd6f85c"
+      },
+      {
+        "name": "IMG_7906.jpeg",
+        "type": "image",
+        "src": "media/time-capsule/img-7906-jpeg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-05-11T02:30:50-07:00",
+        "size": 2592010,
+        "mtime": 1797239371,
+        "hash": "f67c8c110776616f70a06047e2136cdbda8d9cd8"
+      },
+      {
+        "name": "IMG_7908.jpeg",
+        "type": "image",
+        "src": "media/time-capsule/img-7908-jpeg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-05-11T06:28:47-07:00",
+        "size": 6442315,
+        "mtime": 1797239391,
+        "hash": "99f73523d0514330822fa3da68adc2e7ef88d399"
+      },
+      {
+        "name": "IMG_7910.jpeg",
+        "type": "image",
+        "src": "media/time-capsule/img-7910-jpeg.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-05-11T06:29:08-07:00",
+        "size": 3484049,
+        "mtime": 1797239394,
+        "hash": "d8ee464ffa68b2ad1b109378af9cdcb8a2832e85"
+      },
+      {
+        "name": "IMG_7911.MOV",
+        "type": "video",
+        "src": "media/time-capsule/img-7911-mov.mp4",
+        "poster": "media/time-capsule/img-7911-mov.poster.jpg",
+        "w": 720,
+        "h": 1280,
+        "duration": 70.8,
+        "taken": "2024-05-11T06:29:33-07:00",
+        "size": 134798982,
+        "mtime": 1797239565,
+        "hash": "f9b620de8b7fe64c9ff493fd88082c3af746514c"
+      }
+    ],
+    "pins": {},
+    "about": {
+      "title": "about",
+      "blurb": "A short description of what this document is about. --- Briefly explain the purpose of this document. What problem does it address? Who is it for? Point one Point two Point three Last updated: YYYY-MM-DD"
+    }
+  },
+  "woodworking": {
+    "items": [
+      {
+        "name": "IMG_7658.jpeg",
+        "type": "image",
+        "src": "media/woodworking/img-7658-jpeg.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-04-04T11:49:28-07:00",
+        "size": 2692015,
+        "mtime": 1797238441,
+        "hash": "7d1e34b2dc48fe012758ab1c164a6a7f23333c47"
+      },
+      {
+        "name": "IMG_7717.jpeg",
+        "type": "image",
+        "src": "media/woodworking/img-7717-jpeg.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-04-10T16:43:05-07:00",
+        "size": 2442336,
+        "mtime": 1797238441,
+        "hash": "27a502dbf2d6634f9e9dd792f13f45459a46b401"
+      },
+      {
+        "name": "IMG_7721.jpeg",
+        "type": "image",
+        "src": "media/woodworking/img-7721-jpeg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-04-10T16:55:51-07:00",
+        "size": 2330751,
+        "mtime": 1797238441,
+        "hash": "2c6856867d2688b8585f4a174ed75affe86776dc"
+      },
+      {
+        "name": "IMG_9377.jpeg",
+        "type": "image",
+        "src": "media/woodworking/img-9377-jpeg.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-10-09T18:42:00-07:00",
+        "size": 3794168,
+        "mtime": 1797238441,
+        "hash": "85c91bf9844b23e75cbb031dd0224ecc076c5d97"
+      },
+      {
+        "name": "IMG_9378.jpeg",
+        "type": "image",
+        "src": "media/woodworking/img-9378-jpeg.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-10-09T18:47:08-07:00",
+        "size": 3306233,
+        "mtime": 1797238440,
+        "hash": "b36a6a93dc4973409ad4d000fc9e986ee218574d"
+      },
+      {
+        "name": "IMG_9445.jpeg",
+        "type": "image",
+        "src": "media/woodworking/img-9445-jpeg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-10-16T16:29:15-07:00",
+        "size": 4351307,
+        "mtime": 1797238448,
+        "hash": "6af1566e01a5167d734e6ca09797f5724823d413"
+      },
+      {
+        "name": "IMG_9716.jpeg",
+        "type": "image",
+        "src": "media/woodworking/img-9716-jpeg.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-11-13T17:07:58-08:00",
+        "size": 4936745,
+        "mtime": 1797238448,
+        "hash": "fd3da069f753429e06de523c726d0ca0cb3bce9f"
+      },
+      {
+        "name": "IMG_9717.jpeg",
+        "type": "image",
+        "src": "media/woodworking/img-9717-jpeg.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-11-13T17:08:02-08:00",
+        "size": 3397024,
+        "mtime": 1797238448,
+        "hash": "ba6d5527334c10970d7e73a7d0ee19fadc1a8fd3"
+      },
+      {
+        "name": "IMG_9718.jpeg",
+        "type": "image",
+        "src": "media/woodworking/img-9718-jpeg.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-11-13T17:08:12-08:00",
+        "size": 4320612,
+        "mtime": 1797238449,
+        "hash": "436c877c0f246b78d455771afbee8999da0c8acc"
+      },
+      {
+        "name": "IMG_9719.jpeg",
+        "type": "image",
+        "src": "media/woodworking/img-9719-jpeg.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-11-13T17:08:17-08:00",
+        "size": 4149242,
+        "mtime": 1797238458,
+        "hash": "df41d48c7a732c55719327330193e03b882039e8"
+      },
+      {
+        "name": "IMG_9844.jpeg",
+        "type": "image",
+        "src": "media/woodworking/img-9844-jpeg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-12-04T16:55:25-08:00",
+        "size": 3393639,
+        "mtime": 1797238448,
+        "hash": "8a41cc25c19683df482307ed2c23a8fc641e3f03"
+      },
+      {
+        "name": "IMG_0759.jpeg",
+        "type": "image",
+        "src": "media/woodworking/img-0759-jpeg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2025-01-22T14:42:19-08:00",
+        "size": 4421830,
+        "mtime": 1797238458,
+        "hash": "a077bfbcded140f8b7bda2bd8857dc49bdbf8086"
+      },
+      {
+        "name": "IMG_0781.jpeg",
+        "type": "image",
+        "src": "media/woodworking/img-0781-jpeg.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2025-01-24T13:54:45-08:00",
+        "size": 3862054,
+        "mtime": 1797238455,
+        "hash": "4a5330b0c74b2f1a2d77530b3c1724f4edfaa954"
+      },
+      {
+        "name": "IMG_0885.jpeg",
+        "type": "image",
+        "src": "media/woodworking/img-0885-jpeg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2025-02-12T17:00:11-08:00",
+        "size": 3991232,
+        "mtime": 1797238457,
+        "hash": "238de4e667d56989bb5c0f13e09df855c7963e5a"
+      },
+      {
+        "name": "IMG_0983.jpeg",
+        "type": "image",
+        "src": "media/woodworking/img-0983-jpeg.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2025-03-02T15:33:54-08:00",
+        "size": 1551841,
+        "mtime": 1797238456,
+        "hash": "27cee9e1ee502bcefb82d6d631415302b462c6b6"
+      },
+      {
+        "name": "IMG_5960.jpeg",
+        "type": "image",
+        "src": "media/woodworking/img-5960-jpeg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2026-07-06T23:15:51-07:00",
+        "size": 3799903,
+        "mtime": 1797239093,
+        "hash": "63e2c0a22a8799eb206d01b34fc1fc0bde9df8bf"
+      }
+    ],
+    "pins": {},
+    "about": {
+      "title": "Woodworking",
+      "tags": [
+        "woodworking"
+      ],
+      "blurb": "Various woodworking projects including during Theater Scene"
+    }
   }
 }

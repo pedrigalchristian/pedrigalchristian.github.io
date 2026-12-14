@@ -33,6 +33,33 @@
       "updated": "2026-12-13T02:32:50-08:00"
     },
     {
+      "id": "home-security",
+      "media": "home-security",
+      "repo": "pedrigalchristian/home-security",
+      "featured": true,
+      "tags": [
+        "raspberry pi",
+        "docker",
+        "linux"
+      ],
+      "blurb": "Self-hosted home security NVR with Frigate on a Raspberry Pi",
+      "updated": "2026-12-12T14:22:52-08:00"
+    },
+    {
+      "id": "arctos-robot",
+      "media": "arctos-robot",
+      "repo": "",
+      "title": "Arctos Robot",
+      "featured": true,
+      "tags": [
+        "robotics",
+        "3d printing",
+        "motors"
+      ],
+      "blurb": "3D Print and build open source 6-DOF robot including mechanical assembly, programming motors over CAN. In progress.",
+      "updated": "2026-09-08T18:30:34-07:00"
+    },
+    {
       "id": "ball-on-beam",
       "blurb": "Closed-loop ball-on-beam balancer: acrylic beam, ESC-driven actuation and an Arduino controller, iterated through four versions.",
       "tags": [
@@ -89,6 +116,70 @@
       "updated": "2023-12-04T04:16:39-08:00"
     },
     {
+      "id": "time-capsule",
+      "title": "about",
+      "blurb": "A short description of what this document is about. --- Briefly explain the purpose of this document. What problem does it address? Who is it for? Point one Point two Point three Last updated: YYYY-MM-DD",
+      "tags": [
+        "embedded",
+        "arduino",
+        "kicad",
+        "audio"
+      ],
+      "repo": "pedrigalchristian/time-capsule",
+      "media": "time-capsule",
+      "languages": [
+        {
+          "name": "C++",
+          "pct": 97.3
+        },
+        {
+          "name": "Shell",
+          "pct": 2.1
+        },
+        {
+          "name": "Other",
+          "pct": 0.6
+        }
+      ],
+      "updated": "2026-12-13T20:54:03-08:00"
+    },
+    {
+      "id": "woodworking",
+      "media": "woodworking",
+      "repo": "",
+      "title": "Woodworking",
+      "tags": [
+        "woodworking"
+      ],
+      "blurb": "Various woodworking projects including during Theater Scene",
+      "updated": "2026-07-06T23:15:51-07:00"
+    },
+    {
+      "id": "adaptive-navigation",
+      "blurb": "ROS 2 RF scalar-field navigation: robots localize an RF source using GPS + RSSI measurements.",
+      "tags": [
+        "ros2",
+        "robotics",
+        "python"
+      ],
+      "repo": "pedrigalchristian/adaptive_navigation",
+      "demo": "",
+      "media": "adaptive_navigation",
+      "featured": false,
+      "youtube": [],
+      "languages": [
+        {
+          "name": "Python",
+          "pct": 94.6
+        },
+        {
+          "name": "Shell",
+          "pct": 5.4
+        }
+      ],
+      "updated": "2025-11-04T20:47:36-08:00"
+    },
+    {
       "id": "breadboard-circuits",
       "blurb": "A collection of breadboard prototypes and experiments.",
       "tags": [
@@ -132,34 +223,6 @@
         }
       ],
       "updated": "2026-12-13T20:58:15-08:00"
-    },
-    {
-      "id": "time-capsule",
-      "title": "Audio Time Capsule",
-      "blurb": "A handheld music box that plays personal recorded messages, showing the date each one was recorded, plus a short playlist of songs. Arduino Nano firmware and a custom KiCad circuit board.",
-      "tags": [
-        "embedded",
-        "arduino",
-        "kicad",
-        "audio"
-      ],
-      "repo": "pedrigalchristian/time-capsule",
-      "media": "time-capsule",
-      "languages": [
-        {
-          "name": "C++",
-          "pct": 97.3
-        },
-        {
-          "name": "Shell",
-          "pct": 2.1
-        },
-        {
-          "name": "Other",
-          "pct": 0.6
-        }
-      ],
-      "updated": "2026-12-13T20:54:03-08:00"
     },
     {
       "id": "nba-beg-ml",
@@ -248,14 +311,6 @@
       "updated": "2026-12-12T14:22:52-08:00"
     },
     {
-      "id": "home-security",
-      "media": "home-security",
-      "repo": "pedrigalchristian/home-security",
-      "blurb": "Self-hosted home security NVR with Frigate on a Raspberry Pi",
-      "tags": [],
-      "updated": "2026-12-12T14:22:52-08:00"
-    },
-    {
       "id": "matlab-utilities",
       "media": "matlab_utilities",
       "repo": "pedrigalchristian/matlab_utilities",
@@ -268,31 +323,6 @@
         }
       ],
       "updated": "2026-12-12T14:22:52-08:00"
-    },
-    {
-      "id": "adaptive-navigation",
-      "blurb": "ROS 2 RF scalar-field navigation: robots localize an RF source using GPS + RSSI measurements.",
-      "tags": [
-        "ros2",
-        "robotics",
-        "python"
-      ],
-      "repo": "pedrigalchristian/adaptive_navigation",
-      "demo": "",
-      "media": "adaptive_navigation",
-      "featured": false,
-      "youtube": [],
-      "languages": [
-        {
-          "name": "Python",
-          "pct": 94.6
-        },
-        {
-          "name": "Shell",
-          "pct": 5.4
-        }
-      ],
-      "updated": "2025-10-02T22:12:56+00:00"
     },
     {
       "id": "cp-data-structures",
