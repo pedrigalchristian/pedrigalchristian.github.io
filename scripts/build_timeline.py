@@ -15,7 +15,8 @@ misspellings are accepted with a warning. Unmatched names are reported and ignor
 
 Also writes data/catalog.json, the full project list the site shows: one project per OneDrive project folder
 (every <Project>/publish/ in data/media.json), joined to your public GitHub repo of the same name for its
-description and topics, plus any extra projects listed in data/projects.json. Entries in data/projects.json
+description and topics, plus any extra projects listed in data/projects.json. A folder's publish/about.txt (title,
+tags, featured, hidden, description; see build_media.py) wins over everything. Entries in data/projects.json
 override what's discovered (title, blurb, tags, featured, youtube, ...) and match a folder by "media" or by
 repo name; "hidden": true leaves a folder off the site.
 
@@ -133,6 +134,7 @@ def catalog(site: dict, media: dict, gh: dict[str, dict]) -> list[dict]:
         if folder:
             used.add(folder.lower())
             p["media"] = folder
+            p.update(media[folder].get("about", {}))   # about.txt (phone-editable) wins
         if not p.get("hidden"):
             out.append(p)
 
@@ -140,8 +142,11 @@ def catalog(site: dict, media: dict, gh: dict[str, dict]) -> list[dict]:
         if key in used:
             continue
         r = gh.get(key)
-        out.append({"id": slug(folder), "media": folder,
-                    "repo": f"{owner}/{r['name']}" if r and not r.get("private") else ""})
+        p = {"id": slug(folder), "media": folder,
+             "repo": f"{owner}/{r['name']}" if r and not r.get("private") else "",
+             **media[folder].get("about", {})}
+        if not p.get("hidden"):
+            out.append(p)
 
     seen: set[str] = set()
     for p in out:

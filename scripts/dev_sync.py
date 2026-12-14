@@ -195,6 +195,16 @@ def create(repo: Repo, name: str, has_origin: bool, dry: bool) -> bool:
     return ok
 
 
+ABOUT_TEMPLATE = """\
+# Text for this project's tile on the portfolio site. Lines starting with # are ignored.
+# Remove the # in front of a line to use it; any line without a "name:" is description.
+# title: My Project
+# tags: arduino, controls
+# featured: no
+# hidden: no
+"""
+
+
 def media_folder(name: str, dry: bool) -> str | None:
     """Make OneDrive Projects/<name>/publish/ for a newly public repo. Returns a note, or None if nothing to do."""
     if not ONEDRIVE_PROJECTS.is_dir():
@@ -206,6 +216,7 @@ def media_folder(name: str, dry: bool) -> str | None:
         return f"would make OneDrive folder {name}/publish"
     try:
         (ONEDRIVE_PROJECTS / name / "publish").mkdir(parents=True)
+        (ONEDRIVE_PROJECTS / name / "publish" / "about.txt").write_text(ABOUT_TEMPLATE)
     except OSError as e:
         return f"OneDrive folder for {name} not made: {e}"
     return f"made OneDrive folder {name}/publish"

@@ -43,6 +43,8 @@ IMAGE_EXT = {".heic", ".heif", ".jpg", ".jpeg", ".png", ".webp", ".gif", ".tif",
 VIDEO_EXT = {".mov", ".mp4", ".m4v", ".webm", ".avi", ".mkv"}
 PUBLISH_DIR = "publish"
 PINS_FILE = "pins.txt"
+ABOUT_FILE = "about.txt"   # optional tile text, editable from the OneDrive phone app
+TEXT_FILES = {PINS_FILE, ABOUT_FILE}
 IMG_MAX = 1600
 VID_MAX = 1280
 
@@ -186,6 +188,41 @@ def read_pins(path: Path) -> dict[str, str]:
     return pins
 
 
+def read_about(path: Path) -> dict:
+    """about.txt -> tile fields. Lines "title:", "tags:" (comma-separated), "featured:" / "hidden:" (yes/no) and
+    "description:" are fields; any other line is more description. Lines starting with # are ignored.
+
+        title: Audio Time Capsule
+        tags: embedded, arduino, audio
+        A handheld music box that plays personal recorded messages...
+    """
+    if not path.is_file():
+        return {}
+    about: dict = {}
+    desc: list[str] = []
+    for raw in path.read_text(errors="replace").splitlines():
+        line = raw.strip()
+        if line.startswith("#"):
+            continue
+        m = re.match(r"(title|tags|featured|hidden|description)\s*:\s*(.*)$", line, re.I)
+        if not m:
+            desc.append(line)
+            continue
+        key, val = m.group(1).lower(), m.group(2).strip()
+        if key == "tags":
+            about["tags"] = [t.strip() for t in val.split(",") if t.strip()]
+        elif key in ("featured", "hidden"):
+            about[key] = val.lower() in ("yes", "y", "true", "1")
+        elif key == "description":
+            desc.append(val)
+        elif val:
+            about[key] = val
+    text = "\n".join(desc).strip()
+    if text:
+        about["blurb"] = re.sub(r"\s*\n\s*", " ", text)
+    return about
+
+
 def _ts(iso: str) -> int:
     return int(datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp())
 
@@ -263,7 +300,7 @@ def main() -> int:
         for proj, files in sorted(listing.items()):
             cached = {i["name"]: i for i in old.get(proj.lower(), {}).get("items", [])}
             for key, r in sorted(files.items()):
-                if key == PINS_FILE or not is_cached(cached.get(key), r["size"], r["mtime"], r["hash"], args.force):
+                if key in TEXT_FILES or not is_cached(cached.get(key), r["size"], r["mtime"], r["hash"], args.force):
                     print(f"{proj}/{PUBLISH_DIR}/{key}")
         return 0
 
@@ -298,7 +335,7 @@ def main() -> int:
                        if p.is_file() and not p.name.startswith(".")} if pub.is_dir() else {}
             for key in sorted(set(present) | set(listing.get(name, {}))):
                 ext = Path(key).suffix.lower()
-                if Path(key).name == PINS_FILE:
+                if Path(key).name in TEXT_FILES:
                     continue
                 if ext not in IMAGE_EXT | VIDEO_EXT:
                     warn(f"ignored {name}/{PUBLISH_DIR}/{key}: unsupported type")
@@ -330,6 +367,9 @@ def main() -> int:
 
             items.sort(key=lambda i: datetime.fromisoformat(i["taken"]).astimezone(timezone.utc))
             manifest[name] = {"items": items, "pins": read_pins(pub / PINS_FILE)}
+            about = read_about(pub / ABOUT_FILE)
+            if about:
+                manifest[name]["about"] = about
 
             keep = {i["src"] for i in items} | {i["poster"] for i in items if i.get("poster")}
             for f in dest_dir.iterdir():

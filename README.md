@@ -25,6 +25,22 @@ the repo's GitHub description and its tags from the repo's GitHub topics. The bu
 repo). A private repo is never linked and its commit messages are never published.
 Tile order: featured, then projects with photos, then most recent commit or photo.
 
+### From your phone
+
+- **New project:** in the OneDrive app, create `OneDrivePictures/Projects/<name>/publish/`. Its tile appears on the
+  next build (hourly), or right away if you start one from the GitHub app: *Actions → Build & deploy site → Run
+  workflow*. A folder named like one of your public repos is joined to that repo automatically.
+- **Tile text:** add or edit `publish/about.txt` in that folder (dev-sync puts a template in the folders it makes).
+  It wins over everything else:
+  ```
+  title: Audio Time Capsule
+  tags: embedded, arduino, audio
+  featured: yes
+  A handheld music box that plays personal recorded messages...   ← any other line is description
+  ```
+  `hidden: yes` takes the tile off the site.
+- **Photos and captions:** drop them in `publish/`; add captions on onedrive.live.com.
+
 ## Day-to-day workflow
 
 1. Take photos/videos while you work; they land in `OneDrive/.../Projects/<Project>/`.
@@ -134,6 +150,18 @@ launchctl list | grep dev-sync
 If a run says "another dev-sync run is in progress", one is already going: wait for it to finish (check the log).
 
 ## Future to-dos
+
+- **Private projects with the same timeline view** (unpublished repos, or personal/sentimental projects with no
+  repo). This site is public: everything in this repo, photos included, is downloadable by anyone, and GitHub Pages
+  can't require a login on a personal account. A password typed into the page would only hide things, not protect
+  them. The plan that does protect them:
+  1. A second OneDrive folder, e.g. `OneDrivePictures/PrivateProjects/`, and the same scripts run on it plus
+     private repos (commit messages included).
+  2. The output goes to a separate **private** repo and is deployed to Cloudflare Pages behind Cloudflare Access
+     (free for personal use): you sign in with an emailed one-time code, from any device including your phone.
+  3. The public site stays exactly as it is; nothing private ever enters this repo.
+  Setup needed: a Cloudflare account, the private repo and its workflow (a copy of this one), an Access policy
+  allowing your email, and the same rclone secret setup as here.
 
 - **Project READMEs on the site:** consider showing all or part of each repo's README on its project page,
   where it describes the project better than the short blurb in `data/projects.json`. Open questions: the whole
