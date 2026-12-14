@@ -182,8 +182,8 @@ def create(repo: Repo, name: str, has_origin: bool, dry: bool) -> bool:
     url = f"git@github.com:{OWNER}/{name}.git"
     git(repo.path, "remote", "set-url" if has_origin else "add", "origin", url)
     ok = True
-    for what in ("--all", "--tags"):
-        p = run("git", "-C", str(repo.path), "push", "origin", what)
+    for what in (["-u", "--all"], ["--tags"]):   # -u: local branches track their GitHub copies
+        p = run("git", "-C", str(repo.path), "push", "origin", *what)
         if p.returncode:
             print(f"    ! push {what} failed: {p.stderr.strip()[-300:]}")
             ok = False
