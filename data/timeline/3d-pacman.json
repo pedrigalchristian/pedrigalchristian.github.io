@@ -618,7 +618,12 @@
         "message": "feat: drive pacman car with joystick over ESP-NOW\n\n- Sender reads joystick X/Y (pins 32/33) and sends them to the car's MAC.\n- Receiver creates a Pacman for player one and drives it with move2().\n- Add turnLeft(), turnRight() and joystick-to-motor mapping (move2) to\n  esp32 pacman.h.\n- Gameplay: LED countdown and distance sensor setup; testing sketch updates.\n- Also commits .DS_Store and VS Code configuration.",
         "date": "2023-12-03T23:42:20-08:00",
         "url": "https://github.com/pedrigalchristian/3d-pacman/commit/22f7e53bdd5d05cf3692631f26acb2c82b135c36",
-        "lines": 566
+        "lines": 566,
+        "highlight": {
+          "reasons": [
+            "large"
+          ]
+        }
       },
       "media": []
     },
@@ -653,44 +658,6 @@
       "media": []
     },
     {
-      "commit": {
-        "sha": "339471b09275ac93a6f56d529416fbfd109db3aa",
-        "short": "339471b",
-        "message": "without menu",
-        "date": "2023-12-04T03:30:16-08:00",
-        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/339471b09275ac93a6f56d529416fbfd109db3aa",
-        "lines": 115,
-        "tags": [
-          "v1.1"
-        ],
-        "highlight": {
-          "reasons": [
-            "tag"
-          ]
-        }
-      },
-      "media": []
-    },
-    {
-      "commit": {
-        "sha": "5b5c25f8a24fc109375c719332aad232d40d4169",
-        "short": "5b5c25f",
-        "message": "final push",
-        "date": "2023-12-04T04:14:33-08:00",
-        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/5b5c25f8a24fc109375c719332aad232d40d4169",
-        "lines": 18,
-        "tags": [
-          "c13cf3c"
-        ],
-        "highlight": {
-          "reasons": [
-            "tag"
-          ]
-        }
-      },
-      "media": []
-    },
-    {
       "commit": null,
       "date": "2023-12-04T04:16:39-08:00",
       "media": [
@@ -705,102 +672,6 @@
           "taken": "2023-12-04T04:16:39-08:00"
         }
       ]
-    },
-    {
-      "commit": {
-        "sha": "ca10d6fe712c86adae576e9addae9535ddb324c5",
-        "short": "ca10d6f",
-        "message": "adds more doxygen and moves #define to pacman_config",
-        "date": "2023-12-05T17:29:09-08:00",
-        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/ca10d6fe712c86adae576e9addae9535ddb324c5",
-        "lines": 459
-      },
-      "media": []
-    },
-    {
-      "commit": {
-        "sha": "8f80585c6097ccae5494aa018540684f6c14e615",
-        "short": "8f80585",
-        "message": "udpates README.md, adds doxygen file, and updates img folder",
-        "date": "2023-12-06T03:40:09-08:00",
-        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/8f80585c6097ccae5494aa018540684f6c14e615",
-        "lines": 1042,
-        "highlight": {
-          "reasons": [
-            "large"
-          ]
-        }
-      },
-      "media": []
-    },
-    {
-      "commit": {
-        "sha": "4d2d5cbb3c8bf6d1b29a6beef7c8e6034e33d51f",
-        "short": "4d2d5cb",
-        "message": "fix: updates img folder and add doxygen",
-        "date": "2023-12-06T03:41:12-08:00",
-        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/4d2d5cbb3c8bf6d1b29a6beef7c8e6034e33d51f",
-        "lines": 4
-      },
-      "media": []
-    },
-    {
-      "commit": {
-        "sha": "33e57e6c3ee078fda772b343752a0c754d7c69f3",
-        "short": "33e57e6",
-        "message": "docs: add file headers, docstrings and README",
-        "date": "2026-12-12T14:22:52-08:00",
-        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/33e57e6c3ee078fda772b343752a0c754d7c69f3",
-        "lines": 1054,
-        "highlight": {
-          "reasons": [
-            "large"
-          ]
-        }
-      },
-      "media": []
-    },
-    {
-      "commit": {
-        "sha": "19f4a598bc845a1f2a548f0341295597e77e3ee0",
-        "short": "19f4a59",
-        "message": "docs: remove links to video files no longer in the repo",
-        "date": "2026-12-13T02:30:49-08:00",
-        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/19f4a598bc845a1f2a548f0341295597e77e3ee0",
-        "lines": 7
-      },
-      "media": []
-    },
-    {
-      "commit": {
-        "sha": "8b2d53d293803d9ce34e794023951ed9531c2560",
-        "short": "8b2d53d",
-        "message": "docs: remove links to video files no longer in the repo",
-        "date": "2026-12-13T02:30:49-08:00",
-        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/8b2d53d293803d9ce34e794023951ed9531c2560",
-        "lines": 8
-      },
-      "media": []
-    },
-    {
-      "commit": {
-        "sha": "569e591e52858eb2ffbdfafd2f7ee7dd029b606c",
-        "short": "569e591",
-        "message": "Merge branch 'refactor-gameplay' into docs/cleanup",
-        "date": "2026-12-13T02:37:47-08:00",
-        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/569e591e52858eb2ffbdfafd2f7ee7dd029b606c"
-      },
-      "media": []
-    },
-    {
-      "commit": {
-        "sha": "aa5f3d8af2a6b74155957180cf5b2aa984ec89be",
-        "short": "aa5f3d8",
-        "message": "Merge pull request #9 from pedrigalchristian/docs/cleanup\n\ndocs: add file headers, docstrings and README",
-        "date": "2026-12-13T02:38:03-08:00",
-        "url": "https://github.com/pedrigalchristian/3d-pacman/commit/aa5f3d8af2a6b74155957180cf5b2aa984ec89be"
-      },
-      "media": []
     }
   ]
 }

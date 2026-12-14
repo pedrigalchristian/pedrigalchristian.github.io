@@ -20,7 +20,7 @@
       "media": "Thermistor",
       "featured": true,
       "youtube": [],
-      "updated": "2026-12-13T23:03:50-08:00"
+      "updated": "2026-12-13T02:32:50-08:00"
     },
     {
       "id": "ball-on-beam",
@@ -49,7 +49,7 @@
       "media": "3d-pacman",
       "featured": false,
       "youtube": [],
-      "updated": "2026-12-13T02:38:03-08:00"
+      "updated": "2023-12-04T04:16:39-08:00"
     },
     {
       "id": "breadboard-circuits",
@@ -99,6 +99,14 @@
       "repo": "pedrigalchristian/time-capsule",
       "media": "time-capsule",
       "updated": "2026-12-13T20:54:03-08:00"
+    },
+    {
+      "id": "nba-beg-ml",
+      "media": "nba-beg-ml",
+      "repo": "pedrigalchristian/nba-beg-ml",
+      "blurb": "Beginner Machine Learning Project",
+      "tags": [],
+      "updated": "2026-12-13T02:36:13-08:00"
     },
     {
       "id": "paging-tlb",
@@ -161,15 +169,7 @@
       "media": "adaptive_navigation",
       "featured": false,
       "youtube": [],
-      "updated": "2025-08-19T00:28:23+00:00"
-    },
-    {
-      "id": "nba-beg-ml",
-      "media": "nba-beg-ml",
-      "repo": "pedrigalchristian/nba-beg-ml",
-      "blurb": "Beginner Machine Learning Project",
-      "tags": [],
-      "updated": "2025-03-16T20:29:28-07:00"
+      "updated": "2025-10-02T22:12:56+00:00"
     },
     {
       "id": "cp-data-structures",
