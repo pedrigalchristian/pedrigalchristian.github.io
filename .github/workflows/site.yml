@@ -50,8 +50,15 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg rclone
+          sudo apt-get install -y -qq ffmpeg
           pip install -q pillow pillow-heif
+          # Official rclone, pinned and checksum-verified: Ubuntu's package (1.60) can't read OneDrive captions
+          # (file metadata needs rclone 1.66+).
+          v=v1.76.1; zip=rclone-$v-linux-amd64.zip
+          curl -fsSLO "https://downloads.rclone.org/$v/$zip"
+          echo "76e009a1d5d9325eeec3f9e0f6140c48f7b06a8cc66cec4d8ce8f1024ffa6c31  $zip" | sha256sum -c -
+          unzip -q "$zip" && sudo install -m 755 "rclone-$v-linux-amd64/rclone" /usr/local/bin/rclone
+          rm -rf "$zip" "rclone-$v-linux-amd64" && rclone version | head -1
 
       # Microsoft rotates the OneDrive refresh token on every use and revokes the login if an old one
       # is reused. So whenever rclone renews it, save the new config back into the RCLONE_CONFIG secret
