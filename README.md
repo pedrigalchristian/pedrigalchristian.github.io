@@ -91,6 +91,9 @@ Private repos are detected and not linked on the site; their photos still show, 
 - Going **private** and creating **private** repos happen automatically.
 - Going **public** first scans the whole history with `gitleaks` for secrets and files over 100 MB. If anything turns up it's blocked; if clean, you're asked to confirm (a macOS dialog when run in the background).
 - Skipped: other people's repos, forks (can't be private), repos archived on GitHub, repos with no commits, folders without a git repo, and any repo with `git config devsync.ignore true`. Nothing is ever deleted.
+- **OneDrive media folders:** every public repo gets an empty `<repo-name>/publish/` folder in
+  `OneDrivePictures/Projects/`, made on each run if missing (any capitalization counts). The Pages site repo is
+  excluded; a deleted folder comes back on the next run unless the repo has `devsync.ignore` set.
 
 ```sh
 scripts/dev_sync.py --dry-run                 # preview
@@ -100,6 +103,26 @@ scripts/install_dev_sync.sh                   # run automatically on folder chan
 scripts/install_dev_sync.sh --remove          # stop the automation
 ```
 Re-run `install_dev_sync.sh` if this portfolio folder moves.
+
+### Running it now (instead of waiting)
+
+It runs by itself when folders in `~/Dev`, `~/Dev/public` or `~/Dev/private` change, and daily at 09:00.
+Changes deeper down (e.g. a new repo inside `public/utilities/`) and new OneDrive folders wait for the next run
+unless you start one yourself. From any folder:
+
+```sh
+# Preview, then apply in this terminal (prompts appear here):
+python3 ~/Dev/public/portfolio/scripts/dev_sync.py --dry-run
+python3 ~/Dev/public/portfolio/scripts/dev_sync.py
+
+# Or start the background job now (waits 30 s, then prompts with a macOS dialog):
+launchctl kickstart gui/$(id -u)/com.banditgawd.dev-sync
+tail -f ~/Library/Logs/dev-sync.log          # watch it; Ctrl+C to stop watching
+
+# Is the background job loaded?
+launchctl list | grep dev-sync
+```
+If a run says "another dev-sync run is in progress", one is already going: wait for it to finish (check the log).
 
 ## Future to-dos
 
