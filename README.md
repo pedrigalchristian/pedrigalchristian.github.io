@@ -32,8 +32,8 @@ Videos over 4 minutes are skipped. Trim them, or upload them to YouTube and add 
 ## Commit hook (optional enforcement)
 
 ```sh
-scripts/install_hooks.sh ~/Dev/public/thermistor Thermistor             # warn mode: reminds, never blocks
-scripts/install_hooks.sh ~/Dev/public/ballonbeam BallOnBeam --require   # blocks commits without media
+scripts/install_hooks.sh ~/Dev/public/thermistor thermistor             # warn mode: reminds, never blocks
+scripts/install_hooks.sh ~/Dev/public/ball-on-beam ball-on-beam --require   # blocks commits without media
 ```
 - Rejects `Media:` names that aren't in `publish/` and suggests the closest match.
 - In require mode, a commit passes if it has a `Media:` trailer, a new file has appeared in `publish/` since the last commit, or the message says `Media: none`.

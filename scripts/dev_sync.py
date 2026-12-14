@@ -17,6 +17,8 @@ For each of your repos (origin = github.com/pedrigalchristian/<name>, or no orig
                                         to confirm; if not, it's blocked and reported
   - has no GitHub repo yet             → created (private automatically; public after scan + confirmation) and
                                         all branches and tags pushed
+  - whenever a repo becomes public (created or switched) → an empty <name>/publish/ media folder is made in the
+                                        OneDrive Projects folder, unless one with that name already exists
 Skipped with a note: repos owned by someone else, forks (GitHub won't make them private), repos archived on GitHub,
 repos with no commits, folders that aren't git repos, name clashes, and any repo with `git config devsync.ignore true`.
 Nothing is ever deleted, and folders moved to archived/ or removed are left alone on GitHub.
@@ -46,6 +48,8 @@ MAX_DEPTH = 3
 LARGE_FILE = 100 * 1024 * 1024          # GitHub rejects files above this
 NEVER_PRIVATE = {f"{OWNER}.github.io"}  # the Pages site needs a public repo
 INTERACTIVE = sys.stdin.isatty()
+ONEDRIVE_PROJECTS = Path(os.environ.get(
+    "DEV_SYNC_ONEDRIVE", Path.home() / "Library/CloudStorage/OneDrive-Personal/OneDrivePictures/Projects"))
 
 
 @dataclass
@@ -190,6 +194,22 @@ def create(repo: Repo, name: str, has_origin: bool, dry: bool) -> bool:
     return ok
 
 
+def media_folder(name: str, dry: bool) -> str | None:
+    """Make OneDrive Projects/<name>/publish/ for a newly public repo. Returns a note, or None if nothing to do."""
+    if not ONEDRIVE_PROJECTS.is_dir():
+        return f"OneDrive folder for {name} not made: {ONEDRIVE_PROJECTS} not found"
+    existing = {d.name.lower(): d.name for d in ONEDRIVE_PROJECTS.iterdir() if d.is_dir()}
+    if name.lower() in existing:
+        return None
+    if dry:
+        return f"would make OneDrive folder {name}/publish"
+    try:
+        (ONEDRIVE_PROJECTS / name / "publish").mkdir(parents=True)
+    except OSError as e:
+        return f"OneDrive folder for {name} not made: {e}"
+    return f"made OneDrive folder {name}/publish"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true", help="only report what would change")
@@ -249,6 +269,8 @@ def main() -> int:
                 continue
             if create(repo, name, has_origin=bool(origin), dry=dry):
                 changed.append(f"{'would create' if dry else 'created'} {repo.want.lower()} {name}")
+                if repo.want == "PUBLIC" and (note := media_folder(name, dry)):
+                    changed.append(note)
             continue
 
         if g["isArchived"]:
@@ -282,6 +304,8 @@ def main() -> int:
                 continue
             if set_visibility(name, "PUBLIC", dry):
                 changed.append(f"made {name} public")
+                if note := media_folder(name, dry):
+                    changed.append(note)
 
     if blocked:
         print("\nBlocked (fix, then re-run):")

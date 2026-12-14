@@ -8,7 +8,7 @@
   },
   "projects": [
     {
-      "id": "ballonbeam",
+      "id": "ball-on-beam",
       "title": "Ball on Beam",
       "blurb": "Closed-loop ball-on-beam balancer: acrylic beam, ESC-driven actuation and an Arduino controller, iterated through four versions.",
       "tags": [
@@ -18,7 +18,7 @@
       ],
       "repo": "",
       "demo": "",
-      "media": "BallOnBeam",
+      "media": "ball-on-beam",
       "featured": true,
       "youtube": []
     },
@@ -33,7 +33,7 @@
       ],
       "repo": "pedrigalchristian/thermistor",
       "demo": "",
-      "media": "Thermistor",
+      "media": "thermistor",
       "featured": true,
       "youtube": []
     },
@@ -47,7 +47,7 @@
       ],
       "repo": "pedrigalchristian/3d-pacman",
       "demo": "",
-      "media": "Pacman-3D",
+      "media": "3d-pacman",
       "featured": false,
       "youtube": []
     },
