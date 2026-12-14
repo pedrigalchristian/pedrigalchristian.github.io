@@ -200,7 +200,8 @@ def main() -> int:
     written = set()
     for p in site["projects"]:
         repo = p.get("repo") or ""
-        media_entry = media.get(p.get("media") or "", {})
+        want = (p.get("media") or "").lower()   # case-insensitive, like OneDrive itself
+        media_entry = next((v for k, v in media.items() if want and k.lower() == want), {})
         commits = None
         if repo:
             local = find_local_clone(args.local_repos, repo.split("/")[1]) if args.local_repos else None

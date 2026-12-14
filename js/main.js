@@ -34,8 +34,12 @@ const Portfolio = (() => {
     ? new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
     : "";
 
-  const mediaFor = (media, project) =>
-    (project.media && media[project.media] && media[project.media].items) || [];
+  // Folder names match case-insensitively: OneDrive often doesn't upload a rename that only changes case.
+  const mediaFor = (media, project) => {
+    const want = (project.media || "").toLowerCase();
+    const key = want && Object.keys(media).find((k) => k.toLowerCase() === want);
+    return (key && media[key].items) || [];
+  };
 
   const repoUrl = (repo) => `https://github.com/${repo}`;
 
