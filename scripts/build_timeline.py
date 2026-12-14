@@ -136,6 +136,21 @@ def owner_repos(owner: str) -> dict[str, dict]:
         page += 1
 
 
+def languages(repo: str) -> list[dict]:
+    """GitHub's language split for a repo: up to 3 languages of at least 1%, the rest as "Other".
+    Shown on tiles that have no photos."""
+    sizes = api(f"/repos/{repo}/languages")
+    total = sum(sizes.values())
+    if not total:
+        return []
+    ranked = sorted(sizes.items(), key=lambda kv: -kv[1])
+    named = [{"name": n, "pct": round(100 * b / total, 1)} for n, b in ranked[:3] if 100 * b / total >= 1]
+    rest = round(100 - sum(l["pct"] for l in named), 1)
+    if rest >= 0.5:
+        named.append({"name": "Other", "pct": rest})
+    return named
+
+
 # ---------- catalog ----------
 
 def slug(name: str) -> str:
@@ -366,6 +381,14 @@ def main() -> int:
                                  "private": r["private"], "missing": r["private"]}
     fresh = {r["full_name"].lower() for r in gh.values()}
     projects = catalog(site, media, gh)
+    if not args.offline:
+        for p in projects:
+            if (p.get("repo") or "").lower() in fresh:   # public repos only
+                try:
+                    if langs := languages(p["repo"]):
+                        p["languages"] = langs
+                except urllib.error.URLError as e:
+                    warn(f"{p['id']}: couldn't read languages: {e}")
 
     clone_dir = args.clone_dir or Path(tempfile.mkdtemp(prefix="portfolio-clones-"))
     last_commit: dict[str, str] = {}

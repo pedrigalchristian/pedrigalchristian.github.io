@@ -24,6 +24,8 @@ the repo's GitHub description and its tags from the repo's GitHub topics. The bu
 `"hidden": true` to leave a folder off the site. Entries with no matching folder are shown too (e.g. a private
 repo). A private repo is never linked and its commit messages are never published.
 Tile order: featured, then projects with photos, then most recent commit or photo.
+A tile with no photos but a public repo shows the repo's language split (from GitHub): a thin bar in shades of one
+blue, largest share most prominent, up to 3 languages plus "Other", named in a list below.
 
 ### From your phone
 

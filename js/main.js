@@ -55,6 +55,22 @@ const Portfolio = (() => {
   // then the OneDrive media folder, then the id.
   const titleOf = (p) => p.title || titleCase((p.repo || "").split("/")[1] || p.media || p.id);
 
+  // Tile without photos: the repo's language split as a thin segmented bar (one hue, largest share most
+  // prominent, "Other" in neutral gray) above a list that names each part and its share.
+  function languageThumb(langs) {
+    const shade = (l, i) => (l.name === "Other" ? "other" : String(i + 1));
+    const label = langs.map((l) => `${l.name} ${l.pct}%`).join(", ");
+    return el("div", { class: "thumb langs", role: "img", "aria-label": `Languages: ${label}` },
+      el("div", { class: "lang-bar" }, langs.map((l, i) =>
+        el("span", { class: `lang-seg s-${shade(l, i)}`, style: `flex-grow: ${l.pct}`, title: `${l.name} ${l.pct}%` }))),
+      el("ul", { class: "lang-list" }, langs.map((l, i) =>
+        el("li", {},
+          el("span", { class: `lang-dot s-${shade(l, i)}` }),
+          el("span", { class: "lang-name", text: l.name }),
+          el("span", { class: "lang-pct", text: `${l.pct < 1 ? "<1" : l.pct}%` })))),
+    );
+  }
+
   const repoUrl = (repo) => `https://github.com/${repo}`;
 
   /* ---------- index.html ---------- */
@@ -85,7 +101,9 @@ const Portfolio = (() => {
       const card = el("a", { class: "card", href: `project.html?id=${encodeURIComponent(p.id)}` },
         thumbSrc
           ? el("img", { class: "thumb", src: thumbSrc, alt: "", loading: "lazy" })
-          : el("div", { class: "thumb placeholder", text: "⌁" }),
+          : p.languages && p.languages.length
+            ? languageThumb(p.languages)
+            : el("div", { class: "thumb placeholder", text: "⌁" }),
         el("div", { class: "body" },
           p.featured ? el("span", { class: "badge", text: "Featured" }) : null,
           el("h3", { text: titleOf(p) }),

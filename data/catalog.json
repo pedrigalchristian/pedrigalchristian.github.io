@@ -20,22 +20,17 @@
       "media": "thermistor",
       "featured": true,
       "youtube": [],
-      "updated": "2026-12-13T02:32:50-08:00"
-    },
-    {
-      "id": "ball-on-beam",
-      "blurb": "Closed-loop ball-on-beam balancer: acrylic beam, ESC-driven actuation and an Arduino controller, iterated through four versions.",
-      "tags": [
-        "controls",
-        "arduino",
-        "hardware"
+      "languages": [
+        {
+          "name": "C++",
+          "pct": 54.0
+        },
+        {
+          "name": "MATLAB",
+          "pct": 46.0
+        }
       ],
-      "repo": "pedrigalchristian/ball-on-beam",
-      "demo": "",
-      "media": "ball-on-beam",
-      "featured": true,
-      "youtube": [],
-      "updated": "2024-03-20T20:04:31-07:00"
+      "updated": "2026-12-13T23:03:50-08:00"
     },
     {
       "id": "3d-pacman",
@@ -52,7 +47,46 @@
       "featured": true,
       "youtube": [],
       "title": "3D Pacman",
-      "updated": "2023-12-04T04:16:39-08:00"
+      "languages": [
+        {
+          "name": "C++",
+          "pct": 96.1
+        },
+        {
+          "name": "C",
+          "pct": 3.1
+        },
+        {
+          "name": "Other",
+          "pct": 0.8
+        }
+      ],
+      "updated": "2026-12-13T02:38:03-08:00"
+    },
+    {
+      "id": "ball-on-beam",
+      "blurb": "Closed-loop ball-on-beam balancer: acrylic beam, ESC-driven actuation and an Arduino controller, iterated through four versions.",
+      "tags": [
+        "controls",
+        "arduino",
+        "hardware"
+      ],
+      "repo": "pedrigalchristian/ball-on-beam",
+      "demo": "",
+      "media": "ball-on-beam",
+      "featured": true,
+      "youtube": [],
+      "languages": [
+        {
+          "name": "C++",
+          "pct": 75.1
+        },
+        {
+          "name": "MATLAB",
+          "pct": 24.9
+        }
+      ],
+      "updated": "2024-03-20T20:04:31-07:00"
     },
     {
       "id": "breadboard-circuits",
@@ -87,6 +121,16 @@
       "repo": "pedrigalchristian/thread-synchronization",
       "blurb": "",
       "tags": [],
+      "languages": [
+        {
+          "name": "C",
+          "pct": 94.2
+        },
+        {
+          "name": "Makefile",
+          "pct": 5.8
+        }
+      ],
       "updated": "2026-12-13T20:58:15-08:00"
     },
     {
@@ -101,15 +145,21 @@
       ],
       "repo": "pedrigalchristian/time-capsule",
       "media": "time-capsule",
+      "languages": [
+        {
+          "name": "C++",
+          "pct": 97.3
+        },
+        {
+          "name": "Shell",
+          "pct": 2.1
+        },
+        {
+          "name": "Other",
+          "pct": 0.6
+        }
+      ],
       "updated": "2026-12-13T20:54:03-08:00"
-    },
-    {
-      "id": "nba-beg-ml",
-      "media": "nba-beg-ml",
-      "repo": "pedrigalchristian/nba-beg-ml",
-      "blurb": "Beginner Machine Learning Project",
-      "tags": [],
-      "updated": "2026-12-13T02:36:13-08:00"
     },
     {
       "id": "paging-tlb",
@@ -117,6 +167,16 @@
       "repo": "pedrigalchristian/paging_tlb",
       "blurb": "Paging and TLB simulator in C (operating systems project)",
       "tags": [],
+      "languages": [
+        {
+          "name": "C",
+          "pct": 94.3
+        },
+        {
+          "name": "Makefile",
+          "pct": 5.7
+        }
+      ],
       "updated": "2026-12-12T14:22:53-08:00"
     },
     {
@@ -125,6 +185,20 @@
       "repo": "pedrigalchristian/process-creation",
       "blurb": "Process creation with fork/exec in C++, Python and shell",
       "tags": [],
+      "languages": [
+        {
+          "name": "Python",
+          "pct": 37.6
+        },
+        {
+          "name": "Shell",
+          "pct": 32.7
+        },
+        {
+          "name": "C++",
+          "pct": 29.7
+        }
+      ],
       "updated": "2026-12-12T14:22:53-08:00"
     },
     {
@@ -133,6 +207,12 @@
       "repo": "pedrigalchristian/bash_utilities",
       "blurb": "macOS shell utilities: Finder tagging, Desktop cleanup, headless MATLAB runner",
       "tags": [],
+      "languages": [
+        {
+          "name": "Shell",
+          "pct": 100.0
+        }
+      ],
       "updated": "2026-12-12T14:22:52-08:00"
     },
     {
@@ -141,6 +221,16 @@
       "repo": "pedrigalchristian/diy-logging",
       "blurb": "Arduino sensor logging to CSV over serial (ultrasonic + Python logger)",
       "tags": [],
+      "languages": [
+        {
+          "name": "Python",
+          "pct": 83.1
+        },
+        {
+          "name": "C++",
+          "pct": 16.9
+        }
+      ],
       "updated": "2026-12-12T14:22:52-08:00"
     },
     {
@@ -157,6 +247,12 @@
       "repo": "pedrigalchristian/matlab_utilities",
       "blurb": "MATLAB helpers for linear algebra, LQR and optimal control, plus credited third-party tools",
       "tags": [],
+      "languages": [
+        {
+          "name": "MATLAB",
+          "pct": 100.0
+        }
+      ],
       "updated": "2026-12-12T14:22:52-08:00"
     },
     {
@@ -172,7 +268,31 @@
       "media": "adaptive_navigation",
       "featured": false,
       "youtube": [],
-      "updated": "2025-10-02T22:12:56+00:00"
+      "languages": [
+        {
+          "name": "Python",
+          "pct": 94.6
+        },
+        {
+          "name": "Shell",
+          "pct": 5.4
+        }
+      ],
+      "updated": "2025-08-19T00:28:23+00:00"
+    },
+    {
+      "id": "nba-beg-ml",
+      "media": "nba-beg-ml",
+      "repo": "pedrigalchristian/nba-beg-ml",
+      "blurb": "Beginner Machine Learning Project",
+      "tags": [],
+      "languages": [
+        {
+          "name": "Jupyter Notebook",
+          "pct": 100.0
+        }
+      ],
+      "updated": "2025-03-16T20:29:28-07:00"
     },
     {
       "id": "cp-data-structures",
