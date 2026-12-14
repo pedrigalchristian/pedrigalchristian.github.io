@@ -80,9 +80,18 @@ jobs:
           fi
           rclone lsd "onedrive:$ONEDRIVE_PATH" >/dev/null   # fail loudly if the path or token is wrong
           save_token
-          rclone copy "onedrive:$ONEDRIVE_PATH" _src --filter "- .*" --filter "+ */publish/**" --filter "- **" -v
-          if [ -n "$(find _src -type f 2>/dev/null | head -1)" ]; then
-            python scripts/build_media.py --source _src ${{ inputs.force && '--force' || '' }}
+          # List the remote (names, sizes, dates only), then download just the new or changed files.
+          rclone lsjson -R --files-only "onedrive:$ONEDRIVE_PATH" \
+            --filter "- .*" --filter "+ */publish/**" --filter "- **" > /tmp/listing.json
+          python scripts/build_media.py --source _src --listing /tmp/listing.json --print-needed \
+            ${{ inputs.force && '--force' || '' }} > /tmp/needed.txt
+          echo "$(wc -l < /tmp/needed.txt | tr -d ' ') of $(grep -c '"Path"' /tmp/listing.json || true) files need downloading"
+          mkdir -p _src
+          if [ -s /tmp/needed.txt ]; then
+            rclone copy "onedrive:$ONEDRIVE_PATH" _src --files-from-raw /tmp/needed.txt -v
+          fi
+          if grep -q '"Path"' /tmp/listing.json; then
+            python scripts/build_media.py --source _src --listing /tmp/listing.json ${{ inputs.force && '--force' || '' }}
           else
             echo "No files in any <Project>/publish/ folder yet; keeping existing media." | tee -a "$GITHUB_STEP_SUMMARY"
           fi

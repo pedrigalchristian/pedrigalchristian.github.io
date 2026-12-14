@@ -180,48 +180,87 @@ def read_pins(path: Path) -> dict[str, str]:
     return pins
 
 
+def read_listing(path: Path) -> dict[str, dict[str, tuple[int, int]]]:
+    """rclone `lsjson -R --files-only` output -> {project: {name-in-publish: (size, mtime)}}."""
+    out: dict[str, dict[str, tuple[int, int]]] = {}
+    for e in json.loads(path.read_text() or "[]"):
+        parts = e["Path"].split("/", 2)
+        if len(parts) < 3 or parts[1] != PUBLISH_DIR or Path(parts[2]).name.startswith("."):
+            continue
+        mtime = int(datetime.fromisoformat(e["ModTime"].replace("Z", "+00:00")).timestamp())
+        out.setdefault(parts[0], {})[parts[2]] = (int(e["Size"]), mtime)
+    return out
+
+
+def is_cached(prev: dict | None, size: int, mtime: int, force: bool) -> bool:
+    return bool(not force and prev and prev.get("size") == size and prev.get("mtime") == mtime
+                and (ROOT / prev["src"]).exists())
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--source", required=True, type=Path, help="folder containing <Project>/publish/")
+    ap.add_argument("--listing", type=Path,
+                    help="rclone lsjson of the remote: files listed here but not present in --source are "
+                         "treated as unchanged and keep their already-converted output")
+    ap.add_argument("--print-needed", action="store_true",
+                    help="with --listing: print the remote paths that must be downloaded, then exit")
     ap.add_argument("--audio", action="store_true", help="keep audio in videos")
-    ap.add_argument("--max-seconds", type=float, default=90, help="skip longer videos (default 90)")
+    ap.add_argument("--max-seconds", type=float, default=240, help="skip longer videos (default 240)")
     ap.add_argument("--max-mb", type=float, default=50, help="skip videos larger than this after compression")
     ap.add_argument("--force", action="store_true", help="re-process everything")
     args = ap.parse_args()
 
+    manifest_path = ROOT / "data" / "media.json"
+    old = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    listing = read_listing(args.listing) if args.listing else {}
+
+    if args.print_needed:
+        for proj, files in sorted(listing.items()):
+            cached = {i["name"]: i for i in old.get(proj, {}).get("items", [])}
+            for key, (size, mtime) in sorted(files.items()):
+                if key == PINS_FILE or not is_cached(cached.get(key), size, mtime, args.force):
+                    print(f"{proj}/{PUBLISH_DIR}/{key}")
+        return 0
+
     source = args.source.expanduser()
-    projects = sorted(d for d in source.iterdir() if (d / PUBLISH_DIR).is_dir()) if source.is_dir() else []
+    local = {d.name for d in source.iterdir() if (d / PUBLISH_DIR).is_dir()} if source.is_dir() else set()
+    projects = sorted(local | set(listing))
     if not projects:
         print(f"error: no <Project>/{PUBLISH_DIR}/ folders under {source}; nothing changed", file=sys.stderr)
         return 1
 
-    manifest_path = ROOT / "data" / "media.json"
-    old = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
     media_root = ROOT / "media"
     manifest: dict = {}
 
     with tempfile.TemporaryDirectory() as td:
         tmpdir = Path(td)
-        for proj in projects:
-            name = proj.name
-            pub = proj / PUBLISH_DIR
+        for name in projects:
+            pub = source / name / PUBLISH_DIR
             dest_dir = media_root / slugify(name)
             dest_dir.mkdir(parents=True, exist_ok=True)
             cached = {i["name"]: i for i in old.get(name, {}).get("items", [])}
             items = []
-            for src in sorted(p for p in pub.rglob("*") if p.is_file() and not p.name.startswith(".")):
-                ext = src.suffix.lower()
-                if src.name == PINS_FILE:
+            present = {p.relative_to(pub).as_posix(): p for p in pub.rglob("*")
+                       if p.is_file() and not p.name.startswith(".")} if pub.is_dir() else {}
+            for key in sorted(set(present) | set(listing.get(name, {}))):
+                ext = Path(key).suffix.lower()
+                if Path(key).name == PINS_FILE:
                     continue
                 if ext not in IMAGE_EXT | VIDEO_EXT:
-                    warn(f"ignored {name}/{PUBLISH_DIR}/{src.name}: unsupported type")
+                    warn(f"ignored {name}/{PUBLISH_DIR}/{key}: unsupported type")
+                    continue
+                src = present.get(key)
+                if src is None:  # listed remotely but not downloaded: must be unchanged
+                    size, mtime = listing[name][key]
+                    if is_cached(cached.get(key), size, mtime, False):
+                        items.append(cached[key])
+                    else:
+                        warn(f"{name}/{key} was not downloaded and has no converted copy; skipped")
                     continue
                 st = src.stat()
-                key = src.relative_to(pub).as_posix()
-                prev = cached.get(key)
-                if (not args.force and prev and prev.get("size") == st.st_size
-                        and prev.get("mtime") == int(st.st_mtime) and (ROOT / prev["src"]).exists()):
-                    items.append(prev)
+                if is_cached(cached.get(key), st.st_size, int(st.st_mtime), args.force):
+                    items.append(cached[key])
                     continue
                 print(f"processing {name}/{key}")
                 try:

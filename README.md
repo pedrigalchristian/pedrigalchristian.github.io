@@ -27,7 +27,7 @@ index.html / project.html + js/main.js read the JSON → cards, timeline, galler
    - After the fact: add `<filename> <commit-sha>` lines to `<Project>/publish/pins.txt` (this wins over trailers).
 5. The site rebuilds daily, on every push, or on demand (Actions → *Build & deploy site* → Run workflow).
 
-Videos over 90 s are skipped. Trim them, or upload them to YouTube and add the URL to the project's `"youtube"` list.
+Videos over 4 minutes are skipped. Trim them, or upload them to YouTube and add the URL to the project's `"youtube"` list.
 
 ## Commit hook (optional enforcement)
 
