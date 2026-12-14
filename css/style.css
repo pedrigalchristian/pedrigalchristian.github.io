@@ -50,6 +50,7 @@ h1, h2, h3 { line-height: 1.2; }
 
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 32px 0 16px; }
 .section-head h2 { margin: 0; }
+.head-controls { display: flex; gap: 16px; flex-wrap: wrap; }
 
 .chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .chip {

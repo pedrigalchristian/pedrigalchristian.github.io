@@ -41,6 +41,19 @@ const Portfolio = (() => {
     return (key && media[key].items) || [];
   };
 
+  // Display name from a folder/repo name: "ball-on-beam" -> "Ball On Beam", "3d-pacman" -> "3D Pacman",
+  // "adaptive_navigation" -> "Adaptive Navigation", "FullAdderCircuit" -> "Full Adder Circuit".
+  // In each word the first letter is capitalized, even after leading digits.
+  const titleCase = (name) => name
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .split(/[-_\s]+/).filter(Boolean)
+    .map((w) => w.toLowerCase().replace(/[a-z]/, (c) => c.toUpperCase()))
+    .join(" ");
+
+  // A project's title: an explicit "title" in projects.json wins; otherwise it comes from the repo name,
+  // then the OneDrive media folder, then the id.
+  const titleOf = (p) => p.title || titleCase((p.repo || "").split("/")[1] || p.media || p.id);
+
   const repoUrl = (repo) => `https://github.com/${repo}`;
 
   /* ---------- index.html ---------- */
@@ -74,7 +87,7 @@ const Portfolio = (() => {
           : el("div", { class: "thumb placeholder", text: "⌁" }),
         el("div", { class: "body" },
           p.featured ? el("span", { class: "badge", text: "Featured" }) : null,
-          el("h3", { text: p.title }),
+          el("h3", { text: titleOf(p) }),
           el("p", { text: p.blurb }),
           el("div", { class: "chips" }, (p.tags || []).map((t) => el("span", { class: "chip", text: t }))),
           el("div", { class: "meta" },
@@ -146,8 +159,9 @@ const Portfolio = (() => {
     const p = site.projects.find((x) => x.id === id);
     if (!p) { $("#p-title").textContent = "Project not found"; return; }
 
-    document.title = `${p.title} · ${site.name || "Portfolio"}`;
-    $("#p-title").textContent = p.title;
+    const title = titleOf(p);
+    document.title = `${title} · ${site.name || "Portfolio"}`;
+    $("#p-title").textContent = title;
     $("#p-blurb").textContent = p.blurb || "";
     $("#p-tags").append(...(p.tags || []).map((t) => el("span", { class: "chip", text: t })));
 
@@ -159,7 +173,7 @@ const Portfolio = (() => {
       const vid = (yt.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/) || [])[1];
       if (vid) $("#p-youtube").append(el("iframe", {
         class: "yt", src: `https://www.youtube-nocookie.com/embed/${vid}`, loading: "lazy",
-        allow: "encrypted-media; picture-in-picture", allowfullscreen: true, title: p.title,
+        allow: "encrypted-media; picture-in-picture", allowfullscreen: true, title,
       }));
     }
 
@@ -168,38 +182,56 @@ const Portfolio = (() => {
     const entries = tl?.entries || timelineFromMedia(items);
 
     // Timeline: commits with media get full entries; runs of media-less commits collapse to one line.
+    // Order (oldest or newest first) applies to the timeline and the gallery and is remembered per browser.
     const list = $("#timeline");
-    let quietRun = [];
-    const flushQuiet = () => {
-      if (!quietRun.length) return;
-      const first = quietRun[0].commit, last = quietRun[quietRun.length - 1].commit;
-      const li = el("li", { class: "quiet" },
-        el("div", { class: "tl-msg collapsed" },
-          quietRun.length === 1
-            ? [el("a", { class: "tl-sha", href: first.url, text: first.short }), " ", first.message.split("\n")[0]]
-            : `${quietRun.length} commits without media · ${fmtDate(first.date)} – ${fmtDate(last.date)}`));
-      list.append(li);
-      quietRun = [];
-    };
-    for (const e of entries) {
-      if (e.commit && !e.media.length) { quietRun.push(e); continue; }
-      flushQuiet();
-      const c = e.commit;
-      list.append(el("li", { class: c ? "" : "no-commit" },
-        el("div", { class: "tl-head" },
-          c ? el("a", { class: "tl-sha", href: c.url, text: c.short }) : null,
-          el("span", { class: "tl-date", text: c ? fmtDate(c.date) : (e.label || "") }),
-        ),
-        c ? el("p", { class: "tl-msg", text: c.message.split("\n")[0] }) : null,
-        el("div", { class: "tl-media" }, e.media.map((m) => tile(m, openLightbox))),
-      ));
-    }
-    flushQuiet();
-    if (!entries.length) list.append(el("li", { class: "no-commit" }, el("p", { class: "empty", text: "No build log yet." })));
-
     const gallery = $("#gallery");
-    gallery.append(...items.map((m) => tile(m, openLightbox)));
-    if (!items.length) gallery.append(el("p", { class: "empty", text: "No published media yet." }));
+    const ORDER_KEY = "portfolio.order";
+    const render = (newestFirst) => {
+      const ordered = newestFirst ? [...entries].reverse() : entries;
+      const inOrder = (arr) => (newestFirst ? [...arr].reverse() : arr);
+      list.replaceChildren();
+      let quietRun = [];
+      const flushQuiet = () => {
+        if (!quietRun.length) return;
+        const dates = quietRun.map((e) => e.commit.date).sort();
+        const only = quietRun[0].commit;
+        list.append(el("li", { class: "quiet" },
+          el("div", { class: "tl-msg collapsed" },
+            quietRun.length === 1
+              ? [el("a", { class: "tl-sha", href: only.url, text: only.short }), " ", only.message.split("\n")[0]]
+              : `${quietRun.length} commits without media · ${fmtDate(dates[0])} – ${fmtDate(dates[dates.length - 1])}`)));
+        quietRun = [];
+      };
+      for (const e of ordered) {
+        if (e.commit && !e.media.length) { quietRun.push(e); continue; }
+        flushQuiet();
+        const c = e.commit;
+        list.append(el("li", { class: c ? "" : "no-commit" },
+          el("div", { class: "tl-head" },
+            c ? el("a", { class: "tl-sha", href: c.url, text: c.short }) : null,
+            el("span", { class: "tl-date", text: c ? fmtDate(c.date) : (e.label || "") }),
+          ),
+          c ? el("p", { class: "tl-msg", text: c.message.split("\n")[0] }) : null,
+          el("div", { class: "tl-media" }, inOrder(e.media).map((m) => tile(m, openLightbox))),
+        ));
+      }
+      flushQuiet();
+      if (!entries.length) list.append(el("li", { class: "no-commit" }, el("p", { class: "empty", text: "No build log yet." })));
+
+      gallery.replaceChildren(...inOrder(items).map((m) => tile(m, openLightbox)));
+      if (!items.length) gallery.append(el("p", { class: "empty", text: "No published media yet." }));
+
+      for (const o of document.querySelectorAll("[data-order]")) o.classList.toggle("active", (o.dataset.order === "newest") === newestFirst);
+    };
+    let newestFirst = localStorage.getItem(ORDER_KEY) === "newest";
+    render(newestFirst);
+    for (const b of document.querySelectorAll("[data-order]")) {
+      b.addEventListener("click", () => {
+        newestFirst = b.dataset.order === "newest";
+        localStorage.setItem(ORDER_KEY, newestFirst ? "newest" : "oldest");
+        render(newestFirst);
+      });
+    }
 
     for (const b of document.querySelectorAll("[data-view]")) {
       b.addEventListener("click", () => {

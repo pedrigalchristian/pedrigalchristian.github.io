@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Project</title>
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <header class="site-header slim">
@@ -23,9 +23,15 @@
 
       <div class="section-head">
         <h2>Build log</h2>
-        <div class="chips" role="tablist">
-          <button class="chip active" data-view="timeline">Timeline</button>
-          <button class="chip" data-view="gallery">Gallery</button>
+        <div class="head-controls">
+          <div class="chips" role="tablist" aria-label="View">
+            <button class="chip active" data-view="timeline">Timeline</button>
+            <button class="chip" data-view="gallery">Gallery</button>
+          </div>
+          <div class="chips" role="group" aria-label="Order">
+            <button class="chip active" data-order="oldest">Oldest first</button>
+            <button class="chip" data-order="newest">Newest first</button>
+          </div>
         </div>
       </div>
       <ol id="timeline" class="timeline"></ol>
@@ -39,7 +45,7 @@
     <p class="lb-caption small"></p>
   </dialog>
 
-  <script src="js/main.js?v=4"></script>
+  <script src="js/main.js?v=5"></script>
   <script>Portfolio.renderProject();</script>
 </body>
 </html>
