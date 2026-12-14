@@ -53,19 +53,46 @@ jobs:
           sudo apt-get install -y -qq ffmpeg rclone
           pip install -q pillow pillow-heif
 
+      # Microsoft rotates the OneDrive refresh token on every use and revokes the login if an old one
+      # is reused. So whenever rclone renews it, save the new config back into the RCLONE_CONFIG secret
+      # (needs RCLONE_SECRET_TOKEN: a fine-grained PAT for this repo with "Secrets: read and write").
+      # A sync failure only warns, so the rest of the site still deploys.
       - name: Sync media from OneDrive
+        id: sync
         if: env.RCLONE_CONFIG_SECRET != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.RCLONE_SECRET_TOKEN }}
         run: |
+          conf=~/.config/rclone/rclone.conf
           mkdir -p ~/.config/rclone
-          printf '%s\n' "$RCLONE_CONFIG_SECRET" > ~/.config/rclone/rclone.conf
+          printf '%s\n' "$RCLONE_CONFIG_SECRET" > "$conf"
+          cp "$conf" /tmp/rclone.orig
+          save_token() {
+            if [ -n "$GH_TOKEN" ] && [ -f "$conf" ] && ! cmp -s "$conf" /tmp/rclone.orig; then
+              gh secret set RCLONE_CONFIG -R "$GITHUB_REPOSITORY" < "$conf" && cp "$conf" /tmp/rclone.orig \
+                && echo "Saved renewed OneDrive login to RCLONE_CONFIG."
+            fi
+          }
+          trap 'save_token; rm -rf _src "$conf" /tmp/rclone.orig' EXIT
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::RCLONE_SECRET_TOKEN is not set, so the renewed OneDrive login can't be saved; it will be revoked after reuse."
+          fi
           rclone lsd "onedrive:$ONEDRIVE_PATH" >/dev/null   # fail loudly if the path or token is wrong
+          save_token
           rclone copy "onedrive:$ONEDRIVE_PATH" _src --filter "- .*" --filter "+ */publish/**" --filter "- **" -v
           if [ -n "$(find _src -type f 2>/dev/null | head -1)" ]; then
             python scripts/build_media.py --source _src ${{ inputs.force && '--force' || '' }}
           else
             echo "No files in any <Project>/publish/ folder yet; keeping existing media." | tee -a "$GITHUB_STEP_SUMMARY"
           fi
-          rm -rf _src ~/.config/rclone/rclone.conf
+
+      - name: Warn if OneDrive sync failed
+        if: steps.sync.outcome == 'failure'
+        run: |
+          msg="OneDrive sync failed; the site was deployed with the media already in the repo. If the log says the token expired, re-authorize (see README) and update the RCLONE_CONFIG secret."
+          echo "::warning::$msg"
+          echo "### $msg" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build timelines
         env:

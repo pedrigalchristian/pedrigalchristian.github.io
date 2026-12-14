@@ -2,11 +2,25 @@
   "repo": "pedrigalchristian/thermistor",
   "entries": [
     {
+      "commit": null,
+      "label": "Before first commit",
+      "media": [
+        {
+          "name": "BuildingCircuit.heic",
+          "type": "image",
+          "src": "media/thermistor/buildingcircuit-heic.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2024-01-20T08:29:19-08:00"
+        }
+      ]
+    },
+    {
       "commit": {
         "sha": "15b8d557b6c55a3b93cb1f2b98ec14dfad185b00",
         "short": "15b8d55",
         "message": "Initial commit",
-        "date": "2024-01-20T19:31:06+00:00",
+        "date": "2024-01-20T11:31:06-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/15b8d557b6c55a3b93cb1f2b98ec14dfad185b00"
       },
       "media": []
@@ -16,7 +30,7 @@
         "sha": "27d820210c1d25aca926c63a0891dc7f3744c2ee",
         "short": "27d8202",
         "message": "adds folders to root",
-        "date": "2024-01-20T19:41:15+00:00",
+        "date": "2024-01-20T11:41:15-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/27d820210c1d25aca926c63a0891dc7f3744c2ee"
       },
       "media": []
@@ -26,7 +40,7 @@
         "sha": "a50b1655678b58428a53adae7fb0b93fc8a84494",
         "short": "a50b165",
         "message": "feat: adds dev/ into gitignore",
-        "date": "2024-01-20T19:41:50+00:00",
+        "date": "2024-01-20T11:41:50-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/a50b1655678b58428a53adae7fb0b93fc8a84494"
       },
       "media": []
@@ -36,7 +50,7 @@
         "sha": "bcfd2957c8b0418090a7dcd32fc37f5204f1eafe",
         "short": "bcfd295",
         "message": "removes dev folder",
-        "date": "2024-01-20T20:01:02+00:00",
+        "date": "2024-01-20T12:01:02-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/bcfd2957c8b0418090a7dcd32fc37f5204f1eafe"
       },
       "media": []
@@ -46,17 +60,52 @@
         "sha": "f6f33b316a1966ae47084d24c869114442bdc43e",
         "short": "f6f33b3",
         "message": "adds display.ino",
-        "date": "2024-01-20T20:01:38+00:00",
+        "date": "2024-01-20T12:01:38-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/f6f33b316a1966ae47084d24c869114442bdc43e"
       },
       "media": []
     },
     {
       "commit": {
+        "sha": "6cf79891809bb53f7268952045410beaaf4d8f80",
+        "short": "6cf7989",
+        "message": "pio init",
+        "date": "2024-01-20T12:07:52-08:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/6cf79891809bb53f7268952045410beaaf4d8f80"
+      },
+      "media": [
+        {
+          "name": "Power&SafetySubCircuit.heic",
+          "type": "image",
+          "src": "media/thermistor/power-safetysubcircuit-heic.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2024-01-20T12:16:17-08:00"
+        },
+        {
+          "name": "Inspiration.heic",
+          "type": "image",
+          "src": "media/thermistor/inspiration-heic.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2024-01-20T16:00:42-08:00"
+        },
+        {
+          "name": "TestBenchPlant.heic",
+          "type": "image",
+          "src": "media/thermistor/testbenchplant-heic.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2024-01-20T16:46:59-08:00"
+        }
+      ]
+    },
+    {
+      "commit": {
         "sha": "3f3ade0e7d64c8142588fb6170c4f92acf2971c3",
         "short": "3f3ade0",
         "message": "feat: adds doc folder with schematic",
-        "date": "2024-01-22T20:26:30+00:00",
+        "date": "2024-01-22T12:26:30-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/3f3ade0e7d64c8142588fb6170c4f92acf2971c3"
       },
       "media": []
@@ -66,7 +115,7 @@
         "sha": "57ceaecbc37f560436a47a442e0a6c9261620a91",
         "short": "57ceaec",
         "message": "Added Arduino Data Plotter",
-        "date": "2024-01-22T20:45:21+00:00",
+        "date": "2024-01-22T12:45:21-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/57ceaecbc37f560436a47a442e0a6c9261620a91"
       },
       "media": []
@@ -76,7 +125,7 @@
         "sha": "cf7f45e8cd354cdb18002dce9fc7f2fc0eb86a12",
         "short": "cf7f45e",
         "message": "docs: adds DAQ schematic",
-        "date": "2024-01-22T20:46:03+00:00",
+        "date": "2024-01-22T12:46:03-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/cf7f45e8cd354cdb18002dce9fc7f2fc0eb86a12"
       },
       "media": []
@@ -86,17 +135,34 @@
         "sha": "04ed7b58ac1fe4c551e92e5dc6d26ece46ce06b9",
         "short": "04ed7b5",
         "message": "docs: adds component diagram with no feedback control",
-        "date": "2024-01-22T20:48:03+00:00",
+        "date": "2024-01-22T12:48:03-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/04ed7b58ac1fe4c551e92e5dc6d26ece46ce06b9"
       },
-      "media": []
+      "media": [
+        {
+          "name": "Relay.heic",
+          "type": "image",
+          "src": "media/thermistor/relay-heic.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2024-01-24T09:50:43-08:00"
+        },
+        {
+          "name": "UserInterface.heic",
+          "type": "image",
+          "src": "media/thermistor/userinterface-heic.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2024-01-24T11:12:30-08:00"
+        }
+      ]
     },
     {
       "commit": {
         "sha": "46a4dce58fedcf674181789f15ff1ff49f3c1b43",
         "short": "46a4dce",
         "message": "feat: updates schematic with relay and minor adjustments to block diagram",
-        "date": "2024-01-24T19:35:52+00:00",
+        "date": "2024-01-24T11:35:52-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/46a4dce58fedcf674181789f15ff1ff49f3c1b43"
       },
       "media": []
@@ -106,7 +172,7 @@
         "sha": "0b3e6279ee5342ada330dde8814f8e73080c759b",
         "short": "0b3e627",
         "message": "Add files via upload",
-        "date": "2024-01-24T20:44:53+00:00",
+        "date": "2024-01-24T12:44:53-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/0b3e6279ee5342ada330dde8814f8e73080c759b"
       },
       "media": []
@@ -116,7 +182,7 @@
         "sha": "0fbbfc5ac3cc6edab826e83d25af7a1407ed221d",
         "short": "0fbbfc5",
         "message": "Add files via upload",
-        "date": "2024-01-24T21:56:46+00:00",
+        "date": "2024-01-24T13:56:46-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/0fbbfc5ac3cc6edab826e83d25af7a1407ed221d"
       },
       "media": []
@@ -126,7 +192,7 @@
         "sha": "40953e1bb141a6c9e04abf814b3bde7393a0b693",
         "short": "40953e1",
         "message": "Merge pull request #1 from pedrigalchristian/AddArduinoCode\n\nAdd files via upload",
-        "date": "2024-01-24T22:04:35+00:00",
+        "date": "2024-01-24T14:04:35-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/40953e1bb141a6c9e04abf814b3bde7393a0b693"
       },
       "media": []
@@ -136,7 +202,7 @@
         "sha": "b849be4eed03fa8b30dd6db05269446934201b54",
         "short": "b849be4",
         "message": "Merge remote-tracking branch 'origin/AddPlotCombiner'",
-        "date": "2024-01-24T22:07:12+00:00",
+        "date": "2024-01-24T14:07:12-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/b849be4eed03fa8b30dd6db05269446934201b54"
       },
       "media": []
@@ -146,18 +212,37 @@
         "sha": "450b2083a50d22fed371a0d235a5cbe547211278",
         "short": "450b208",
         "message": "docs: moves matlab files to root/arduino",
-        "date": "2024-01-24T22:10:23+00:00",
+        "date": "2024-01-24T14:10:23-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/450b2083a50d22fed371a0d235a5cbe547211278"
       },
-      "media": []
+      "media": [
+        {
+          "name": "ComparatorCircuit.heic",
+          "type": "image",
+          "src": "media/thermistor/comparatorcircuit-heic.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2024-01-24T14:30:53-08:00"
+        }
+      ]
     },
     {
       "commit": {
         "sha": "008107b35f0cba416b64b12ce45a1284f7eae31f",
         "short": "008107b",
         "message": "adds matlab folder + adds plant.m",
-        "date": "2024-01-25T19:14:23+00:00",
+        "date": "2024-01-25T11:14:23-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/008107b35f0cba416b64b12ce45a1284f7eae31f"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "8ccdc50de58f4861b4daeece9468a1821186d37c",
+        "short": "8ccdc50",
+        "message": "started sw-pid-controller.ino",
+        "date": "2024-01-27T08:26:51-08:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/8ccdc50de58f4861b4daeece9468a1821186d37c"
       },
       "media": []
     },
@@ -166,7 +251,7 @@
         "sha": "546331e89bf4e57dac08ce8a17230a517ffada6d",
         "short": "546331e",
         "message": "fix: updates HW #2 assignment",
-        "date": "2024-01-27T16:27:58+00:00",
+        "date": "2024-01-27T08:27:58-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/546331e89bf4e57dac08ce8a17230a517ffada6d"
       },
       "media": []
@@ -176,8 +261,58 @@
         "sha": "f0a550380dbbddbd85879d8ac79b96c70c8af7eb",
         "short": "f0a5503",
         "message": "feat: adds *.DS_Store to .gitignore",
-        "date": "2024-01-27T16:29:16+00:00",
+        "date": "2024-01-27T08:29:16-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/f0a550380dbbddbd85879d8ac79b96c70c8af7eb"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "7fd4e542faa9e602e26f4ec0fea6e7a2cacd5477",
+        "short": "7fd4e54",
+        "message": "Merge branch 'cp-feat-sw-pid-controller' into cp-platformio",
+        "date": "2024-01-27T08:29:41-08:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/7fd4e542faa9e602e26f4ec0fea6e7a2cacd5477"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "b12477f0c41f58d30298e350bc7c218b32951b5b",
+        "short": "b12477f",
+        "message": "feat: adds pid_controller to src",
+        "date": "2024-01-27T12:41:25-08:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/b12477f0c41f58d30298e350bc7c218b32951b5b"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "c4a43364357b9a395876527a8461dce6414d4390",
+        "short": "c4a4336",
+        "message": "feat: updates platformio.ini",
+        "date": "2024-01-27T12:41:55-08:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/c4a43364357b9a395876527a8461dce6414d4390"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "6402cba88342a64d5f883c077fd689eb9cc1d197",
+        "short": "6402cba",
+        "message": "fix: adds .pio to platformio",
+        "date": "2024-01-27T12:44:01-08:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/6402cba88342a64d5f883c077fd689eb9cc1d197"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "520cd9b883711ded62edf74a4fb19ce1e1f5bc6c",
+        "short": "520cd9b",
+        "message": "fix: add cosntrain(PWM)",
+        "date": "2024-01-27T14:22:02-08:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/520cd9b883711ded62edf74a4fb19ce1e1f5bc6c"
       },
       "media": []
     },
@@ -186,58 +321,223 @@
         "sha": "ade314e2677084289c03a0b807c05f77cbd63a01",
         "short": "ade314e",
         "message": "feat: adds PWM_Control.ino",
-        "date": "2024-01-27T22:22:38+00:00",
+        "date": "2024-01-27T14:22:38-08:00",
         "url": "https://github.com/pedrigalchristian/thermistor/commit/ade314e2677084289c03a0b807c05f77cbd63a01"
       },
       "media": []
     },
     {
       "commit": {
-        "sha": "1ae3f196a5a8a2b21ba0e1973aadb67034792a96",
-        "short": "1ae3f19",
-        "message": "feat: adds closed_control.slx using functions",
-        "date": "2024-01-31T18:41:55+00:00",
-        "url": "https://github.com/pedrigalchristian/thermistor/commit/1ae3f196a5a8a2b21ba0e1973aadb67034792a96"
+        "sha": "3ad34a637d6b0eb4126869bceb9130b2cee3148a",
+        "short": "3ad34a6",
+        "message": "Merge branch 'main' into cp-platformio",
+        "date": "2024-01-27T14:23:40-08:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/3ad34a637d6b0eb4126869bceb9130b2cee3148a"
       },
       "media": []
     },
     {
       "commit": {
-        "sha": "825742fe856396e74b3dcb0ba02bdf6c7838629a",
-        "short": "825742f",
-        "message": "feat: updates SW Controller with potentiometer input",
-        "date": "2024-02-01T23:28:25+00:00",
-        "url": "https://github.com/pedrigalchristian/thermistor/commit/825742fe856396e74b3dcb0ba02bdf6c7838629a"
+        "sha": "15e2f84fb38a3b82f208566a9b12cfefdacf5223",
+        "short": "15e2f84",
+        "message": "fix: updates platformio",
+        "date": "2024-01-27T15:13:29-08:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/15e2f84fb38a3b82f208566a9b12cfefdacf5223"
       },
       "media": []
     },
     {
       "commit": {
-        "sha": "5c6531576d80dd36b2673b9ae44083fc25c68411",
-        "short": "5c65315",
-        "message": "adds SW control with feedforward control (no pot)",
-        "date": "2024-02-01T23:29:24+00:00",
-        "url": "https://github.com/pedrigalchristian/thermistor/commit/5c6531576d80dd36b2673b9ae44083fc25c68411"
+        "sha": "ef21db7c91d1a1bdb2ba8ed309c095e5b6f35903",
+        "short": "ef21db7",
+        "message": "feat: adds input script",
+        "date": "2024-01-27T15:13:51-08:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/ef21db7c91d1a1bdb2ba8ed309c095e5b6f35903"
+      },
+      "media": [
+        {
+          "name": "Safety&PowerTestCircuit.jpg",
+          "type": "image",
+          "src": "media/thermistor/safety-powertestcircuit-jpg.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2024-02-06T19:21:11+00:00"
+        },
+        {
+          "name": "HardwareAnalogController.jpg",
+          "type": "image",
+          "src": "media/thermistor/hardwareanalogcontroller-jpg.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2024-02-07T20:11:11+00:00"
+        },
+        {
+          "name": "OverallCircuit.heic",
+          "type": "image",
+          "src": "media/thermistor/overallcircuit-heic.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2024-02-09T14:30:19-08:00"
+        },
+        {
+          "name": "SensorSubcircuit.heic",
+          "type": "image",
+          "src": "media/thermistor/sensorsubcircuit-heic.jpg",
+          "w": 1600,
+          "h": 1200,
+          "taken": "2024-02-09T14:30:25-08:00"
+        },
+        {
+          "name": "HardwareAnalogController.heic",
+          "type": "image",
+          "src": "media/thermistor/hardwareanalogcontroller-heic.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2024-03-05T14:20:38-08:00"
+        },
+        {
+          "name": "OverallSystem.heic",
+          "type": "image",
+          "src": "media/thermistor/overallsystem-heic.jpg",
+          "w": 1600,
+          "h": 1200,
+          "taken": "2024-03-09T12:07:04-08:00"
+        },
+        {
+          "name": "HardwareStatemachineCircuit.heic",
+          "type": "image",
+          "src": "media/thermistor/hardwarestatemachinecircuit-heic.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2024-03-09T12:07:11-08:00"
+        },
+        {
+          "name": "SafetySubcircuit.heic",
+          "type": "image",
+          "src": "media/thermistor/safetysubcircuit-heic.jpg",
+          "w": 1200,
+          "h": 1600,
+          "taken": "2024-03-09T12:07:19-08:00"
+        },
+        {
+          "name": "SensorSubcircuit2.heic",
+          "type": "image",
+          "src": "media/thermistor/sensorsubcircuit2-heic.jpg",
+          "w": 1600,
+          "h": 1200,
+          "taken": "2024-03-09T12:07:26-08:00"
+        },
+        {
+          "name": "ActuatorSubcircuit.heic",
+          "type": "image",
+          "src": "media/thermistor/actuatorsubcircuit-heic.jpg",
+          "w": 1600,
+          "h": 1200,
+          "taken": "2024-03-09T12:07:37-08:00"
+        },
+        {
+          "name": "SafetySubcircuit2.heic",
+          "type": "image",
+          "src": "media/thermistor/safetysubcircuit2-heic.jpg",
+          "w": 1600,
+          "h": 1200,
+          "taken": "2024-03-09T12:07:45-08:00"
+        },
+        {
+          "name": "HardwareStateMachineController2.heic",
+          "type": "image",
+          "src": "media/thermistor/hardwarestatemachinecontroller2-heic.jpg",
+          "w": 1600,
+          "h": 1200,
+          "taken": "2024-03-09T12:07:48-08:00"
+        },
+        {
+          "name": "HardwareStateMachineController.heic",
+          "type": "image",
+          "src": "media/thermistor/hardwarestatemachinecontroller-heic.jpg",
+          "w": 1600,
+          "h": 1200,
+          "taken": "2024-03-09T12:07:55-08:00"
+        }
+      ]
+    },
+    {
+      "commit": {
+        "sha": "f532e05c09a43d670e46365b3e361afab59fc02b",
+        "short": "f532e05",
+        "message": "feat: final proj code",
+        "date": "2024-03-09T15:53:50-08:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/f532e05c09a43d670e46365b3e361afab59fc02b"
       },
       "media": []
     },
     {
       "commit": {
-        "sha": "e6ef20e9950d424bba291a2c2aa175cc2498e943",
-        "short": "e6ef20e",
-        "message": "feat: adds control script and png",
-        "date": "2024-02-01T23:29:57+00:00",
-        "url": "https://github.com/pedrigalchristian/thermistor/commit/e6ef20e9950d424bba291a2c2aa175cc2498e943"
+        "sha": "a2b6e258aeed77e2a2ed13e2383726c72448585d",
+        "short": "a2b6e25",
+        "message": "feat: diff pwm for finalproj",
+        "date": "2024-03-09T21:31:52-08:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/a2b6e258aeed77e2a2ed13e2383726c72448585d"
       },
       "media": []
     },
     {
       "commit": {
-        "sha": "37a194505d5e13bf8cd10222810692e54a076fbc",
-        "short": "37a1945",
-        "message": "chore: ignore docs/deliverables",
-        "date": "2026-12-13T10:32:50+00:00",
-        "url": "https://github.com/pedrigalchristian/thermistor/commit/37a194505d5e13bf8cd10222810692e54a076fbc"
+        "sha": "b09c6100c34931d9049b26d9551c83a01e636a99",
+        "short": "b09c610",
+        "message": "update",
+        "date": "2024-03-09T21:32:49-08:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/b09c6100c34931d9049b26d9551c83a01e636a99"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "5f7294a10c692216831219d92397d84e429f318f",
+        "short": "5f7294a",
+        "message": "adds moving average, ajdusts gains",
+        "date": "2024-03-11T11:04:59-07:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/5f7294a10c692216831219d92397d84e429f318f"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "5373560d667a3fe25d4e6cb2e43d9784b8d506c0",
+        "short": "5373560",
+        "message": "c+p drone code from alex",
+        "date": "2024-03-12T17:47:02-07:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/5373560d667a3fe25d4e6cb2e43d9784b8d506c0"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "cf39b7a46fe1cc5cb9b21fa109c953900794f84a",
+        "short": "cf39b7a",
+        "message": "feat: adds polling method to LCD",
+        "date": "2024-03-12T17:54:28-07:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/cf39b7a46fe1cc5cb9b21fa109c953900794f84a"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "50c93563a944899dd45b7a5de9325c72668ff6a4",
+        "short": "50c9356",
+        "message": "feat: adds flushWindup",
+        "date": "2024-03-12T17:57:59-07:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/50c93563a944899dd45b7a5de9325c72668ff6a4"
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "2993335e36cc37f84087384a0e69434adc29994d",
+        "short": "2993335",
+        "message": "chore: updates platformio",
+        "date": "2024-03-12T17:58:29-07:00",
+        "url": "https://github.com/pedrigalchristian/thermistor/commit/2993335e36cc37f84087384a0e69434adc29994d"
       },
       "media": []
     }

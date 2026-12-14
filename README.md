@@ -51,18 +51,23 @@ python3 -m http.server       # → http://localhost:8000
 
 1. Create a **public** repo named `pedrigalchristian.github.io` and push this folder to `main`.
 2. Settings → Pages → Source: **GitHub Actions**.
-3. OneDrive access for the workflow:
+3. OneDrive access for the workflow. Use a **separate login just for GitHub**, kept in its own file so it never shares a token with your Mac:
    ```sh
-   brew install rclone
-   rclone config            # new remote, name it exactly: onedrive  (type: onedrive, personal)
-   cat ~/.config/rclone/rclone.conf
+   rclone config create onedrive onedrive drive_type personal drive_id <your-drive-id> --config ~/rclone-ci.conf
+   gh secret set RCLONE_CONFIG -R pedrigalchristian/pedrigalchristian.github.io < ~/rclone-ci.conf && rm ~/rclone-ci.conf
    ```
-   Copy the whole file into Settings → Secrets and variables → Actions → New secret **`RCLONE_CONFIG`**.
-4. If your OneDrive folder path isn't `OneDrivePictures/Projects`, set a repository **variable** `ONEDRIVE_PATH`.
-   Check with `rclone lsd onedrive:`. Set `PORTFOLIO_TZ` too if you're not in `America/Los_Angeles`.
-5. Actions → *Build & deploy site* → Run workflow.
+   (Find the drive id with `rclone backend drives onedrive:`; for this account it is the one named "OneDrive".)
+4. Let the workflow save the renewed login after each run. Microsoft rotates the token on every use and revokes it if an old one is reused.
+   Create a **fine-grained personal access token** at https://github.com/settings/personal-access-tokens/new with
+   *Repository access: Only select repositories → this repo* and *Permissions → Secrets: Read and write*, then store it:
+   ```sh
+   gh secret set RCLONE_SECRET_TOKEN -R pedrigalchristian/pedrigalchristian.github.io   # paste the token when prompted
+   ```
+5. If your OneDrive folder path isn't `OneDrivePictures/Projects`, set a repository **variable** `ONEDRIVE_PATH`.
+   Set `PORTFOLIO_TZ` too if you're not in `America/Los_Angeles`.
+6. Actions → *Build & deploy site* → Run workflow.
 
-If the sync step starts failing with an auth/token error (Microsoft tokens expire after long inactivity), run
-`rclone config reconnect onedrive:` locally and paste the updated config into the secret again.
+If the sync step warns that the token expired, redo step 3. A failed sync never blocks the deploy; the site keeps the media already in the repo.
+Your Mac's own rclone login (`~/.config/rclone/rclone.conf`) is separate; refresh it with `rclone config reconnect onedrive:`.
 
 Private repos are detected and not linked on the site; their photos still show, grouped by date.
