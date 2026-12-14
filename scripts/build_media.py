@@ -68,10 +68,16 @@ def local_tz():
     return datetime.now().astimezone().tzinfo
 
 
+# Earliest known time for the file being processed, from the remote listing (set per file in main()).
+# Needed because editing a caption on OneDrive moves the file's modified time to "now".
+DATE_HINT: float | None = None
+
+
 def file_date(path: Path) -> str:
+    """Date for files without EXIF/creation_time: the earliest of birth time, modified time and the listing hint."""
     st = path.stat()
-    ts = getattr(st, "st_birthtime", None) or st.st_mtime
-    return datetime.fromtimestamp(min(ts, st.st_mtime), timezone.utc).isoformat()
+    times = [t for t in (getattr(st, "st_birthtime", None), st.st_mtime, DATE_HINT) if t]
+    return datetime.fromtimestamp(min(times), timezone.utc).isoformat()
 
 
 def exif_date(img: Image.Image) -> str | None:
@@ -180,24 +186,56 @@ def read_pins(path: Path) -> dict[str, str]:
     return pins
 
 
-def read_listing(path: Path) -> dict[str, dict[str, tuple[int, int]]]:
-    """rclone `lsjson -R --files-only` output -> {project: {name-in-publish: (size, mtime)}}."""
-    out: dict[str, dict[str, tuple[int, int]]] = {}
+def _ts(iso: str) -> int:
+    return int(datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp())
+
+
+def read_listing(path: Path) -> dict[str, dict[str, dict]]:
+    """rclone `lsjson -R --files-only -M --hash` output -> {project: {name-in-publish: remote info}}.
+
+    Remote info: size, mtime, hash (OneDrive quickxor, if listed), btime (upload/creation time, if listed) and
+    caption (the description set on the OneDrive website, "" if none).
+    """
+    out: dict[str, dict[str, dict]] = {}
     for e in json.loads(path.read_text() or "[]"):
         parts = e["Path"].split("/", 2)
         if len(parts) < 3 or parts[1] != PUBLISH_DIR or Path(parts[2]).name.startswith("."):
             continue
-        mtime = int(datetime.fromisoformat(e["ModTime"].replace("Z", "+00:00")).timestamp())
-        out.setdefault(parts[0], {})[parts[2]] = (int(e["Size"]), mtime)
+        meta = e.get("Metadata") or {}
+        out.setdefault(parts[0], {})[parts[2]] = {
+            "size": int(e["Size"]),
+            "mtime": _ts(e["ModTime"]),
+            "hash": (e.get("Hashes") or {}).get("quickxor"),
+            "btime": _ts(meta["btime"]) if meta.get("btime") else None,
+            "caption": (meta.get("description") or "").strip(),
+        }
     return out
 
 
-def is_cached(prev: dict | None, size: int, mtime: int, force: bool) -> bool:
-    return bool(not force and prev and prev.get("size") == size and prev.get("mtime") == mtime
-                and (ROOT / prev["src"]).exists())
+def is_cached(prev: dict | None, size: int, mtime: int, hash_: str | None, force: bool) -> bool:
+    """Same size, and same content hash when both are known (so a caption edit, which only moves the modified
+    time, doesn't re-download), otherwise same modified time; and the converted output still exists."""
+    if force or not prev or prev.get("size") != size:
+        return False
+    same = (hash_ == prev["hash"]) if (hash_ and prev.get("hash")) else prev.get("mtime") == mtime
+    return same and all((ROOT / prev[k]).exists() for k in ("src", "poster") if prev.get(k))
+
+
+def refresh(item: dict, remote: dict | None) -> dict:
+    """Copy the remote's current modified time, hash and caption onto an item (captions change without the
+    photo changing). Without a listing (local runs) the item keeps the caption it already had."""
+    item = dict(item)
+    if remote:
+        item.update(mtime=remote["mtime"], caption=remote["caption"])
+        if remote["hash"]:
+            item["hash"] = remote["hash"]
+    if not item.get("caption"):
+        item.pop("caption", None)
+    return item
 
 
 def main() -> int:
+    global DATE_HINT
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--source", required=True, type=Path, help="folder containing <Project>/publish/")
     ap.add_argument("--listing", type=Path,
@@ -213,18 +251,23 @@ def main() -> int:
 
     manifest_path = ROOT / "data" / "media.json"
     old = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    # Project folders match case-insensitively: OneDrive doesn't always upload a rename that only changes case,
+    # so the local folder and the cloud can disagree ("thermistor" vs "Thermistor").
+    old = {k.lower(): v for k, v in old.items()}
     listing = read_listing(args.listing) if args.listing else {}
 
     if args.print_needed:
         for proj, files in sorted(listing.items()):
-            cached = {i["name"]: i for i in old.get(proj, {}).get("items", [])}
-            for key, (size, mtime) in sorted(files.items()):
-                if key == PINS_FILE or not is_cached(cached.get(key), size, mtime, args.force):
+            cached = {i["name"]: i for i in old.get(proj.lower(), {}).get("items", [])}
+            for key, r in sorted(files.items()):
+                if key == PINS_FILE or not is_cached(cached.get(key), r["size"], r["mtime"], r["hash"], args.force):
                     print(f"{proj}/{PUBLISH_DIR}/{key}")
         return 0
 
     source = args.source.expanduser()
     local = {d.name for d in source.iterdir() if (d / PUBLISH_DIR).is_dir()} if source.is_dir() else set()
+    by_lower = {n.lower(): n for n in local}
+    listing = {by_lower.get(k.lower(), k): v for k, v in listing.items()}   # use the local folder's spelling
     projects = sorted(local | set(listing))
     if not projects:
         print(f"error: no <Project>/{PUBLISH_DIR}/ folders under {source}; nothing changed", file=sys.stderr)
@@ -239,7 +282,7 @@ def main() -> int:
             pub = source / name / PUBLISH_DIR
             dest_dir = media_root / slugify(name)
             dest_dir.mkdir(parents=True, exist_ok=True)
-            cached = {i["name"]: i for i in old.get(name, {}).get("items", [])}
+            cached = {i["name"]: i for i in old.get(name.lower(), {}).get("items", [])}
             items = []
             present = {p.relative_to(pub).as_posix(): p for p in pub.rglob("*")
                        if p.is_file() and not p.name.startswith(".")} if pub.is_dir() else {}
@@ -250,19 +293,21 @@ def main() -> int:
                 if ext not in IMAGE_EXT | VIDEO_EXT:
                     warn(f"ignored {name}/{PUBLISH_DIR}/{key}: unsupported type")
                     continue
+                remote = listing.get(name, {}).get(key)
+                prev = cached.get(key)
                 src = present.get(key)
                 if src is None:  # listed remotely but not downloaded: must be unchanged
-                    size, mtime = listing[name][key]
-                    if is_cached(cached.get(key), size, mtime, False):
-                        items.append(cached[key])
+                    if is_cached(prev, remote["size"], remote["mtime"], remote["hash"], False):
+                        items.append(refresh(prev, remote))
                     else:
                         warn(f"{name}/{key} was not downloaded and has no converted copy; skipped")
                     continue
                 st = src.stat()
-                if is_cached(cached.get(key), st.st_size, int(st.st_mtime), args.force):
-                    items.append(cached[key])
+                if is_cached(prev, st.st_size, int(st.st_mtime), remote and remote["hash"], args.force):
+                    items.append(refresh(prev, remote))
                     continue
                 print(f"processing {name}/{key}")
+                DATE_HINT = remote and min(t for t in (remote["btime"], remote["mtime"]) if t)
                 try:
                     info = (process_image(src, dest_dir, slugify(key), tmpdir) if ext in IMAGE_EXT
                             else process_video(src, dest_dir, slugify(key), args))
@@ -270,7 +315,8 @@ def main() -> int:
                     warn(f"failed {name}/{key}: {e}")
                     info = None
                 if info:
-                    items.append({"name": key, **info, "size": st.st_size, "mtime": int(st.st_mtime)})
+                    items.append(refresh({"name": key, **info, "size": st.st_size, "mtime": int(st.st_mtime),
+                                          "caption": (prev or {}).get("caption", "")}, remote))
 
             items.sort(key=lambda i: datetime.fromisoformat(i["taken"]).astimezone(timezone.utc))
             manifest[name] = {"items": items, "pins": read_pins(pub / PINS_FILE)}

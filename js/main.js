@@ -118,13 +118,24 @@ const Portfolio = (() => {
   }
 
   /* ---------- project.html ---------- */
+  // Caption: the one set on the OneDrive website; otherwise a tidied file name ("BallOnBeam-Version4.heic" ->
+  // "Ball On Beam Version 4"), except camera-generated names like IMG_5585, which say nothing.
+  const CAMERA_NAME = /^(img|dsc|dscn|dscf|pxl|mvimg|vid|gopr|screenshot|screen recording)[\s_-]?\d/i;
+  function captionOf(item) {
+    if (item.caption) return item.caption;
+    const stem = item.name.split("/").pop().replace(/\.[^.]+$/, "");
+    if (CAMERA_NAME.test(stem)) return "";
+    return stem.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/([A-Za-z])(\d)/g, "$1 $2")
+      .split(/[-_\s]+/).filter(Boolean).join(" ");
+  }
   function tile(item, onOpen) {
     const isVideo = item.type === "video";
-    return el("button", { class: "tile", title: item.name, onclick: () => onOpen(item) },
-      el("img", { src: isVideo ? item.poster : item.src, alt: item.name, loading: "lazy" }),
+    const caption = captionOf(item);
+    const button = el("button", { class: "tile", title: caption || item.name, onclick: () => onOpen(item) },
+      el("img", { src: isVideo ? item.poster : item.src, alt: caption || item.name, loading: "lazy" }),
       isVideo ? el("span", { class: "play", text: "▶" }) : null,
-      item.pinned ? el("span", { class: "pin", text: "pinned" }) : null,
     );
+    return el("figure", { class: "fig" }, button, caption ? el("figcaption", { text: caption }) : null);
   }
 
   function openLightbox(item) {
@@ -133,7 +144,7 @@ const Portfolio = (() => {
     body.replaceChildren(item.type === "video"
       ? el("video", { src: item.src, poster: item.poster, controls: true, autoplay: true, playsinline: true })
       : el("img", { src: item.src, alt: item.name }));
-    $(".lb-caption", dlg).textContent = `${item.name}${item.taken ? " · " + fmtDate(item.taken) : ""}`;
+    $(".lb-caption", dlg).textContent = [item.caption, fmtDate(item.taken), item.name].filter(Boolean).join(" · ");
     dlg.showModal();
   }
 
@@ -146,7 +157,7 @@ const Portfolio = (() => {
       byDay.get(day).push(m);
     }
     return [...byDay.entries()].sort(([a], [b]) => a.localeCompare(b))
-      .map(([day, media]) => ({ commit: null, label: day === "undated" ? "Undated" : fmtDate(day), media }));
+      .map(([day, media]) => ({ commit: null, date: media[0].taken, label: day === "undated" ? "Undated" : "", media }));
   }
 
   async function renderProject() {
@@ -199,17 +210,18 @@ const Portfolio = (() => {
           el("div", { class: "tl-msg collapsed" },
             quietRun.length === 1
               ? [el("a", { class: "tl-sha", href: only.url, text: only.short }), " ", only.message.split("\n")[0]]
-              : `${quietRun.length} commits without media · ${fmtDate(dates[0])} – ${fmtDate(dates[dates.length - 1])}`)));
+              : `${quietRun.length} commits without media · ${[...new Set([fmtDate(dates[0]), fmtDate(dates[dates.length - 1])])].join(" – ")}`)));
         quietRun = [];
       };
       for (const e of ordered) {
         if (e.commit && !e.media.length) { quietRun.push(e); continue; }
         flushQuiet();
         const c = e.commit;
-        list.append(el("li", { class: c ? "" : "no-commit" },
+        // A commit entry shows only media attached to it (Media: trailer or pins.txt); photo entries stand alone.
+        list.append(el("li", { class: c ? "" : "photos" },
           el("div", { class: "tl-head" },
-            c ? el("a", { class: "tl-sha", href: c.url, text: c.short }) : null,
-            el("span", { class: "tl-date", text: c ? fmtDate(c.date) : (e.label || "") }),
+            c ? el("a", { class: "tl-sha", href: c.url, text: c.short }) : el("span", { class: "tl-kind", text: "Photos" }),
+            el("span", { class: "tl-date", text: c ? fmtDate(c.date) : (e.label || fmtDate(e.date)) }),
           ),
           c ? el("p", { class: "tl-msg", text: c.message.split("\n")[0] }) : null,
           el("div", { class: "tl-media" }, inOrder(e.media).map((m) => tile(m, openLightbox))),

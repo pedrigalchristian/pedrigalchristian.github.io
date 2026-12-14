@@ -3,7 +3,7 @@
   "entries": [
     {
       "commit": null,
-      "label": "2024-02-28",
+      "date": "2024-02-28T12:27:53-08:00",
       "media": [
         {
           "name": "TestBench.heic",
@@ -57,7 +57,7 @@
     },
     {
       "commit": null,
-      "label": "2024-03-05",
+      "date": "2024-03-05T14:12:47-08:00",
       "media": [
         {
           "name": "BeamAssembly.heic",
@@ -79,7 +79,7 @@
     },
     {
       "commit": null,
-      "label": "2024-03-06",
+      "date": "2024-03-06T11:47:56-08:00",
       "media": [
         {
           "name": "BeamVersion1.heic",
@@ -151,7 +151,7 @@
     },
     {
       "commit": null,
-      "label": "2024-03-08",
+      "date": "2024-03-08T21:50:05-08:00",
       "media": [
         {
           "name": "LotsOfAmazonPackages.heic",
@@ -165,7 +165,7 @@
     },
     {
       "commit": null,
-      "label": "2024-03-09",
+      "date": "2024-03-09T16:18:08-08:00",
       "media": [
         {
           "name": "BallOnBeamUserInterface.heic",
@@ -187,7 +187,7 @@
     },
     {
       "commit": null,
-      "label": "2024-03-12",
+      "date": "2024-03-12T10:46:13-07:00",
       "media": [
         {
           "name": "SolderingESC.heic",
@@ -221,7 +221,7 @@
     },
     {
       "commit": null,
-      "label": "2024-03-17",
+      "date": "2024-03-17T16:39:17-07:00",
       "media": [
         {
           "name": "BallOnBeam-Version4.heic",
@@ -235,7 +235,7 @@
     },
     {
       "commit": null,
-      "label": "2024-03-18",
+      "date": "2024-03-18T15:06:00-07:00",
       "media": [
         {
           "name": "BallOnBeamArduinoConnections3.heic",
@@ -257,7 +257,7 @@
     },
     {
       "commit": null,
-      "label": "2024-03-19",
+      "date": "2024-03-19T12:29:02-07:00",
       "media": [
         {
           "name": "Version4-FuncTest-7.MOV",

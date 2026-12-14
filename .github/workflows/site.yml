@@ -80,8 +80,9 @@ jobs:
           fi
           rclone lsd "onedrive:$ONEDRIVE_PATH" >/dev/null   # fail loudly if the path or token is wrong
           save_token
-          # List the remote (names, sizes, dates only), then download just the new or changed files.
-          rclone lsjson -R --files-only "onedrive:$ONEDRIVE_PATH" \
+          # List the remote (names, sizes, dates, content hashes and OneDrive captions), then download just the
+          # new or changed files.
+          rclone lsjson -R --files-only -M --hash "onedrive:$ONEDRIVE_PATH" \
             --filter "- .*" --filter "+ */publish/**" --filter "- **" > /tmp/listing.json
           python scripts/build_media.py --source _src --listing /tmp/listing.json --print-needed \
             ${{ inputs.force && '--force' || '' }} > /tmp/needed.txt

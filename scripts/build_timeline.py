@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Interleave each project's git commits with its published media → data/timeline/<id>.json.
 
-Placement, in priority order:
+A photo is shown under a commit only when you attach it explicitly, in priority order:
   1. pins.txt in the project's OneDrive publish/ folder: "<filename> <commit-sha>"
   2. a "Media: a.heic, b.mov" trailer in a commit message
-  3. by date: attached to the latest commit made at or before the photo's capture time
-     (photos older than the first commit go in a "Before first commit" group)
+Every other photo gets its own timeline entry, placed by capture date between the commits: consecutive photos
+taken on the same day form one entry. So a commit message is never shown as if it described a photo it doesn't.
+Captions (set on the OneDrive website) travel with each item from data/media.json.
+
+Entries, oldest first:  {"commit": {...}, "media": [attached]}  or  {"commit": null, "date": ISO, "media": [...]}
 
 File names in 1 and 2 are matched case-insensitively, the extension is optional, and close
 misspellings are accepted with a warning. Unmatched names are reported and ignored.
@@ -118,10 +121,26 @@ def resolver(names: list[str]):
 # ---------- build ----------
 
 def public_item(item: dict, pinned: bool) -> dict:
-    d = {k: v for k, v in item.items() if k not in ("size", "mtime")}
+    d = {k: v for k, v in item.items() if k not in ("size", "mtime", "hash")}
     if pinned:
         d["pinned"] = True
     return d
+
+
+def photo_groups(items: list[dict], commit_times: list[datetime]) -> list[dict]:
+    """Consecutive unattached photos taken on the same (local) day with no commit in between -> one entry."""
+    groups: list[dict] = []
+    for item in sorted(items, key=lambda i: utc(i["taken"])):
+        t, day = utc(item["taken"]), item["taken"][:10]
+        last = groups[-1] if groups else None
+        if (last and last["day"] == day
+                and not any(utc(last["media"][-1]["taken"]) < ct <= t for ct in commit_times)):
+            last["media"].append(public_item(item, False))
+        else:
+            groups.append({"commit": None, "date": item["taken"], "day": day, "media": [public_item(item, False)]})
+    for g in groups:
+        del g["day"]
+    return groups
 
 
 def build(project: dict, commits: list[dict] | None, media_entry: dict, repo: str) -> list[dict]:
@@ -129,19 +148,12 @@ def build(project: dict, commits: list[dict] | None, media_entry: dict, repo: st
     by_name = {i["name"]: i for i in items}
     resolve = resolver(list(by_name))
     pid = project["id"]
+    commits = sorted(commits or [], key=lambda c: utc(c["date"]))
 
-    if commits is None:  # no repo: group by day
-        days: dict[str, list] = {}
-        for i in items:
-            days.setdefault(i["taken"][:10], []).append(public_item(i, False))
-        return [{"commit": None, "label": d, "media": m} for d, m in sorted(days.items())]
-
-    commits = sorted(commits, key=lambda c: utc(c["date"]))
     entries = [{"commit": {"sha": c["sha"], "short": c["sha"][:7], "message": c["message"],
                            "date": utc(c["date"]).isoformat(),
                            "url": f"https://github.com/{repo}/commit/{c['sha']}"}, "media": []}
                for c in commits]
-    before = {"commit": None, "label": "Before first commit", "media": []}
 
     pinned: dict[str, int] = {}
     for idx, c in enumerate(commits):  # Media: trailers
@@ -162,16 +174,18 @@ def build(project: dict, commits: list[dict] | None, media_entry: dict, repo: st
         else:
             pinned[name] = idx
 
-    times = [utc(c["date"]) for c in commits]
+    loose = []
     for item in items:
         if item["name"] in pinned:
             entries[pinned[item["name"]]]["media"].append(public_item(item, True))
-            continue
-        t = utc(item["taken"])
-        idx = max((i for i, ct in enumerate(times) if ct <= t), default=None)
-        (before if idx is None else entries[idx])["media"].append(public_item(item, False))
+        else:
+            loose.append(item)
 
-    return ([before] if before["media"] else []) + entries
+    times = [utc(c["date"]) for c in commits]
+    groups = photo_groups(loose, times)
+    # Merge by time; a photo group taken at the same moment as a commit goes after it.
+    merged = [(t, 0, e) for t, e in zip(times, entries)] + [(utc(g["date"]), 1, g) for g in groups]
+    return [e for _, _, e in sorted(merged, key=lambda x: (x[0], x[1]))]
 
 
 def find_local_clone(root: Path, name: str) -> Path | None:

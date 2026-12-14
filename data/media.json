@@ -11,7 +11,8 @@
         "duration": 33.4,
         "taken": "2023-12-03T17:46:11-08:00",
         "size": 44869841,
-        "mtime": 1701859519
+        "mtime": 1701859519,
+        "hash": "28647c6802bdeca8e4a1d9cffb78c0017218267a"
       },
       {
         "name": "demo.mov",
@@ -23,7 +24,8 @@
         "duration": 118.6,
         "taken": "2023-12-04T04:16:39-08:00",
         "size": 130000675,
-        "mtime": 1701859305
+        "mtime": 1701859305,
+        "hash": "1043e9b4600167acb1eb93f69d72cf5aea62cd1e"
       }
     ],
     "pins": {}
@@ -38,7 +40,9 @@
         "h": 1600,
         "taken": "2023-10-23T07:11:19-07:00",
         "size": 2274182,
-        "mtime": 1712863967
+        "mtime": 1797229887,
+        "caption": "Summary of all breadboard circuits.",
+        "hash": "40cd6aa3ad326c80b971159daf63aa2f33dc5755"
       },
       {
         "name": "IMG_5586.HEIC",
@@ -48,7 +52,8 @@
         "h": 1600,
         "taken": "2023-10-23T07:11:31-07:00",
         "size": 2292236,
-        "mtime": 1712863968
+        "mtime": 1712863968,
+        "hash": "e7eb1f20a7565281c9190d5895c274bea26c56a2"
       },
       {
         "name": "IMG_5587.HEIC",
@@ -58,7 +63,8 @@
         "h": 1600,
         "taken": "2023-10-23T07:12:30-07:00",
         "size": 1942733,
-        "mtime": 1712863968
+        "mtime": 1712863968,
+        "hash": "02eadd1f18f46a5494c322f61607ae606599437e"
       },
       {
         "name": "IMG_5588.HEIC",
@@ -68,7 +74,8 @@
         "h": 1600,
         "taken": "2023-10-23T07:12:40-07:00",
         "size": 1377491,
-        "mtime": 1712863968
+        "mtime": 1712863968,
+        "hash": "c7f1c72a73e1ee9fe330d6f7d1af0e7f17b3781e"
       },
       {
         "name": "IMG_5589.HEIC",
@@ -78,7 +85,8 @@
         "h": 1600,
         "taken": "2023-10-23T07:12:47-07:00",
         "size": 1391793,
-        "mtime": 1712863968
+        "mtime": 1712863968,
+        "hash": "5ae333c609dcb2f6f3f9f99a9b4323f951ea4bd5"
       },
       {
         "name": "IMG_5591.HEIC",
@@ -88,7 +96,8 @@
         "h": 1600,
         "taken": "2023-10-23T07:13:12-07:00",
         "size": 1910223,
-        "mtime": 1712863968
+        "mtime": 1712863968,
+        "hash": "5478543b051017565c773fcd231e16d6ca6f2dc5"
       },
       {
         "name": "IMG_5764.HEIC",
@@ -98,7 +107,8 @@
         "h": 1200,
         "taken": "2023-11-05T10:53:02-08:00",
         "size": 2763727,
-        "mtime": 1712863968
+        "mtime": 1712863968,
+        "hash": "210c1023fc3072e725d6f558fefbfb0752cb1a41"
       },
       {
         "name": "IMG_5765.MOV",
@@ -110,7 +120,8 @@
         "duration": 10.1,
         "taken": "2023-11-05T10:53:12-08:00",
         "size": 11098609,
-        "mtime": 1712863968
+        "mtime": 1712863968,
+        "hash": "637debf48e89dab019f9b3a722d3ddb91d208ae2"
       },
       {
         "name": "IMG_5766.HEIC",
@@ -120,7 +131,8 @@
         "h": 1200,
         "taken": "2023-11-05T10:53:28-08:00",
         "size": 3067705,
-        "mtime": 1712863968
+        "mtime": 1712863968,
+        "hash": "d7b36acf050188278e25b7191fd3a8e65f3fd4f5"
       },
       {
         "name": "IMG_6555.HEIC",
@@ -130,7 +142,8 @@
         "h": 1600,
         "taken": "2023-11-27T23:43:54-08:00",
         "size": 1522214,
-        "mtime": 1712863968
+        "mtime": 1712863968,
+        "hash": "3e12a8ceacc7df5ab4780535de674bd1d99008c0"
       }
     ],
     "pins": {}
@@ -145,7 +158,8 @@
         "h": 1600,
         "taken": "2023-10-23T07:13:12-07:00",
         "size": 1910223,
-        "mtime": 1712863968
+        "mtime": 1712863968,
+        "hash": "5478543b051017565c773fcd231e16d6ca6f2dc5"
       },
       {
         "name": "IMG_5764.HEIC",
@@ -155,7 +169,8 @@
         "h": 1200,
         "taken": "2023-11-05T10:53:02-08:00",
         "size": 2763727,
-        "mtime": 1712863968
+        "mtime": 1712863968,
+        "hash": "210c1023fc3072e725d6f558fefbfb0752cb1a41"
       },
       {
         "name": "IMG_5765.MOV",
@@ -167,7 +182,8 @@
         "duration": 10.1,
         "taken": "2023-11-05T10:53:12-08:00",
         "size": 11098609,
-        "mtime": 1712863968
+        "mtime": 1712863968,
+        "hash": "637debf48e89dab019f9b3a722d3ddb91d208ae2"
       },
       {
         "name": "IMG_5766.HEIC",
@@ -177,236 +193,8 @@
         "h": 1200,
         "taken": "2023-11-05T10:53:28-08:00",
         "size": 3067705,
-        "mtime": 1712863968
-      }
-    ],
-    "pins": {}
-  },
-  "Thermistor": {
-    "items": [
-      {
-        "name": "BuildingCircuit.heic",
-        "type": "image",
-        "src": "media/thermistor/buildingcircuit-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-01-20T08:29:19-08:00",
-        "size": 1415567,
-        "mtime": 1712548057
-      },
-      {
-        "name": "Power&SafetySubCircuit.heic",
-        "type": "image",
-        "src": "media/thermistor/power-safetysubcircuit-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-01-20T12:16:17-08:00",
-        "size": 1670555,
-        "mtime": 1705781777
-      },
-      {
-        "name": "Inspiration.heic",
-        "type": "image",
-        "src": "media/thermistor/inspiration-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-01-20T16:00:42-08:00",
-        "size": 2471045,
-        "mtime": 1705795242
-      },
-      {
-        "name": "TestBenchPlant.heic",
-        "type": "image",
-        "src": "media/thermistor/testbenchplant-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-01-20T16:46:59-08:00",
-        "size": 2558799,
-        "mtime": 1705798019
-      },
-      {
-        "name": "Relay.heic",
-        "type": "image",
-        "src": "media/thermistor/relay-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-01-24T09:50:43-08:00",
-        "size": 1432979,
-        "mtime": 1712548057
-      },
-      {
-        "name": "UserInterface.heic",
-        "type": "image",
-        "src": "media/thermistor/userinterface-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-01-24T11:12:30-08:00",
-        "size": 1305072,
-        "mtime": 1712548057
-      },
-      {
-        "name": "ComparatorCircuit.heic",
-        "type": "image",
-        "src": "media/thermistor/comparatorcircuit-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-01-24T14:30:53-08:00",
-        "size": 1410110,
-        "mtime": 1712548057
-      },
-      {
-        "name": "Safety&PowerTestCircuit.jpg",
-        "type": "image",
-        "src": "media/thermistor/safety-powertestcircuit-jpg.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-02-06T19:21:11+00:00",
-        "size": 2068654,
-        "mtime": 1707247271
-      },
-      {
-        "name": "HardwareAnalogController.jpg",
-        "type": "image",
-        "src": "media/thermistor/hardwareanalogcontroller-jpg.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-02-07T20:11:11+00:00",
-        "size": 3593373,
-        "mtime": 1707336671
-      },
-      {
-        "name": "OverallCircuit.heic",
-        "type": "image",
-        "src": "media/thermistor/overallcircuit-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-02-09T14:30:19-08:00",
-        "size": 2350992,
-        "mtime": 1707517819
-      },
-      {
-        "name": "SensorSubcircuit.heic",
-        "type": "image",
-        "src": "media/thermistor/sensorsubcircuit-heic.jpg",
-        "w": 1600,
-        "h": 1200,
-        "taken": "2024-02-09T14:30:25-08:00",
-        "size": 1834804,
-        "mtime": 1707517825
-      },
-      {
-        "name": "HardwareStateMachineController.MOV",
-        "type": "video",
-        "src": "media/thermistor/hardwarestatemachinecontroller-mov.mp4",
-        "poster": "media/thermistor/hardwarestatemachinecontroller-mov.poster.jpg",
-        "w": 1280,
-        "h": 720,
-        "duration": 56.9,
-        "taken": "2024-02-17T17:06:38-08:00",
-        "size": 62604503,
-        "mtime": 1708218398
-      },
-      {
-        "name": "HardwareStateMachineDemo.MOV",
-        "type": "video",
-        "src": "media/thermistor/hardwarestatemachinedemo-mov.mp4",
-        "poster": "media/thermistor/hardwarestatemachinedemo-mov.poster.jpg",
-        "w": 720,
-        "h": 1280,
-        "duration": 40.0,
-        "taken": "2024-02-17T18:15:32-08:00",
-        "size": 44176650,
-        "mtime": 1708222532
-      },
-      {
-        "name": "HardwareAnalogController.heic",
-        "type": "image",
-        "src": "media/thermistor/hardwareanalogcontroller-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-03-05T14:20:38-08:00",
-        "size": 2112892,
-        "mtime": 1709677238
-      },
-      {
-        "name": "OverallSystem.heic",
-        "type": "image",
-        "src": "media/thermistor/overallsystem-heic.jpg",
-        "w": 1600,
-        "h": 1200,
-        "taken": "2024-03-09T12:07:04-08:00",
-        "size": 2512202,
-        "mtime": 1712548659
-      },
-      {
-        "name": "HardwareStatemachineCircuit.heic",
-        "type": "image",
-        "src": "media/thermistor/hardwarestatemachinecircuit-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-03-09T12:07:11-08:00",
-        "size": 2363959,
-        "mtime": 1710014831
-      },
-      {
-        "name": "SafetySubcircuit.heic",
-        "type": "image",
-        "src": "media/thermistor/safetysubcircuit-heic.jpg",
-        "w": 1200,
-        "h": 1600,
-        "taken": "2024-03-09T12:07:19-08:00",
-        "size": 1503443,
-        "mtime": 1710014839
-      },
-      {
-        "name": "SensorSubcircuit2.heic",
-        "type": "image",
-        "src": "media/thermistor/sensorsubcircuit2-heic.jpg",
-        "w": 1600,
-        "h": 1200,
-        "taken": "2024-03-09T12:07:26-08:00",
-        "size": 2081734,
-        "mtime": 1710014846
-      },
-      {
-        "name": "ActuatorSubcircuit.heic",
-        "type": "image",
-        "src": "media/thermistor/actuatorsubcircuit-heic.jpg",
-        "w": 1600,
-        "h": 1200,
-        "taken": "2024-03-09T12:07:37-08:00",
-        "size": 1515951,
-        "mtime": 1710014857
-      },
-      {
-        "name": "SafetySubcircuit2.heic",
-        "type": "image",
-        "src": "media/thermistor/safetysubcircuit2-heic.jpg",
-        "w": 1600,
-        "h": 1200,
-        "taken": "2024-03-09T12:07:45-08:00",
-        "size": 1438188,
-        "mtime": 1710014865
-      },
-      {
-        "name": "HardwareStateMachineController2.heic",
-        "type": "image",
-        "src": "media/thermistor/hardwarestatemachinecontroller2-heic.jpg",
-        "w": 1600,
-        "h": 1200,
-        "taken": "2024-03-09T12:07:48-08:00",
-        "size": 1740671,
-        "mtime": 1710014868
-      },
-      {
-        "name": "HardwareStateMachineController.heic",
-        "type": "image",
-        "src": "media/thermistor/hardwarestatemachinecontroller-heic.jpg",
-        "w": 1600,
-        "h": 1200,
-        "taken": "2024-03-09T12:07:55-08:00",
-        "size": 1834490,
-        "mtime": 1710014875
+        "mtime": 1712863968,
+        "hash": "d7b36acf050188278e25b7191fd3a8e65f3fd4f5"
       }
     ],
     "pins": {}
@@ -421,7 +209,8 @@
         "h": 1200,
         "taken": "2024-02-28T12:27:53-08:00",
         "size": 832965,
-        "mtime": 1709152073
+        "mtime": 1709152073,
+        "hash": "9c8afcc676db9c9bcf34420fbe0cdbef243a0ba7"
       },
       {
         "name": "TestBenchTopView.heic",
@@ -431,7 +220,8 @@
         "h": 1200,
         "taken": "2024-02-28T12:28:01-08:00",
         "size": 2546633,
-        "mtime": 1709152081
+        "mtime": 1709152081,
+        "hash": "5a7cdaed4d1b3b1f7c7c2b5fdb1cb7a334cb3afd"
       },
       {
         "name": "TestBenchCloseUp.heic",
@@ -441,7 +231,8 @@
         "h": 1200,
         "taken": "2024-02-28T12:28:29-08:00",
         "size": 1361296,
-        "mtime": 1709152109
+        "mtime": 1709152109,
+        "hash": "ad58de41b1ebc82d4b9edf26c7a6ad57b42c7238"
       },
       {
         "name": "TestBenchSideView.heic",
@@ -451,7 +242,8 @@
         "h": 1200,
         "taken": "2024-02-28T12:28:39-08:00",
         "size": 1869677,
-        "mtime": 1709152119
+        "mtime": 1709152119,
+        "hash": "509f494f24337c6a352f8694b764a40fcc7c142e"
       },
       {
         "name": "TestBenchTopView2.heic",
@@ -461,7 +253,8 @@
         "h": 1200,
         "taken": "2024-02-28T12:28:45-08:00",
         "size": 910362,
-        "mtime": 1709152125
+        "mtime": 1709152125,
+        "hash": "da1ce480ab11cf0953255857992de7061f88840f"
       },
       {
         "name": "TestBenchAngledView.heic",
@@ -471,7 +264,8 @@
         "h": 1200,
         "taken": "2024-02-28T12:29:05-08:00",
         "size": 891132,
-        "mtime": 1709152145
+        "mtime": 1709152145,
+        "hash": "6202cfd2e326ffbe73eda1b36ebd3073cdc1fee5"
       },
       {
         "name": "BeamAssembly.heic",
@@ -481,7 +275,8 @@
         "h": 1600,
         "taken": "2024-03-05T14:12:47-08:00",
         "size": 1873139,
-        "mtime": 1709676767
+        "mtime": 1709676767,
+        "hash": "78be21268793b97e72cc1c80f981de91f0c68bda"
       },
       {
         "name": "BeamAcryllicAssembly2.heic",
@@ -491,7 +286,8 @@
         "h": 1600,
         "taken": "2024-03-05T14:12:50-08:00",
         "size": 1926512,
-        "mtime": 1709676770
+        "mtime": 1709676770,
+        "hash": "28adfc4fe77666764c351288ff65ecf58edd4645"
       },
       {
         "name": "BeamVersion1.heic",
@@ -501,7 +297,8 @@
         "h": 1200,
         "taken": "2024-03-06T11:47:56-08:00",
         "size": 1124901,
-        "mtime": 1709754476
+        "mtime": 1709754476,
+        "hash": "c1f289c674e61caeb1638a44c2fc06b94d3df662"
       },
       {
         "name": "BeamElectronics.heic",
@@ -511,7 +308,8 @@
         "h": 1200,
         "taken": "2024-03-06T11:48:04-08:00",
         "size": 1921728,
-        "mtime": 1709754484
+        "mtime": 1709754484,
+        "hash": "f49ba78aac0a10b0b54f3d6ab5813a7601b500ea"
       },
       {
         "name": "BeamElectronicsTop.heic",
@@ -521,7 +319,8 @@
         "h": 1600,
         "taken": "2024-03-06T11:48:14-08:00",
         "size": 1233303,
-        "mtime": 1709754494
+        "mtime": 1709754494,
+        "hash": "2bf3e428f5918da5cd7ba39bfe4d3daeaba0fd7d"
       },
       {
         "name": "BeamVersion1Functionality.MOV",
@@ -533,7 +332,8 @@
         "duration": 162.6,
         "taken": "2024-03-06T13:55:46-08:00",
         "size": 179724151,
-        "mtime": 1709762146
+        "mtime": 1709762146,
+        "hash": "3e1ac59c0cdb9a02a84cd1234d03ec7dc72a65ea"
       },
       {
         "name": "BallOnBeamArduinoConnections.heic",
@@ -543,7 +343,8 @@
         "h": 1600,
         "taken": "2024-03-06T14:05:15-08:00",
         "size": 1970933,
-        "mtime": 1709762715
+        "mtime": 1709762715,
+        "hash": "9bf958af789a0e023e71e398d1cd1b49fd2f8117"
       },
       {
         "name": "BallOnBeamArduinoConnections2.heic",
@@ -553,7 +354,8 @@
         "h": 1600,
         "taken": "2024-03-06T14:05:19-08:00",
         "size": 1301737,
-        "mtime": 1709762719
+        "mtime": 1709762719,
+        "hash": "f834bf4176060c54753de036ec89b459d3646480"
       },
       {
         "name": "Electronics.heic",
@@ -563,7 +365,8 @@
         "h": 1600,
         "taken": "2024-03-06T14:07:27-08:00",
         "size": 1869000,
-        "mtime": 1709762847
+        "mtime": 1709762847,
+        "hash": "075e54ac021a9c99d591098a095b7c77f1f28e07"
       },
       {
         "name": "Electronics2.heic",
@@ -573,7 +376,8 @@
         "h": 1600,
         "taken": "2024-03-06T14:07:38-08:00",
         "size": 2001630,
-        "mtime": 1709762858
+        "mtime": 1709762858,
+        "hash": "6b5de7e5b6782d5525b2ac9a6865ca7ad78d8dee"
       },
       {
         "name": "LotsOfAmazonPackages.heic",
@@ -583,7 +387,8 @@
         "h": 1600,
         "taken": "2024-03-08T21:50:05-08:00",
         "size": 2188273,
-        "mtime": 1709963405
+        "mtime": 1709963405,
+        "hash": "aef55b4493028a9811e1ca919f1e9054dc21fdab"
       },
       {
         "name": "BallOnBeamUserInterface.heic",
@@ -593,7 +398,8 @@
         "h": 1200,
         "taken": "2024-03-09T16:18:08-08:00",
         "size": 1696928,
-        "mtime": 1710029888
+        "mtime": 1710029888,
+        "hash": "97459ca787d8e93fb2e15300713e0e8aad6e9847"
       },
       {
         "name": "BallOnBeamVersion2.heic",
@@ -603,7 +409,8 @@
         "h": 1600,
         "taken": "2024-03-09T19:19:16-08:00",
         "size": 1979833,
-        "mtime": 1710040756
+        "mtime": 1710040756,
+        "hash": "a77b7423e79ac354317fe8c6ff859e7cc9a5eae8"
       },
       {
         "name": "SolderingESC.heic",
@@ -613,7 +420,8 @@
         "h": 1200,
         "taken": "2024-03-12T10:46:13-07:00",
         "size": 2541703,
-        "mtime": 1710265573
+        "mtime": 1710265573,
+        "hash": "e75c7af1196b4fbd44589f6d452d4af863c88dc7"
       },
       {
         "name": "FlightTest.mp4",
@@ -625,7 +433,8 @@
         "duration": 15.6,
         "taken": "2024-03-12T18:50:09+00:00",
         "size": 12212058,
-        "mtime": 1710269409
+        "mtime": 1710269409,
+        "hash": "a1c5c488ca5ff21aa1633ede36d2bf380c007e70"
       },
       {
         "name": "FunctionalityTest_Ver3.MOV",
@@ -637,7 +446,8 @@
         "duration": 119.2,
         "taken": "2024-03-12T18:49:00-07:00",
         "size": 131511241,
-        "mtime": 1710294540
+        "mtime": 1710294540,
+        "hash": "81417f45687ea6a2fb61d625ef5bb1c05f8981ee"
       },
       {
         "name": "BallOnBeam-Version4.heic",
@@ -647,7 +457,8 @@
         "h": 1600,
         "taken": "2024-03-17T16:39:17-07:00",
         "size": 1776511,
-        "mtime": 1710957481
+        "mtime": 1710957481,
+        "hash": "02876c52a24e1d8affbabf17df352895222e5569"
       },
       {
         "name": "BallOnBeamArduinoConnections3.heic",
@@ -657,7 +468,8 @@
         "h": 1600,
         "taken": "2024-03-18T15:06:00-07:00",
         "size": 715181,
-        "mtime": 1710799560
+        "mtime": 1710799560,
+        "hash": "d1ae563ecf9b78f1662b090d7728c6be715e94ba"
       },
       {
         "name": "ChargingLipoBatteries.heic",
@@ -667,7 +479,8 @@
         "h": 1600,
         "taken": "2024-03-18T15:25:25-07:00",
         "size": 1945101,
-        "mtime": 1710800725
+        "mtime": 1710800725,
+        "hash": "09bddfd91e4f3770004995d28776be333bace822"
       },
       {
         "name": "Version4-FuncTest-7.MOV",
@@ -679,7 +492,8 @@
         "duration": 15.0,
         "taken": "2024-03-19T12:29:02-07:00",
         "size": 16404023,
-        "mtime": 1710957480
+        "mtime": 1710957480,
+        "hash": "08e4c59d2576ed481647ef8229c5b2b696bed6e2"
       },
       {
         "name": "Version4-FuncTest-16.MOV",
@@ -691,7 +505,8 @@
         "duration": 64.0,
         "taken": "2024-03-19T12:29:18-07:00",
         "size": 69658432,
-        "mtime": 1710957480
+        "mtime": 1710957480,
+        "hash": "657dfc90f8e07434fd3984f502e2cc913d527c96"
       },
       {
         "name": "Version4-FuncTest-12.MOV",
@@ -703,7 +518,8 @@
         "duration": 23.4,
         "taken": "2024-03-19T12:31:16-07:00",
         "size": 24464064,
-        "mtime": 1710957480
+        "mtime": 1710957480,
+        "hash": "37ce3087870e10a3799948afe49de3153a44bdc4"
       },
       {
         "name": "Version4-FuncTest-11.MOV",
@@ -715,7 +531,8 @@
         "duration": 80.0,
         "taken": "2024-03-19T12:31:41-07:00",
         "size": 86631781,
-        "mtime": 1710957480
+        "mtime": 1710957480,
+        "hash": "81ccdd30d3d605840f4a506a41618936d75e3197"
       },
       {
         "name": "Version4-FuncTest-14.MOV",
@@ -727,7 +544,8 @@
         "duration": 67.2,
         "taken": "2024-03-19T12:33:09-07:00",
         "size": 72799575,
-        "mtime": 1710957480
+        "mtime": 1710957480,
+        "hash": "58b7078daf43f355f9053318047c96422d43917b"
       },
       {
         "name": "Version4-FuncTest-2.heic",
@@ -737,7 +555,8 @@
         "h": 1200,
         "taken": "2024-03-19T12:34:28-07:00",
         "size": 1774610,
-        "mtime": 1710957480
+        "mtime": 1710957480,
+        "hash": "ab16de87738d037ccaa0df5f7b995eb13143a9e5"
       },
       {
         "name": "BallOnBeam-TopView-Angled.heic",
@@ -747,7 +566,8 @@
         "h": 1200,
         "taken": "2024-03-19T12:34:35-07:00",
         "size": 1999861,
-        "mtime": 1710957480
+        "mtime": 1710957480,
+        "hash": "a669e892f16e401dc777e2a11254187bbc369633"
       },
       {
         "name": "BallOnBeam-Version4-Top-3.heic",
@@ -757,7 +577,8 @@
         "h": 1200,
         "taken": "2024-03-19T12:34:43-07:00",
         "size": 2257572,
-        "mtime": 1710957480
+        "mtime": 1710957480,
+        "hash": "d0842b254b368db987a23dfcc1d317197007e249"
       },
       {
         "name": "Version4-FuncTest-Top-2.MOV",
@@ -769,7 +590,8 @@
         "duration": 81.7,
         "taken": "2024-03-19T12:35:42-07:00",
         "size": 89968332,
-        "mtime": 1710957480
+        "mtime": 1710957480,
+        "hash": "e1186e9594f902cf755742046326954c38a5b104"
       },
       {
         "name": "Version4-FuncTest-Top-1.MOV",
@@ -781,7 +603,8 @@
         "duration": 19.7,
         "taken": "2024-03-19T12:38:59-07:00",
         "size": 21760151,
-        "mtime": 1710957480
+        "mtime": 1710957480,
+        "hash": "0c6c2e4e52901a22d0bcb5aca346f9847f1de7b1"
       },
       {
         "name": "BallOnBeam-Version4-Front-2.heic",
@@ -791,7 +614,8 @@
         "h": 1200,
         "taken": "2024-03-19T12:48:31-07:00",
         "size": 1737061,
-        "mtime": 1710957480
+        "mtime": 1710957480,
+        "hash": "6eb7aa054a79c38eddfcb8122ef380eaf94cf8d1"
       },
       {
         "name": "Version4-FuncTest-5.MOV",
@@ -803,7 +627,8 @@
         "duration": 71.6,
         "taken": "2024-03-19T12:48:33-07:00",
         "size": 76495013,
-        "mtime": 1710957480
+        "mtime": 1710957480,
+        "hash": "6d993fea92113d95e91d67adb42627d521ff23d9"
       },
       {
         "name": "Version4-FuncTest-15.MOV",
@@ -815,7 +640,8 @@
         "duration": 115.8,
         "taken": "2024-03-19T12:49:47-07:00",
         "size": 126682721,
-        "mtime": 1710957479
+        "mtime": 1710957479,
+        "hash": "63408dc0c5ee7451c4b927887860b9fad4c530d0"
       },
       {
         "name": "Version4-FuncTest-4MOV.MOV",
@@ -827,7 +653,8 @@
         "duration": 9.2,
         "taken": "2024-03-19T12:52:20-07:00",
         "size": 10155715,
-        "mtime": 1710957479
+        "mtime": 1710957479,
+        "hash": "3617692498075447025d763e9c862a98399ff0f0"
       },
       {
         "name": "Version4-FuncTest-9.MOV",
@@ -839,7 +666,8 @@
         "duration": 73.2,
         "taken": "2024-03-19T12:52:44-07:00",
         "size": 80185278,
-        "mtime": 1710957479
+        "mtime": 1710957479,
+        "hash": "23f16e2dc6118f9d821a13805af4f4a80081634b"
       },
       {
         "name": "Version4-FuncTest-10.mov",
@@ -851,7 +679,8 @@
         "duration": 206.4,
         "taken": "2024-03-19T12:54:21-07:00",
         "size": 224953444,
-        "mtime": 1710957479
+        "mtime": 1710957479,
+        "hash": "3e87cb4824e9179b7667821c933db1d121f04afd"
       },
       {
         "name": "Version4-FuncTest-6.MOV",
@@ -863,7 +692,8 @@
         "duration": 79.5,
         "taken": "2024-03-19T12:59:58-07:00",
         "size": 87076159,
-        "mtime": 1710957479
+        "mtime": 1710957479,
+        "hash": "7aee059becb1178912a1a4b12b0ac7465fd5443f"
       },
       {
         "name": "Version4-FuncTest-1.MOV",
@@ -875,7 +705,8 @@
         "duration": 115.5,
         "taken": "2024-03-19T13:01:51-07:00",
         "size": 126630412,
-        "mtime": 1710957479
+        "mtime": 1710957479,
+        "hash": "74982cb0dd020c98538be0995d55413e066f4412"
       },
       {
         "name": "Version4-FuncTest-8.MOV",
@@ -887,7 +718,8 @@
         "duration": 59.1,
         "taken": "2024-03-19T13:04:02-07:00",
         "size": 63931770,
-        "mtime": 1710957479
+        "mtime": 1710957479,
+        "hash": "11e1a64914768513f2a776fcc164c894bf023892"
       },
       {
         "name": "Version4-FuncTest-13.MOV",
@@ -899,7 +731,8 @@
         "duration": 112.7,
         "taken": "2024-03-19T13:05:08-07:00",
         "size": 123592449,
-        "mtime": 1710957479
+        "mtime": 1710957479,
+        "hash": "52284606d3f0bee2e94569a1de76aca5a2861178"
       },
       {
         "name": "Version4-FuncTest-3.MOV",
@@ -911,7 +744,8 @@
         "duration": 96.8,
         "taken": "2024-03-19T13:09:49-07:00",
         "size": 105128933,
-        "mtime": 1710957479
+        "mtime": 1710957479,
+        "hash": "4dc4a888cb160f1128ec95b998feb98e5539474d"
       },
       {
         "name": "Version4-FuncTest-17.MOV",
@@ -923,7 +757,259 @@
         "duration": 196.7,
         "taken": "2024-03-19T13:12:14-07:00",
         "size": 214397450,
-        "mtime": 1710957479
+        "mtime": 1710957479,
+        "hash": "e278979a80606bd82d255878148aab35cd4d5c06"
+      }
+    ],
+    "pins": {}
+  },
+  "thermistor": {
+    "items": [
+      {
+        "name": "BuildingCircuit.heic",
+        "type": "image",
+        "src": "media/thermistor/buildingcircuit-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-01-20T08:29:19-08:00",
+        "size": 1415567,
+        "mtime": 1712548057,
+        "hash": "37cd251ec79fec999f4cf62248641ba9c87845f2"
+      },
+      {
+        "name": "Power&SafetySubCircuit.heic",
+        "type": "image",
+        "src": "media/thermistor/power-safetysubcircuit-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-01-20T12:16:17-08:00",
+        "size": 1670555,
+        "mtime": 1705781777,
+        "hash": "827c7837eb46d6bd68867b507cb98bbd60aa7b78"
+      },
+      {
+        "name": "Inspiration.heic",
+        "type": "image",
+        "src": "media/thermistor/inspiration-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-01-20T16:00:42-08:00",
+        "size": 2471045,
+        "mtime": 1705795242,
+        "hash": "68cbf2715160027e34b0d2985ddbacb1aad38ce1"
+      },
+      {
+        "name": "TestBenchPlant.heic",
+        "type": "image",
+        "src": "media/thermistor/testbenchplant-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-01-20T16:46:59-08:00",
+        "size": 2558799,
+        "mtime": 1705798019,
+        "hash": "d1b3286395b57bd8542385d568e329462952d242"
+      },
+      {
+        "name": "Relay.heic",
+        "type": "image",
+        "src": "media/thermistor/relay-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-01-24T09:50:43-08:00",
+        "size": 1432979,
+        "mtime": 1712548057,
+        "hash": "b9f262bbd705bf23101389e02cd6117dd3dad2e3"
+      },
+      {
+        "name": "UserInterface.heic",
+        "type": "image",
+        "src": "media/thermistor/userinterface-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-01-24T11:12:30-08:00",
+        "size": 1305072,
+        "mtime": 1712548057,
+        "hash": "b2cc16de0658f990fe0b70f37045ee6e445b15b6"
+      },
+      {
+        "name": "ComparatorCircuit.heic",
+        "type": "image",
+        "src": "media/thermistor/comparatorcircuit-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-01-24T14:30:53-08:00",
+        "size": 1410110,
+        "mtime": 1712548057,
+        "hash": "233388d9125c37e09b44b4e20d35a1326dfe9961"
+      },
+      {
+        "name": "Safety&PowerTestCircuit.jpg",
+        "type": "image",
+        "src": "media/thermistor/safety-powertestcircuit-jpg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-02-06T19:21:11+00:00",
+        "size": 2068654,
+        "mtime": 1707247271,
+        "hash": "57df44e2c043aee8a777b095c77527a76b0bb9a8"
+      },
+      {
+        "name": "HardwareAnalogController.jpg",
+        "type": "image",
+        "src": "media/thermistor/hardwareanalogcontroller-jpg.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-02-07T20:11:11+00:00",
+        "size": 3593373,
+        "mtime": 1707336671,
+        "hash": "552a69d40a8ed2f6b01231eb5fc2bbe6f7822e23"
+      },
+      {
+        "name": "OverallCircuit.heic",
+        "type": "image",
+        "src": "media/thermistor/overallcircuit-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-02-09T14:30:19-08:00",
+        "size": 2350992,
+        "mtime": 1707517819,
+        "hash": "8c9fba8848edf2ee93f6628c75867b7e26a9cdae"
+      },
+      {
+        "name": "SensorSubcircuit.heic",
+        "type": "image",
+        "src": "media/thermistor/sensorsubcircuit-heic.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-02-09T14:30:25-08:00",
+        "size": 1834804,
+        "mtime": 1707517825,
+        "hash": "3036cfc7801e2301bc6083a1d4668486852d9bf8"
+      },
+      {
+        "name": "HardwareStateMachineController.MOV",
+        "type": "video",
+        "src": "media/thermistor/hardwarestatemachinecontroller-mov.mp4",
+        "poster": "media/thermistor/hardwarestatemachinecontroller-mov.poster.jpg",
+        "w": 1280,
+        "h": 720,
+        "duration": 56.9,
+        "taken": "2024-02-17T17:06:38-08:00",
+        "size": 62604503,
+        "mtime": 1708218398,
+        "hash": "d5e13e9cb4ceef3c7b3e6030713b942aa21960da"
+      },
+      {
+        "name": "HardwareStateMachineDemo.MOV",
+        "type": "video",
+        "src": "media/thermistor/hardwarestatemachinedemo-mov.mp4",
+        "poster": "media/thermistor/hardwarestatemachinedemo-mov.poster.jpg",
+        "w": 720,
+        "h": 1280,
+        "duration": 40.0,
+        "taken": "2024-02-17T18:15:32-08:00",
+        "size": 44176650,
+        "mtime": 1708222532,
+        "hash": "d5c20327ab0407c5ac1ac598f3bfd7bd53bf62c1"
+      },
+      {
+        "name": "HardwareAnalogController.heic",
+        "type": "image",
+        "src": "media/thermistor/hardwareanalogcontroller-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-03-05T14:20:38-08:00",
+        "size": 2112892,
+        "mtime": 1709677238,
+        "hash": "b5afeeb8b1b4ec64ce58f25467f0cfad75a3696a"
+      },
+      {
+        "name": "OverallSystem.heic",
+        "type": "image",
+        "src": "media/thermistor/overallsystem-heic.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-03-09T12:07:04-08:00",
+        "size": 2512202,
+        "mtime": 1712548659,
+        "hash": "ed33267ab6e539ae5dce76c4dd51f2e932ff3180"
+      },
+      {
+        "name": "HardwareStatemachineCircuit.heic",
+        "type": "image",
+        "src": "media/thermistor/hardwarestatemachinecircuit-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-03-09T12:07:11-08:00",
+        "size": 2363959,
+        "mtime": 1710014831,
+        "hash": "c342ad3fab4aa8e4f2d710c8efc7ac85bb247d55"
+      },
+      {
+        "name": "SafetySubcircuit.heic",
+        "type": "image",
+        "src": "media/thermistor/safetysubcircuit-heic.jpg",
+        "w": 1200,
+        "h": 1600,
+        "taken": "2024-03-09T12:07:19-08:00",
+        "size": 1503443,
+        "mtime": 1710014839,
+        "hash": "b6d74b4e96188959a0c38b456b5c98c4c4cf2fa7"
+      },
+      {
+        "name": "SensorSubcircuit2.heic",
+        "type": "image",
+        "src": "media/thermistor/sensorsubcircuit2-heic.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-03-09T12:07:26-08:00",
+        "size": 2081734,
+        "mtime": 1710014846,
+        "hash": "25735004669bfda1251bae862c6f20a7f219aac9"
+      },
+      {
+        "name": "ActuatorSubcircuit.heic",
+        "type": "image",
+        "src": "media/thermistor/actuatorsubcircuit-heic.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-03-09T12:07:37-08:00",
+        "size": 1515951,
+        "mtime": 1710014857,
+        "hash": "d517ed83553add0c533c10797b41c208226d2742"
+      },
+      {
+        "name": "SafetySubcircuit2.heic",
+        "type": "image",
+        "src": "media/thermistor/safetysubcircuit2-heic.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-03-09T12:07:45-08:00",
+        "size": 1438188,
+        "mtime": 1710014865,
+        "hash": "bef6a6a9664f2432a739ae45a6d7bcfc35e66033"
+      },
+      {
+        "name": "HardwareStateMachineController2.heic",
+        "type": "image",
+        "src": "media/thermistor/hardwarestatemachinecontroller2-heic.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-03-09T12:07:48-08:00",
+        "size": 1740671,
+        "mtime": 1710014868,
+        "hash": "9c8906159edf151693880bc0446a17cc611d52df"
+      },
+      {
+        "name": "HardwareStateMachineController.heic",
+        "type": "image",
+        "src": "media/thermistor/hardwarestatemachinecontroller-heic.jpg",
+        "w": 1600,
+        "h": 1200,
+        "taken": "2024-03-09T12:07:55-08:00",
+        "size": 1834490,
+        "mtime": 1710014875,
+        "hash": "4845910bd7177ddd80864aed70614a4ad8a3456d"
       }
     ],
     "pins": {}
