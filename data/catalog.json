@@ -87,6 +87,20 @@
       "updated": "2026-12-14T04:58:15+00:00"
     },
     {
+      "id": "time-capsule",
+      "title": "Audio Time Capsule",
+      "blurb": "A handheld music box that plays personal recorded messages, showing the date each one was recorded, plus a short playlist of songs. Arduino Nano firmware and a custom KiCad circuit board.",
+      "tags": [
+        "embedded",
+        "arduino",
+        "kicad",
+        "audio"
+      ],
+      "repo": "pedrigalchristian/time-capsule",
+      "media": "time-capsule",
+      "updated": "2026-12-14T04:54:03+00:00"
+    },
+    {
       "id": "nba-beg-ml",
       "media": "nba-beg-ml",
       "repo": "pedrigalchristian/nba-beg-ml",
@@ -168,20 +182,6 @@
       "media": "",
       "featured": false,
       "youtube": [],
-      "updated": ""
-    },
-    {
-      "id": "time-capsule",
-      "title": "Audio Time Capsule",
-      "blurb": "A handheld music box that plays personal recorded messages, showing the date each one was recorded, plus a short playlist of songs. Arduino Nano firmware and a custom KiCad circuit board.",
-      "tags": [
-        "embedded",
-        "arduino",
-        "kicad",
-        "audio"
-      ],
-      "repo": "pedrigalchristian/time-capsule",
-      "media": "time-capsule",
       "updated": ""
     }
   ]
