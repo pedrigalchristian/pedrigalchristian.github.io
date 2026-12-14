@@ -17,7 +17,7 @@
       ],
       "repo": "pedrigalchristian/thermistor",
       "demo": "",
-      "media": "Thermistor",
+      "media": "thermistor",
       "featured": true,
       "youtube": [],
       "updated": "2026-12-13T02:32:50-08:00"
@@ -41,14 +41,17 @@
       "id": "3d-pacman",
       "blurb": "A gamified mechatronics project: drive a car around a map to \"collect\" LEDs.",
       "tags": [
-        "mechatronics",
-        "embedded"
+        "embedded",
+        "arduino",
+        "esp32",
+        "bluetooth"
       ],
       "repo": "pedrigalchristian/3d-pacman",
       "demo": "",
       "media": "3d-pacman",
-      "featured": false,
+      "featured": true,
       "youtube": [],
+      "title": "3D Pacman",
       "updated": "2023-12-04T04:16:39-08:00"
     },
     {
