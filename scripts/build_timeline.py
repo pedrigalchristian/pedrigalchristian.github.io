@@ -174,6 +174,16 @@ def build(project: dict, commits: list[dict] | None, media_entry: dict, repo: st
     return ([before] if before["media"] else []) + entries
 
 
+def find_local_clone(root: Path, name: str) -> Path | None:
+    """Look for <root>/<name> or one level down (e.g. ~/Dev/public/<name>)."""
+    root = root.expanduser()
+    subdirs = [d / name for d in sorted(root.iterdir()) if d.is_dir() and not d.name.startswith(".")]
+    for cand in [root / name, *subdirs]:
+        if (cand / ".git").is_dir():  # a full clone, not a worktree
+            return cand
+    return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--local-repos", type=Path, help="folder of local clones (e.g. ~/Dev); used instead of the API when a matching clone exists")
@@ -193,7 +203,7 @@ def main() -> int:
         media_entry = media.get(p.get("media") or "", {})
         commits = None
         if repo:
-            local = args.local_repos.expanduser() / repo.split("/")[1] if args.local_repos else None
+            local = find_local_clone(args.local_repos, repo.split("/")[1]) if args.local_repos else None
             try:
                 if not args.offline:
                     repos[repo] = repo_info(repo)
