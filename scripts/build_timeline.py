@@ -157,7 +157,7 @@ def catalog(site: dict, media: dict, gh: dict[str, dict]) -> list[dict]:
         if folder:
             used.add(folder.lower())
             p["media"] = folder
-            p.update(media[folder].get("about", {}))   # about.txt (phone-editable) wins
+            p.update(media[folder].get("about", {}))   # about.md (phone-editable) wins
         if not p.get("hidden"):
             out.append(p)
 
