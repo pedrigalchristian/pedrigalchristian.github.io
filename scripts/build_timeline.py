@@ -15,7 +15,7 @@ misspellings are accepted with a warning. Unmatched names are reported and ignor
 
 Also writes data/catalog.json, the full project list the site shows: one project per OneDrive project folder
 (every <Project>/publish/ in data/media.json), joined to your public GitHub repo of the same name for its
-description and topics, plus any extra projects listed in data/projects.json. A folder's publish/about.txt (title,
+description and topics, plus any extra projects listed in data/projects.json. A folder's publish/about.md (title,
 tags, featured, hidden, description; see build_media.py) wins over everything. Entries in data/projects.json
 override what's discovered (title, blurb, tags, featured, youtube, ...) and match a folder by "media" or by
 repo name; "hidden": true leaves a folder off the site.

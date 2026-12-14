@@ -30,15 +30,16 @@ Tile order: featured, then projects with photos, then most recent commit or phot
 - **New project:** in the OneDrive app, create `OneDrivePictures/Projects/<name>/publish/`. Its tile appears on the
   next daily build, or right away if you start one from the GitHub app: *Actions → Build & deploy site → Run
   workflow*. A folder named like one of your public repos is joined to that repo automatically.
-- **Tile text:** add or edit `publish/about.txt` in that folder (dev-sync puts a template in the folders it makes).
-  It wins over everything else:
+- **Tile text:** add or edit `publish/about.md` in that folder (the OneDrive iPhone app can create `.md` files;
+  dev-sync puts a template in the folders it makes, and `about.txt` works too). It wins over everything else:
   ```
-  title: Audio Time Capsule
+  title: Audio Time Capsule          ← or a "# Audio Time Capsule" heading
   tags: embedded, arduino, audio
   featured: yes
   A handheld music box that plays personal recorded messages...   ← any other line is description
   ```
-  `hidden: yes` takes the tile off the site.
+  `hidden: yes` takes the tile off the site. Other headings and `<!-- comments -->` are ignored; Markdown
+  bullets, **bold** and [links](url) show as plain text.
 - **Photos and captions:** drop them in `publish/`; add captions on onedrive.live.com.
 
 ## Day-to-day workflow

@@ -43,8 +43,8 @@ IMAGE_EXT = {".heic", ".heif", ".jpg", ".jpeg", ".png", ".webp", ".gif", ".tif",
 VIDEO_EXT = {".mov", ".mp4", ".m4v", ".webm", ".avi", ".mkv"}
 PUBLISH_DIR = "publish"
 PINS_FILE = "pins.txt"
-ABOUT_FILE = "about.txt"   # optional tile text, editable from the OneDrive phone app
-TEXT_FILES = {PINS_FILE, ABOUT_FILE}
+ABOUT_FILES = ("about.md", "about.txt")   # optional tile text; the OneDrive iPhone app creates .md files
+TEXT_FILES = {PINS_FILE, *ABOUT_FILES}
 IMG_MAX = 1600
 VID_MAX = 1280
 
@@ -189,21 +189,31 @@ def read_pins(path: Path) -> dict[str, str]:
 
 
 def read_about(path: Path) -> dict:
-    """about.txt -> tile fields. Lines "title:", "tags:" (comma-separated), "featured:" / "hidden:" (yes/no) and
-    "description:" are fields; any other line is more description. Lines starting with # are ignored.
+    """about.md (or about.txt) -> tile fields.
 
-        title: Audio Time Capsule
-        tags: embedded, arduino, audio
-        A handheld music box that plays personal recorded messages...
+        title: Audio Time Capsule          (or a "# Audio Time Capsule" heading)
+        tags: embedded, arduino, audio     (comma-separated)
+        featured: yes                      (yes/no; hidden: yes takes the tile off the site)
+        Any other line is description; Markdown bullets, **bold**, `code` and [links](url) become plain text.
+
+    <!-- HTML comments --> are ignored, and in about.txt so are lines starting with #.
     """
     if not path.is_file():
         return {}
+    text = re.sub(r"<!--.*?-->", "", path.read_text(errors="replace"), flags=re.S)
+    markdown = path.suffix.lower() == ".md"
     about: dict = {}
     desc: list[str] = []
-    for raw in path.read_text(errors="replace").splitlines():
+    for raw in text.splitlines():
         line = raw.strip()
         if line.startswith("#"):
-            continue
+            heading = line.lstrip("#").strip()
+            if markdown and line.startswith("# ") and heading and "title" not in about:
+                about["title"] = heading
+            continue   # other headings (and # comments in about.txt) are skipped
+        line = re.sub(r"^([-*+]|\d+\.)\s+", "", line)                 # list markers
+        line = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", line)          # [text](url) -> text
+        line = re.sub(r"(\*\*|__|\*|_|`)(.+?)\1", r"\2", line)         # emphasis, code
         m = re.match(r"(title|tags|featured|hidden|description)\s*:\s*(.*)$", line, re.I)
         if not m:
             desc.append(line)
@@ -217,9 +227,9 @@ def read_about(path: Path) -> dict:
             desc.append(val)
         elif val:
             about[key] = val
-    text = "\n".join(desc).strip()
-    if text:
-        about["blurb"] = re.sub(r"\s*\n\s*", " ", text)
+    body = "\n".join(desc).strip()
+    if body:
+        about["blurb"] = re.sub(r"\s*\n\s*", " ", body)
     return about
 
 
@@ -367,7 +377,7 @@ def main() -> int:
 
             items.sort(key=lambda i: datetime.fromisoformat(i["taken"]).astimezone(timezone.utc))
             manifest[name] = {"items": items, "pins": read_pins(pub / PINS_FILE)}
-            about = read_about(pub / ABOUT_FILE)
+            about = next((a for f in ABOUT_FILES if (a := read_about(pub / f))), {})
             if about:
                 manifest[name]["about"] = about
 
