@@ -478,7 +478,7 @@
         "sha": "6e1253535f849674abbe0579f37510780de50a69",
         "short": "6e12535",
         "message": "Initial commit: Ball on Beam, moved from the thermistor repo\n\nFirmware (PlatformIO, Arduino Mega), the Arduino IDE sketch and the MATLAB/Simulink\nmodels and PID gains for the ball-on-beam project. History stays in the thermistor\nrepo (branch cp-platformio).",
-        "date": "2024-03-20T20:04:31-07:00",
+        "date": "2024-03-21T03:04:31+00:00",
         "url": "https://github.com/pedrigalchristian/ball-on-beam/commit/6e1253535f849674abbe0579f37510780de50a69"
       },
       "media": []
