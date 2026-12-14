@@ -570,7 +570,18 @@
         "date": "2023-12-04T11:00:07+00:00",
         "url": "https://github.com/pedrigalchristian/3d-pacman/commit/c205b06fbfca8ecf398654f46c03b02698b2b48c"
       },
-      "media": []
+      "media": [
+        {
+          "name": "demo.mov",
+          "type": "video",
+          "src": "media/pacman-3d/demo-mov.mp4",
+          "poster": "media/pacman-3d/demo-mov.poster.jpg",
+          "w": 720,
+          "h": 1280,
+          "duration": 118.6,
+          "taken": "2023-12-04T04:16:39-08:00"
+        }
+      ]
     }
   ]
 }
