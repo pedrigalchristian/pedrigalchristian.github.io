@@ -1,0 +1,51 @@
+{
+  "repo": "pedrigalchristian/packml-lite-framework",
+  "entries": [
+    {
+      "commit": {
+        "sha": "a6603293ba4bb3ed0ac01ef1eb1429c5ded87106",
+        "short": "a660329",
+        "message": "feat: add framework classes from time-capsule",
+        "date": "2026-12-22T23:08:48-08:00",
+        "url": "https://github.com/pedrigalchristian/packml-lite-framework/commit/a6603293ba4bb3ed0ac01ef1eb1429c5ded87106",
+        "lines": 915
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "79baba82660e3d6f492053126f148efe0ac2c55a",
+        "short": "79baba8",
+        "message": "feat: add plf namespace, portable includes, tests and docs\n\n- Wrap all classes in the plf namespace and prefix include guards\n- Include StandardCplusplus only on AVR, and build ArduinoNano only\n  with Arduino, so the core compiles on any platform\n- Add native Unity tests for board assignment, components and states\n- Add the C++ and design FAQ",
+        "date": "2026-12-22T23:13:17-08:00",
+        "url": "https://github.com/pedrigalchristian/packml-lite-framework/commit/79baba82660e3d6f492053126f148efe0ac2c55a",
+        "lines": 1449,
+        "highlight": {
+          "reasons": [
+            "large"
+          ]
+        }
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "18436cd6ac133c107592991f8f712b249aa21d62",
+        "short": "18436cd",
+        "message": "refactor: remove std::string and std::map, add MIT license\n\n- Replace the color map with toRgb(), a switch kept in flash\n- Replace std::string names with optional const char* names\n- Drop the StandardCplusplus dependency\n- Add tests for named colors and component names\n- Explain the decision in the FAQ\n- Add the MIT license",
+        "date": "2026-12-22T23:34:39-08:00",
+        "url": "https://github.com/pedrigalchristian/packml-lite-framework/commit/18436cd6ac133c107592991f8f712b249aa21d62",
+        "lines": 161,
+        "tags": [
+          "v0.1.0"
+        ],
+        "highlight": {
+          "reasons": [
+            "tag"
+          ]
+        }
+      },
+      "media": []
+    }
+  ]
+}

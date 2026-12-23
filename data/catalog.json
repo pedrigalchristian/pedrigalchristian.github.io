@@ -207,6 +207,20 @@
       "updated": "2023-11-05T10:53:28-08:00"
     },
     {
+      "id": "packml-lite-framework",
+      "media": "packml-lite-framework",
+      "repo": "pedrigalchristian/packml-lite-framework",
+      "blurb": "",
+      "tags": [],
+      "languages": [
+        {
+          "name": "C++",
+          "pct": 100.0
+        }
+      ],
+      "updated": "2026-12-22T23:34:39-08:00"
+    },
+    {
       "id": "thread-synchronization",
       "media": "thread-synchronization",
       "repo": "pedrigalchristian/thread-synchronization",
