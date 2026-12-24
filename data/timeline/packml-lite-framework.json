@@ -46,6 +46,65 @@
         }
       },
       "media": []
+    },
+    {
+      "commit": {
+        "sha": "0831d1a4dde4d937474f9f2b3d0dad4376a44de7",
+        "short": "0831d1a",
+        "message": "chore: keep personal docs out of the repo\n\n- Stop tracking the C++ FAQ and variable initialization notes\n- Ignore both files so they stay local\n- Remove the README link to them",
+        "date": "2026-12-23T00:05:06-08:00",
+        "url": "https://github.com/pedrigalchristian/packml-lite-framework/commit/0831d1a4dde4d937474f9f2b3d0dad4376a44de7",
+        "lines": 1081
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "fc2f0af03c485d19e1681644582fb221b34010f2",
+        "short": "fc2f0af",
+        "message": "feat: add Encoder and DigitalInput components\n\n- Add Encoder, which decodes a quadrature rotary encoder with a\n  transition table and counts in both directions\n- Add DigitalInput, which reads one digital pin each scan\n- Add PinDirection::InputPullup and map it to INPUT_PULLUP on the Nano\n- Add a rotary_encoder example and a nano environment for uploading\n  examples\n- Bump the version to 0.2.0",
+        "date": "2026-12-24T02:40:04-08:00",
+        "url": "https://github.com/pedrigalchristian/packml-lite-framework/commit/fc2f0af03c485d19e1681644582fb221b34010f2",
+        "lines": 237,
+        "tags": [
+          "v0.2.0"
+        ],
+        "highlight": {
+          "reasons": [
+            "tag"
+          ]
+        }
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "8499c364edded33342ca4de6c51085e1b322b4eb",
+        "short": "8499c36",
+        "message": "feat: add a polling timer and a state timer\n\n- Add readMillis() to Microcontroller, with latchTime() and now() so a\n  whole tree shares one timestamp per scan. ArduinoNano returns\n  millis() and NullBoard returns 0.\n- Add Timer, a TON-style timer that takes the time as an argument and\n  survives the millis() wrap\n- Give HardwareStateMachine a stateTimer, restarted on every change of\n  state, and timeInState(). The top of the tree latches the clock at the\n  start of each scan.\n- Route every transition through enterState(), which calls\n  stateEntered() only on a real change\n- Check for a stop request before running the current state's hook, so\n  the hook can't overwrite it\n- Add tests for the timer, the clock, the state timer and stopping from\n  READY",
+        "date": "2026-12-24T03:35:40-08:00",
+        "url": "https://github.com/pedrigalchristian/packml-lite-framework/commit/8499c364edded33342ca4de6c51085e1b322b4eb",
+        "lines": 484
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "36cfc0a5b194b242fae38eca3794fc5973e289e0",
+        "short": "36cfc0a",
+        "message": "chore: release 0.3.0",
+        "date": "2026-12-24T03:41:29-08:00",
+        "url": "https://github.com/pedrigalchristian/packml-lite-framework/commit/36cfc0a5b194b242fae38eca3794fc5973e289e0",
+        "tags": [
+          "v0.3.0"
+        ],
+        "highlight": {
+          "reasons": [
+            "tag"
+          ]
+        }
+      },
+      "media": []
     }
   ]
 }
