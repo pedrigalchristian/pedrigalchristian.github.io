@@ -259,7 +259,12 @@
         "message": "feat(kicad): add traces",
         "date": "2026-09-05T00:18:43-04:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/ef6b0bd573aae5421b613697b36ba5042bffdfba",
-        "lines": 4161
+        "lines": 4161,
+        "highlight": {
+          "reasons": [
+            "large"
+          ]
+        }
       },
       "media": []
     },
@@ -374,6 +379,105 @@
         "date": "2026-12-13T20:54:03-08:00",
         "url": "https://github.com/pedrigalchristian/time-capsule/commit/c43c2b65c3c751c185964e72c0f9bbf5b719a263",
         "lines": 8
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "123bcd08ce05e5712d310380c442e2112e098821",
+        "short": "123bcd0",
+        "message": "refactor led",
+        "date": "2026-12-15T00:30:03-08:00",
+        "url": "https://github.com/pedrigalchristian/time-capsule/commit/123bcd08ce05e5712d310380c442e2112e098821",
+        "lines": 49
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "cb8432af99e6aca57d235faecf234ba744d370ca",
+        "short": "cb8432a",
+        "message": "feat: add hardware abstraction layer and machine hierarchy\n\n- Add the Microcontroller interface, with ArduinoNano and NullBoard\n- Add HardwareComponent and HardwareStateMachine, which start on a\n  NullBoard until a board is assigned\n- Add Machine, which runs subsystems and components and passes the\n  board down whether they are registered top-down or bottom-up\n- Record each subsystem's and component's parent state machine\n- Make Led drive three PWM pins through its assigned board\n- Fix the Subsystem component loop and reset _TaskComplete on entering\n  RESETTING and STARTING\n- Add C++ FAQ and variable initialization docs",
+        "date": "2026-12-17T01:23:12-08:00",
+        "url": "https://github.com/pedrigalchristian/time-capsule/commit/cb8432af99e6aca57d235faecf234ba744d370ca",
+        "lines": 1424
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "4b581a4137770bc4cfbea456df68e82c99c266ce",
+        "short": "4b581a4",
+        "message": "feat: blink RGB LED through Machine and add Color::Off",
+        "date": "2026-12-17T01:59:21-08:00",
+        "url": "https://github.com/pedrigalchristian/time-capsule/commit/4b581a4137770bc4cfbea456df68e82c99c266ce",
+        "lines": 41
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "4af733fe93fa09d6238474bc9aa4fa6b6097a08e",
+        "short": "4af733f",
+        "message": "feat: add AudioTimeCapsule and simple state machine sketch\n\n- Add AudioTimeCapsule, a subsystem that shows an LED color per state\n- Add a sketch that steps through every state and prints it over Serial\n- Add StateMachine::getCurrentState() and accept a stop request from\n  any state\n- Extend the C++ FAQ with constructors, const functions, F() and where\n  to look things up",
+        "date": "2026-12-18T02:07:26-08:00",
+        "url": "https://github.com/pedrigalchristian/time-capsule/commit/4af733fe93fa09d6238474bc9aa4fa6b6097a08e",
+        "lines": 338
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "279c7290af721c57f6d34e8eae03bcdea97fc4e3",
+        "short": "279c729",
+        "message": "chore: ignore personal TODO notes",
+        "date": "2026-12-22T22:56:31-08:00",
+        "url": "https://github.com/pedrigalchristian/time-capsule/commit/279c7290af721c57f6d34e8eae03bcdea97fc4e3",
+        "lines": 3
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "17cc1d4b5119bacc97dfbc9c7856435ebbb06590",
+        "short": "17cc1d4",
+        "message": "refactor: use packml-lite-framework instead of local copies\n\n- Link the framework from ../packml-lite-framework in lib_deps\n- Remove the moved framework folders and docs\n- Update includes to <plf/...> and names to plf::",
+        "date": "2026-12-22T23:26:26-08:00",
+        "url": "https://github.com/pedrigalchristian/time-capsule/commit/17cc1d4b5119bacc97dfbc9c7856435ebbb06590",
+        "lines": 1961
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "4c91555165e27422ebf4f2331789bfa09d56588e",
+        "short": "4c91555",
+        "message": "build: pin packml-lite-framework to v0.1.0",
+        "date": "2026-12-22T23:38:15-08:00",
+        "url": "https://github.com/pedrigalchristian/time-capsule/commit/4c91555165e27422ebf4f2331789bfa09d56588e",
+        "lines": 5
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "ff1f7ca025329abf1ee9af3999ca52301316382a",
+        "short": "ff1f7ca",
+        "message": "build: update packml-lite-framework to v0.2.0",
+        "date": "2026-12-24T02:44:29-08:00",
+        "url": "https://github.com/pedrigalchristian/time-capsule/commit/ff1f7ca025329abf1ee9af3999ca52301316382a",
+        "lines": 2
+      },
+      "media": []
+    },
+    {
+      "commit": {
+        "sha": "72ae1e661ccc9a012c3848541abf0933b331f79e",
+        "short": "72ae1e6",
+        "message": "feat: time AudioTimeCapsule states without blocking\n\n- Update packml-lite-framework to v0.3.0\n- Replace delay(1000) in each state with timeInState(), so the loop\n  keeps running while a state waits\n- Print the state only when it changes, since the loop no longer waits",
+        "date": "2026-12-24T03:44:34-08:00",
+        "url": "https://github.com/pedrigalchristian/time-capsule/commit/72ae1e661ccc9a012c3848541abf0933b331f79e",
+        "lines": 56
       },
       "media": []
     }
